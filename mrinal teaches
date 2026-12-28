@@ -71,9 +71,17 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));m
   </div>
 </section>
 </main>
-<footer class="wrap footer"><span><strong>MRINAL TEACHES</strong> · Keep Learning, Keep Growing!</span><span>Made as a student project in Lucknow · © <span id="year"></span></span></footer>
+
+<footer class="wrap footer">
+  <span><strong>MRINAL TEACHES</strong> · Keep Learning, Keep Growing!</span>
+  <span>Made as a student project in Lucknow · © <span id="year"></span></span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
 emailjs.init({
-  publicKey: "fhtOBtbza8lk_fsdR"
+  publicKey: "YOUR_PUBLIC_KEY_HERE"
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
