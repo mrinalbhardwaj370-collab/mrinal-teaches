@@ -72,13 +72,51 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));m
 </section>
 </main>
 <footer class="wrap footer"><span><strong>MRINAL TEACHES</strong> · Keep Learning, Keep Growing!</span><span>Made as a student project in Lucknow · © <span id="year"></span></span></footer>
-<script>
-document.getElementById('year').textContent=new Date().getFullYear();
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-document.getElementById('enquiry').addEventListener('submit',e=>{
- e.preventDefault();
- document.getElementById('status').textContent='Thanks! This is a design preview. The form needs a secure backend before it can send an enquiry.';
+emailjs.init({
+  publicKey: "PASTE_NEW_PUBLIC_KEY_HERE"
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+
+const form = document.getElementById('enquiry');
+const status = document.getElementById('status');
+const button = form.querySelector('button[type="submit"]');
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+
+  button.disabled = true;
+  status.textContent = 'Sending enquiry...';
+
+  try {
+    await emailjs.sendForm(
+      'service_gz9vl5w',
+      'template_iir2phy',
+      form
+    );
+
+    status.textContent = 'Enquiry sent successfully!';
+    form.reset();
+
+  } catch (error) {
+    console.error(error);
+    status.textContent = 'Unable to send. Please try again.';
+  } finally {
+    button.disabled = false;
+  }
 });
 </script>
 </body>
