@@ -228,14 +228,24 @@ let answered = false;
 
 // Sample questions for testing only.
 // Real AI-generated questions will be connected later.
-const sampleQuestions = [
-  {
-    question: "Which of these is a vowel?",
-    options: ["B", "C", "E", "D"],
-    answer: "E",
-    explanation: "E is a vowel."
-  },
-  {
+const bank = sampleQuestionBanks[subject];
+
+if (!bank) {
+  alert("Sample questions are not available for this subject yet.");
+  return;
+}
+
+if (totalQuestions > bank.length) {
+  alert(
+    "The sample quiz currently has " + bank.length +
+    " questions for this subject. Larger quizzes will be available after AI is connected."
+  );
+  return;
+}
+
+questions = [...bank]
+  .sort(() => Math.random() - 0.5)
+  .slice(0, totalQuestions);
     question: "How many days are there in a week?",
     options: ["5", "6", "7", "8"],
     answer: "7",
