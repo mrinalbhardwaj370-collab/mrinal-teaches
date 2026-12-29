@@ -312,10 +312,24 @@ function startQuiz() {
 
   // Temporary sample quiz.
   // The real AI service will generate questions in the backend later.
-  questions = Array.from(
-    { length: totalQuestions },
-    (_, i) => sampleQuestions[i % sampleQuestions.length]
+ const bank = sampleQuestionBanks[subject];
+
+if (!bank) {
+  alert("Sample questions are not available for this subject yet.");
+  return;
+}
+
+if (totalQuestions > bank.length) {
+  alert(
+    "The sample quiz currently has " + bank.length +
+    " questions for this subject. Larger quizzes will be available after AI is connected."
   );
+  return;
+}
+
+questions = [...bank]
+  .sort(() => Math.random() - 0.5)
+  .slice(0, totalQuestions);
 
   showQuestion();
 }
