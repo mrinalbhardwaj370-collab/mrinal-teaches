@@ -1,1 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Materials - Mrinal Teaches</title>
 
+<style>
+body {
+  margin: 0;
+  padding: 30px 20px;
+  background: #101114;
+  color: #f4f1e9;
+  font-family: Arial, sans-serif;
+}
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+h1 { color: #c9f36b; }
+.card {
+  background: #191b20;
+  border: 1px solid #303239;
+  border-radius: 16px;
+  padding: 22px;
+  margin-top: 22px;
+}
+a {
+  display: inline-block;
+  background: #c9f36b;
+  color: #101114;
+  padding: 12px 18px;
+  border-radius: 25px;
+  font-weight: bold;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a id="back" href="subject.html">← Back to Subject</a>
+
+<h1 id="heading">Study Materials</h1>
+<p id="classInfo"></p>
+
+<div class="card">
+  <h2>Chapter Notes</h2>
+  <p id="notes">
+    Study notes and chapter explanations will be added here.
+  </p>
+</div>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const grade = params.get("class") || "1";
+const subject = params.get("subject") || "English";
+
+document.getElementById("heading").textContent =
+  subject + " - Study Materials";
+
+document.getElementById("classInfo").textContent =
+  "Class " + grade + " | " + subject;
+
+document.getElementById("back").href =
+  "subject.html?class=" + encodeURIComponent(grade) +
+  "&subject=" + encodeURIComponent(subject);
+</script>
+
+</body>
+</html>
