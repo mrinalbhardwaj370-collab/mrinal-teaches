@@ -3,85 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mrinal AI Assistant</title>
+<title>Mrinal AI Teacher</title>
 
 <style>
 *{box-sizing:border-box}
-
 body{
  margin:0;min-height:100vh;padding:20px;
  font-family:Arial,sans-serif;color:white;
  background:linear-gradient(135deg,#10002b,#240046,#3c096c);
 }
-
-.container{max-width:850px;margin:auto}
+.container{max-width:900px;margin:auto}
 header{text-align:center;padding:20px}
-
-h1{
- color:#80ffdb;
- text-shadow:0 0 15px #00e5ff;
-}
-
+h1{color:#80ffdb;text-shadow:0 0 15px #00e5ff}
 .subtitle{color:#ddd}
-
 .panel{
- background:#ffffff12;
- border:1px solid #9d4edd;
- border-radius:20px;
- padding:20px;
+ background:#ffffff12;border:1px solid #9d4edd;
+ border-radius:20px;padding:20px;margin-bottom:20px;
  box-shadow:0 0 25px #9d4edd35;
 }
-
 button{
- border:0;border-radius:10px;
- padding:12px 16px;margin:5px;
- cursor:pointer;font-weight:bold;
+ border:0;border-radius:10px;padding:12px 16px;
+ margin:5px;cursor:pointer;font-weight:bold;
  background:#00d9ff;color:#16002c;
 }
-
 button:hover{filter:brightness(1.15)}
+button:disabled{opacity:.5;cursor:not-allowed}
 .secondary{background:#9d4edd;color:white}
 .success{background:#06d6a0}
 .danger{background:#ef476f;color:white}
-
 .modes{text-align:center;margin:12px 0}
-
 #chat{
- height:390px;overflow-y:auto;
- background:#140625;border-radius:14px;
- padding:12px;margin:15px 0;
+ height:330px;overflow-y:auto;background:#140625;
+ border-radius:14px;padding:12px;margin:15px 0;
 }
-
 .message{
- padding:12px;margin:10px 0;
- border-radius:12px;line-height:1.5;
- overflow-wrap:anywhere;white-space:pre-wrap;
+ padding:12px;margin:10px 0;border-radius:12px;
+ line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap;
 }
-
 .teacher{background:#482078}
 .student{background:#075985;text-align:right}
-
 .input-row{display:flex;gap:8px}
-
-input{
- flex:1;min-width:0;padding:14px;
+input,select{
+ width:100%;min-width:0;padding:13px;margin:7px 0 12px;
  border-radius:10px;border:1px solid #9d4edd;
  background:#1b1030;color:white;font-size:16px;
 }
-
-select{
- width:100%;padding:12px;
- margin:8px 0 12px;
- border-radius:10px;
- border:1px solid #9d4edd;
- background:#1b1030;color:white;
- font-size:15px;
-}
-
+.input-row input{flex:1}
+label{font-size:14px;color:#ddd}
 .small{font-size:13px;color:#ddd}
 #status{min-height:20px}
 a{color:#80ffdb}
-
+.quiz-question{
+ background:#211039;border:1px solid #7040a0;
+ border-radius:12px;padding:15px;margin:15px 0;
+}
+.quiz-option{
+ display:block;padding:10px;margin:8px 0;
+ background:#382052;border-radius:8px;cursor:pointer;
+}
+.quiz-option input{width:auto;margin:0 8px 0 0}
+.correct{border:2px solid #06d6a0}
+.incorrect{border:2px solid #ef476f}
+.explanation{color:#ddd;margin-top:10px;line-height:1.5}
+#quizResult{white-space:pre-wrap}
 @media(max-width:550px){
  .input-row{flex-wrap:wrap}
  .input-row input{width:100%;flex-basis:100%}
@@ -90,31 +74,16 @@ a{color:#80ffdb}
 </head>
 
 <body>
-
 <div class="container">
 
 <header>
-<h1>🎓 Mrinal AI Assistant</h1>
+<h1>🎓 Mrinal AI Teacher</h1>
 <p class="subtitle">Learn • Ask • Practise • Improve</p>
 </header>
 
 <div class="panel">
-
-<div class="modes">
-<button id="chatMode" onclick="setMode('chat')">💬 AI Chat</button>
-<button id="teacherMode" class="secondary"
-onclick="setMode('teacher')">🎓 AI Teacher</button>
-</div>
-
-<p id="modeDescription" class="small">
-Ask questions and explore different subjects.
-</p>
-
-<div style="margin:15px 0">
-<label for="classLevel" class="small">
-🎓 Select your school class
-</label>
-
+<h2>🎓 Your Learning Class</h2>
+<label for="classLevel">Select your class</label>
 <select id="classLevel">
 <option value="1">Class 1</option>
 <option value="2">Class 2</option>
@@ -124,404 +93,456 @@ Ask questions and explore different subjects.
 </select>
 </div>
 
+<div class="panel">
+<h2>🤖 AI Chat & Interactive Teacher</h2>
+
+<div class="modes">
+<button id="chatMode" onclick="setMode('chat')">💬 AI Chat</button>
+<button id="teacherMode" class="secondary"
+ onclick="setMode('teacher')">🎓 AI Teacher</button>
+</div>
+
+<p id="modeDescription" class="small">
+Ask questions and explore different subjects.
+</p>
+
 <div id="chat">
 <div class="message teacher">
-Hello! Welcome to Mrinal AI Assistant. What would you like to learn today?
+Hello! Welcome to Mrinal AI Teacher. What would you like to learn today?
 </div>
 </div>
 
 <p id="status" class="small">Ready to learn!</p>
 
 <div class="input-row">
-<input id="messageInput"
-placeholder="Type your question..."
-onkeydown="if(event.key==='Enter')sendMessage()">
-
+<input id="messageInput" placeholder="Type your question..."
+ onkeydown="if(event.key==='Enter')sendMessage()">
 <button onclick="sendMessage()">Send</button>
 </div>
 
 <div style="margin-top:12px">
-
-<button class="success" onclick="startListening()">
-🎙️ Speak
-</button>
-
-<button class="secondary" onclick="stopVoice()">
-🔇 Stop voice
-</button>
-
-<button class="secondary" onclick="newChat()">
-＋ New Chat
-</button>
-
-<button class="danger" onclick="clearChat()">
-Clear Chat
-</button>
-
+<button class="success" onclick="startListening()">🎙️ Speak</button>
+<button class="secondary" onclick="stopVoice()">🔇 Stop voice</button>
+<button class="secondary" onclick="newChat()">＋ New Chat</button>
+<button class="danger" onclick="clearChat()">Clear Chat</button>
 </div>
 
 <div style="margin-top:18px">
-<label for="voiceSelect" class="small">
-🔊 Choose your assistant voice
-</label>
-
+<label for="voiceSelect">🔊 Choose assistant voice</label>
 <select id="voiceSelect" onchange="setVoice(this.value)">
 <option value="">Loading available voices...</option>
 </select>
 </div>
-
 <p class="small">
-Tip: Try asking about fractions, plants, nouns or addition.
 Voice recognition depends on browser support and microphone permission.
-Available speaking voices depend on your device and browser.
+Available speaking voices depend on your device.
 </p>
-
 </div>
 
-<p style="text-align:center;margin-top:20px">
-<a href="home.html">← Back to Mrinal Teaches</a>
+<div class="panel">
+<h2>📝 AI Quiz Generator</h2>
+<p class="small">
+Create a multiple-choice quiz for your selected class.
+Answer the questions and submit to see your score and explanations.
 </p>
 
+<label for="subject">Choose subject</label>
+<select id="subject">
+<option>Mathematics</option>
+<option>Science</option>
+<option>English</option>
+<option>EVS</option>
+<option>Hindi</option>
+<option>Social Studies</option>
+</select>
+
+<label for="topic">Topic or chapter</label>
+<input id="topic" placeholder="Example: Fractions, Plants, Nouns...">
+
+<label for="difficulty">Difficulty</label>
+<select id="difficulty">
+<option>Easy</option>
+<option>Medium</option>
+<option>Hard</option>
+</select>
+
+<label for="questionCount">Number of questions (1–100)</label>
+<input id="questionCount" type="number" min="1" max="100" value="10">
+
+<button id="generateButton" class="success" onclick="generateQuiz()">
+✨ Generate Quiz
+</button>
+
+<p id="quizStatus" class="small">Ready to create your quiz!</p>
+<div id="quizResult"></div>
+</div>
+
+<p style="text-align:center">
+<a href="home.html">← Back to Mrinal Teaches</a>
+</p>
 </div>
 
 <script>
 const WORKER_URL =
 "https://mrinal-ai-learning-engine.mrinalbhardwaj370.workers.dev/";
 
-let mode = "chat";
-let recognition = null;
-let isSending = false;
-let availableVoices = [];
+let mode="chat";
+let recognition=null;
+let isSending=false;
+let availableVoices=[];
+let currentQuiz=null;
 
-const welcome = {
- chat: "Hello! Welcome to Mrinal AI Assistant. What would you like to learn today?",
- teacher: "Hello! I'm your Mrinal Interactive Teacher. Ask me a question or tell me a topic you'd like to practise."
+const welcome={
+ chat:"Hello! What would you like to learn today?",
+ teacher:"Hello! I'm your Mrinal Interactive Teacher. Ask me a question or tell me a topic you'd like to practise."
 };
 
-function addMessage(message, who) {
- const chat = document.getElementById("chat");
- const bubble = document.createElement("div");
-
- bubble.className = "message " + who;
- bubble.textContent = message;
-
+function addMessage(message,who){
+ const bubble=document.createElement("div");
+ bubble.className="message "+who;
+ bubble.textContent=message;
+ const chat=document.getElementById("chat");
  chat.appendChild(bubble);
- chat.scrollTop = chat.scrollHeight;
+ chat.scrollTop=chat.scrollHeight;
 }
 
-function setMode(next) {
- mode = next;
-
- document.getElementById("chatMode").className =
- mode === "chat" ? "" : "secondary";
-
- document.getElementById("teacherMode").className =
- mode === "teacher" ? "" : "secondary";
-
- document.getElementById("modeDescription").textContent =
- mode === "chat"
+function setMode(next){
+ mode=next;
+ document.getElementById("chatMode").className=
+ mode==="chat"?"":"secondary";
+ document.getElementById("teacherMode").className=
+ mode==="teacher"?"":"secondary";
+ document.getElementById("modeDescription").textContent=
+ mode==="chat"
  ? "Ask questions and explore different subjects."
  : "Learn step by step with explanations and practice questions.";
-
- addMessage(
- mode === "chat"
- ? "AI Chat mode selected."
- : "Interactive Teacher mode selected.",
- "teacher"
- );
+ addMessage(mode==="chat"?"AI Chat mode selected.":"Interactive Teacher mode selected.","teacher");
 }
 
-async function sendMessage() {
- if (isSending) return;
+async function sendMessage(){
+ if(isSending)return;
+ const input=document.getElementById("messageInput");
+ const message=input.value.trim();
+ if(!message)return;
 
- const input = document.getElementById("messageInput");
- const message = input.value.trim();
+ const classLevel=document.getElementById("classLevel").value;
+ addMessage(message,"student");
+ input.value="";
+ isSending=true;
+ document.getElementById("status").textContent="Mrinal AI is thinking...";
 
- if (!message) return;
+ try{
+  const response=await fetch(WORKER_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message,mode,classLevel})
+  });
+  const data=await response.json();
+  if(!response.ok||data.error)throw new Error(data.error||"AI service error.");
+  if(!data.reply)throw new Error("No reply received.");
+  addMessage(data.reply,"teacher");
+  document.getElementById("status").textContent="Ready to learn!";
+  speak(data.reply);
+ }catch(error){
+  addMessage("Connection error: "+error.message,"teacher");
+  document.getElementById("status").textContent="Could not connect to AI service.";
+ }finally{
+  isSending=false;
+ }
+}
 
- const classLevel =
- document.getElementById("classLevel").value;
+/* QUIZ GENERATOR */
 
- addMessage(message, "student");
- input.value = "";
+async function generateQuiz(){
+ const topic=document.getElementById("topic").value.trim();
+ const subject=document.getElementById("subject").value;
+ const difficulty=document.getElementById("difficulty").value;
+ const count=Number(document.getElementById("questionCount").value);
+ const classLevel=document.getElementById("classLevel").value;
+ const button=document.getElementById("generateButton");
+ const output=document.getElementById("quizResult");
+ const status=document.getElementById("quizStatus");
 
- isSending = true;
- document.getElementById("status").textContent =
- "Mrinal AI is thinking...";
+ if(!topic){
+  status.textContent="Please enter a topic or chapter.";
+  return;
+ }
+ if(!Number.isInteger(count)||count<1||count>100){
+  status.textContent="Please enter a number from 1 to 100.";
+  return;
+ }
 
- try {
-  const response = await fetch(WORKER_URL, {
-   method: "POST",
-   headers: {"Content-Type": "application/json"},
-   body: JSON.stringify({
-    message: message,
-    mode: mode,
-    classLevel: classLevel
-   })
+ button.disabled=true;
+ output.replaceChildren();
+ currentQuiz=null;
+ status.textContent="Creating your quiz. Please wait...";
+
+ const message=
+ `Create exactly ${count} multiple-choice questions for Class ${classLevel}, subject ${subject}, topic ${topic}, difficulty ${difficulty}.
+ Return ONLY valid JSON with this structure:
+ {
+ "title":"Quiz title",
+ "questions":[
+  {
+   "question":"Question text",
+   "options":["Option A","Option B","Option C","Option D"],
+   "correctIndex":0,
+   "explanation":"Short explanation"
+  }
+ ]
+ }
+ Each question must have exactly four options. correctIndex must be 0, 1, 2 or 3. Do not include markdown fences or any text outside the JSON.`;
+
+ try{
+  const response=await fetch(WORKER_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message,mode:"quiz",classLevel})
+  });
+  const data=await response.json();
+  if(!response.ok||data.error)throw new Error(data.error||"Quiz service error.");
+  if(!data.reply)throw new Error("No quiz received.");
+
+  let raw=data.reply.trim();
+  raw=raw.replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"");
+  const first=raw.indexOf("{");
+  const last=raw.lastIndexOf("}");
+  if(first<0||last<first)throw new Error("The AI returned an unreadable quiz. Please try again.");
+
+  const quiz=JSON.parse(raw.slice(first,last+1));
+  if(!Array.isArray(quiz.questions)||quiz.questions.length===0)
+   throw new Error("The quiz did not contain valid questions.");
+
+  for(const q of quiz.questions){
+   if(typeof q.question!=="string"||
+      !Array.isArray(q.options)||q.options.length!==4||
+      !Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3){
+    throw new Error("The AI returned an invalid question format. Please try again.");
+   }
+  }
+
+  currentQuiz=quiz;
+  renderQuiz(quiz);
+  status.textContent="Your quiz is ready. Good luck!";
+ }catch(error){
+  status.textContent="Could not create quiz: "+error.message;
+ }finally{
+  button.disabled=false;
+ }
+}
+
+function renderQuiz(quiz){
+ const output=document.getElementById("quizResult");
+ output.replaceChildren();
+
+ const title=document.createElement("h3");
+ title.textContent=quiz.title||"Your Quiz";
+ output.appendChild(title);
+
+ quiz.questions.forEach((q,index)=>{
+  const card=document.createElement("section");
+  card.className="quiz-question";
+  card.dataset.index=index;
+
+  const heading=document.createElement("strong");
+  heading.textContent=(index+1)+". "+q.question;
+  card.appendChild(heading);
+
+  q.options.forEach((option,optionIndex)=>{
+   const label=document.createElement("label");
+   label.className="quiz-option";
+
+   const radio=document.createElement("input");
+   radio.type="radio";
+   radio.name="question-"+index;
+   radio.value=String(optionIndex);
+
+   label.appendChild(radio);
+   label.appendChild(document.createTextNode(option));
+   card.appendChild(label);
   });
 
-  const data = await response.json();
-
-  if (!response.ok || data.error) {
-   throw new Error(data.error || "AI service error.");
-  }
-
-  if (!data.reply) {
-   throw new Error("No reply received from AI.");
-  }
-
-  addMessage(data.reply, "teacher");
-  document.getElementById("status").textContent =
-   "Ready to learn!";
-
-  speak(data.reply);
-
- } catch (error) {
-  addMessage("Connection error: " + error.message, "teacher");
-
-  document.getElementById("status").textContent =
-   "Could not connect. Please check the AI service.";
-
- } finally {
-  isSending = false;
- }
-}
-
-/* VOICE SELECTION */
-
-function loadVoices() {
- if (!("speechSynthesis" in window)) return;
-
- availableVoices = speechSynthesis.getVoices();
-
- const selector = document.getElementById("voiceSelect");
- selector.innerHTML = "";
-
- if (!availableVoices.length) {
-  const option = document.createElement("option");
-  option.textContent = "No voices available yet";
-  option.value = "";
-  selector.appendChild(option);
-  return;
- }
-
- const automatic = document.createElement("option");
- automatic.value = "";
- automatic.textContent = "Automatic recommended voice";
- selector.appendChild(automatic);
-
- availableVoices.forEach((voice, index) => {
-  const option = document.createElement("option");
-  option.value = String(index);
-  option.textContent = voice.name + " (" + voice.lang + ")";
-  selector.appendChild(option);
+  output.appendChild(card);
  });
 
- const preferredIndex = availableVoices.findIndex(voice =>
-  voice.lang.toLowerCase() === "en-in" &&
-  /female|woman|natural/i.test(voice.name)
- );
-
- const indianIndex = availableVoices.findIndex(voice =>
-  voice.lang.toLowerCase() === "en-in"
- );
-
- const englishIndex = availableVoices.findIndex(voice =>
-  voice.lang.toLowerCase().startsWith("en")
- );
-
- const bestIndex =
-  preferredIndex >= 0 ? preferredIndex :
-  indianIndex >= 0 ? indianIndex :
-  englishIndex;
-
- if (bestIndex >= 0) {
-  selector.value = String(bestIndex);
- }
+ const submit=document.createElement("button");
+ submit.className="success";
+ submit.textContent="Submit Answers & See Score";
+ submit.onclick=submitQuiz;
+ output.appendChild(submit);
 }
 
-function setVoice(value) {
- if (!value) return;
+function submitQuiz(){
+ if(!currentQuiz)return;
 
- const voice = availableVoices[Number(value)];
+ const questions=currentQuiz.questions;
+ let score=0;
+ let unanswered=0;
 
- if (voice) {
-  document.getElementById("status").textContent =
-   "Voice selected: " + voice.name;
- }
-}
+ questions.forEach((q,index)=>{
+  const selected=document.querySelector(
+   'input[name="question-'+index+'"]:checked'
+  );
+  if(!selected)unanswered++;
+  else if(Number(selected.value)===q.correctIndex)score++;
+ });
 
-/* CLEARER SPEECH */
-
-function prepareSpeechText(message) {
- return String(message)
-  .replace(/```[\s\S]*?```/g, " Code example omitted. ")
-  .replace(/`([^`]+)`/g, "$1")
-  .replace(/\*\*(.*?)\*\*/g, "$1")
-  .replace(/\*(.*?)\*/g, "$1")
-  .replace(/^#{1,6}\s*/gm, "")
-  .replace(/^\s*[-*]\s+/gm, "")
-  .replace(/^\s*\d+\.\s+/gm, "")
-  .replace(/([.!?])\s+/g, "$1 ")
-  .replace(/\s+/g, " ")
-  .trim();
-}
-
-function speak(message) {
- if (!("speechSynthesis" in window)) {
-  document.getElementById("status").textContent =
-   "Speech is not supported by this browser.";
+ if(unanswered>0){
+  document.getElementById("quizStatus").textContent=
+   "Please answer all questions before submitting. Unanswered: "+unanswered;
   return;
  }
 
+ const cards=document.querySelectorAll(".quiz-question");
+
+ questions.forEach((q,index)=>{
+  const card=cards[index];
+  const selected=card.querySelector('input[name="question-'+index+'"]:checked');
+  const chosen=Number(selected.value);
+  const labels=card.querySelectorAll(".quiz-option");
+
+  labels.forEach((label,i)=>{
+   if(i===q.correctIndex)label.classList.add("correct");
+   if(i===chosen&&chosen!==q.correctIndex)label.classList.add("incorrect");
+  });
+
+  const explanation=document.createElement("p");
+  explanation.className="explanation";
+  explanation.textContent=
+   (chosen===q.correctIndex?"Correct! ":"Not quite. ")+
+   "Correct answer: "+q.options[q.correctIndex]+
+   ". "+(q.explanation||"");
+  card.appendChild(explanation);
+
+  card.querySelectorAll("input").forEach(input=>input.disabled=true);
+ });
+
+ const result=document.createElement("h3");
+ result.textContent="🏆 Your Score: "+score+" / "+questions.length+
+  " ("+Math.round(score/questions.length*100)+"%)";
+
+ const output=document.getElementById("quizResult");
+ output.insertBefore(result,output.firstChild);
+
+ const submit=output.querySelector("button");
+ if(submit)submit.remove();
+
+ document.getElementById("quizStatus").textContent=
+  "Quiz completed! Review the correct answers and explanations above.";
+}
+
+/* VOICE */
+
+function loadVoices(){
+ if(!("speechSynthesis" in window))return;
+ availableVoices=speechSynthesis.getVoices();
+ const selector=document.getElementById("voiceSelect");
+ selector.replaceChildren();
+
+ const automatic=document.createElement("option");
+ automatic.value="";
+ automatic.textContent="Automatic recommended voice";
+ selector.appendChild(automatic);
+
+ availableVoices.forEach((voice,index)=>{
+  const option=document.createElement("option");
+  option.value=String(index);
+  option.textContent=voice.name+" ("+voice.lang+")";
+  selector.appendChild(option);
+ });
+}
+
+function setVoice(value){
+ if(value!==""&&availableVoices[Number(value)]){
+  document.getElementById("status").textContent=
+   "Voice selected: "+availableVoices[Number(value)].name;
+ }
+}
+
+function prepareSpeechText(message){
+ return String(message)
+  .replace(/```[\s\S]*?```/g," Code example omitted. ")
+  .replace(/`([^`]+)`/g,"$1")
+  .replace(/\*\*(.*?)\*\*/g,"$1")
+  .replace(/\*(.*?)\*/g,"$1")
+  .replace(/^#{1,6}\s*/gm,"")
+  .replace(/^\s*[-*]\s+/gm,"")
+  .replace(/^\s*\d+\.\s+/gm,"")
+  .replace(/\s+/g," ").trim();
+}
+
+function speak(message){
+ if(!("speechSynthesis" in window))return;
  speechSynthesis.cancel();
+ const clean=prepareSpeechText(message);
+ if(!clean)return;
 
- const cleanMessage = prepareSpeechText(message);
+ const utterance=new SpeechSynthesisUtterance(clean);
+ utterance.lang="en-IN";
+ utterance.rate=0.92;
+ utterance.pitch=1.12;
+ utterance.volume=0.9;
 
- if (!cleanMessage) return;
-
- const utterance = new SpeechSynthesisUtterance(cleanMessage);
-
- utterance.lang = "en-IN";
- utterance.rate = 0.92;
- utterance.pitch = 1.12;
- utterance.volume = 0.9;
-
- const selectedValue =
-  document.getElementById("voiceSelect").value;
-
- let selectedVoice = null;
-
- if (selectedValue !== "") {
-  selectedVoice = availableVoices[Number(selectedValue)];
- } else {
-  selectedVoice =
-   availableVoices.find(v =>
-    v.lang.toLowerCase() === "en-in" &&
-    /female|woman|natural/i.test(v.name)
-   ) ||
-   availableVoices.find(v =>
-    v.lang.toLowerCase() === "en-in"
-   ) ||
-   availableVoices.find(v =>
-    v.lang.toLowerCase().startsWith("en")
-   );
+ const selected=document.getElementById("voiceSelect").value;
+ let voice=selected!==""?availableVoices[Number(selected)]:null;
+ if(!voice){
+  voice=availableVoices.find(v=>v.lang.toLowerCase()==="en-in")||
+        availableVoices.find(v=>v.lang.toLowerCase().startsWith("en"));
  }
-
- if (selectedVoice) {
-  utterance.voice = selectedVoice;
-  utterance.lang = selectedVoice.lang;
+ if(voice){
+  utterance.voice=voice;
+  utterance.lang=voice.lang;
  }
-
- utterance.onstart = () => {
-  document.getElementById("status").textContent =
-   "Mrinal AI is speaking...";
- };
-
- utterance.onend = () => {
-  document.getElementById("status").textContent =
-   "Ready to learn!";
- };
-
- utterance.onerror = () => {
-  document.getElementById("status").textContent =
-   "Voice playback could not continue.";
- };
-
+ utterance.onstart=()=>document.getElementById("status").textContent="Mrinal AI is speaking...";
+ utterance.onend=()=>document.getElementById("status").textContent="Ready to learn!";
  speechSynthesis.speak(utterance);
 }
 
-function stopVoice() {
- if ("speechSynthesis" in window) {
-  speechSynthesis.cancel();
- }
-
- if (recognition) {
-  recognition.stop();
- }
-
- document.getElementById("status").textContent =
-  "Voice stopped.";
+function stopVoice(){
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ if(recognition)recognition.stop();
+ document.getElementById("status").textContent="Voice stopped.";
 }
 
-/* MICROPHONE INPUT */
-
-function startListening() {
- const Speech =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
-
- if (!Speech) {
-  document.getElementById("status").textContent =
-   "Speech recognition is unavailable. Try Chrome or Edge.";
+function startListening(){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){
+  document.getElementById("status").textContent="Speech recognition is unavailable. Try Chrome or Edge.";
   return;
  }
-
- if (recognition) {
-  recognition.stop();
- }
-
- recognition = new Speech();
- recognition.lang = "en-IN";
- recognition.interimResults = false;
- recognition.continuous = false;
-
- recognition.onstart = () => {
-  document.getElementById("status").textContent =
-   "Listening...";
- };
-
- recognition.onresult = event => {
-  document.getElementById("messageInput").value =
-   event.results[0][0].transcript;
-
+ if(recognition)recognition.stop();
+ recognition=new Speech();
+ recognition.lang="en-IN";
+ recognition.interimResults=false;
+ recognition.continuous=false;
+ recognition.onstart=()=>document.getElementById("status").textContent="Listening...";
+ recognition.onresult=event=>{
+  document.getElementById("messageInput").value=event.results[0][0].transcript;
   sendMessage();
  };
-
- recognition.onerror = () => {
-  document.getElementById("status").textContent =
-   "Microphone issue. Check browser permission.";
+ recognition.onerror=()=>document.getElementById("status").textContent="Microphone issue. Check browser permission.";
+ recognition.onend=()=>{
+  if(document.getElementById("status").textContent==="Listening...")
+   document.getElementById("status").textContent="Ready to learn!";
  };
-
- recognition.onend = () => {
-  if (document.getElementById("status").textContent === "Listening...") {
-   document.getElementById("status").textContent = "Ready to learn!";
-  }
- };
-
  recognition.start();
 }
 
-function newChat() {
- if ("speechSynthesis" in window) {
-  speechSynthesis.cancel();
- }
-
- document.getElementById("chat").innerHTML = "";
-
- addMessage(welcome[mode], "teacher");
-
- document.getElementById("status").textContent =
-  "New conversation started.";
+function newChat(){
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ document.getElementById("chat").replaceChildren();
+ addMessage(welcome[mode],"teacher");
+ document.getElementById("status").textContent="New conversation started.";
 }
 
-function clearChat() {
- newChat();
+function clearChat(){newChat();}
 
- document.getElementById("status").textContent =
-  "Conversation cleared.";
-}
-
-/* LOAD DEVICE VOICES */
-
-if ("speechSynthesis" in window) {
+if("speechSynthesis" in window){
  loadVoices();
- speechSynthesis.onvoiceschanged = loadVoices;
-} else {
- document.getElementById("voiceSelect").innerHTML =
-  "<option>Speech is unavailable</option>";
+ speechSynthesis.onvoiceschanged=loadVoices;
+}else{
+ document.getElementById("voiceSelect").innerHTML="<option>Speech unavailable</option>";
 }
 </script>
-
 </body>
 </html>
