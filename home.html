@@ -139,7 +139,7 @@ document.querySelectorAll(".subject").forEach(card => {
   const subject = card.querySelector("h3").textContent.trim();
 
   const link = document.createElement("a");
-  link.className = card.className;
+  link.className = card.className + " visible";
   link.href = "subject.html?class=" +
     encodeURIComponent(selectedClass) +
     "&subject=" + encodeURIComponent(subject);
