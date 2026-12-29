@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subject Notes - Mrinal Teaches</title>
+<title>Subject - Mrinal Teaches</title>
+
 <style>
 body {
   margin: 0;
@@ -18,53 +19,58 @@ body {
 }
 h1 { color: #c9f36b; }
 .card {
+  display: block;
   background: #191b20;
   border: 1px solid #303239;
   border-radius: 16px;
-  padding: 22px;
+  padding: 24px;
   margin-top: 22px;
+  color: #f4f1e9;
+  text-decoration: none;
+  transition: 0.2s;
 }
-button, a {
+.card:hover {
+  border-color: #c9f36b;
+  transform: translateY(-3px);
+}
+.card h2 {
+  color: #c9f36b;
+  margin-top: 0;
+}
+.card p {
+  color: #c5c5c5;
+}
+.back {
   display: inline-block;
   background: #c9f36b;
   color: #101114;
   padding: 12px 18px;
-  border: 0;
   border-radius: 25px;
-  font-weight: bold;
   text-decoration: none;
-  cursor: pointer;
+  font-weight: bold;
 }
-.question { margin: 18px 0; }
-.option {
-  display: block;
-  margin: 10px 0;
-}
-#result { color: #c9f36b; }
 </style>
 </head>
+
 <body>
 <div class="container">
 
-<a id="back" href="home.html">← Back to website</a>
+<a class="back" id="back" href="home.html">← Back to website</a>
 
-<h1 id="heading">Subject Notes</h1>
-<p id="classInfo">Welcome to your learning page!</p>
+<h1 id="heading">Subject</h1>
+<p id="classInfo"></p>
 
-<div class="card">
-  <h2>Chapter Notes</h2>
-  <p id="notes">
-    Your chapter notes will appear here.
-    We will add lessons and explanations next.
-  </p>
-</div>
+<a class="card" id="studyLink" href="study-material.html">
+  <h2>📚 Study Materials</h2>
+  <p>Open chapter notes, explanations and learning materials.</p>
+  <strong>Explore Study Materials →</strong>
+</a>
 
-<div class="card">
-  <h2>Practice MCQs</h2>
-  <p>Practice questions will be added for this subject.</p>
-  <div id="quiz"></div>
-  <p id="result"></p>
-</div>
+<a class="card" id="quizLink" href="mcqs.html">
+  <h2>📝 Practice MCQs</h2>
+  <p>Test your knowledge with multiple-choice questions.</p>
+  <strong>Start Practice →</strong>
+</a>
 
 </div>
 
@@ -73,14 +79,24 @@ const params = new URLSearchParams(window.location.search);
 const grade = params.get("class") || "1";
 const subject = params.get("subject") || "English";
 
+const query =
+  "?class=" + encodeURIComponent(grade) +
+  "&subject=" + encodeURIComponent(subject);
+
 document.getElementById("heading").textContent =
-  subject + " Notes";
+  subject;
 
 document.getElementById("classInfo").textContent =
   "Class " + grade + " | " + subject;
 
 document.getElementById("back").href =
   "home.html?class=" + encodeURIComponent(grade);
+
+document.getElementById("studyLink").href =
+  "study-material.html" + query;
+
+document.getElementById("quizLink").href =
+  "mcqs.html" + query;
 </script>
 
 </body>
