@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Assistant | Mrinal Teaches</title>
+<meta name="description" content="Meet Mrinal AI Assistant. Explore ideas, ask questions and learn with an interactive AI learning experience.">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:#fff;
+ background:linear-gradient(135deg,#10051f,#210b3c,#090d27);
+ min-height:100vh;
+}
+header{
+ padding:20px;
+ text-align:center;
+ border-bottom:1px solid #7040a0;
+}
+header h1{color:#67e8f9;margin:5px}
+header p{color:#c4b5fd}
+.container{
+ max-width:850px;
+ margin:35px auto;
+ padding:20px;
+}
+.panel{
+ background:#ffffff0c;
+ border:1px solid #8b5cf6;
+ border-radius:20px;
+ padding:22px;
+ box-shadow:0 0 25px #7c3aed33;
+}
+.modes{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:18px;
+}
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:10px;
+ padding:12px 18px;
+ font-weight:bold;
+}
+.mode{
+ background:#38205a;
+ color:white;
+}
+.mode.active{
+ background:#06b6d4;
+ color:#090d27;
+}
+#chat{
+ height:350px;
+ overflow-y:auto;
+ background:#100a20;
+ border-radius:14px;
+ padding:15px;
+ margin-bottom:15px;
+}
+.message{
+ padding:12px;
+ border-radius:12px;
+ margin:10px 0;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+.bot{background:#3b1760}
+.user{
+ background:#075985;
+ text-align:right;
+}
+.input-area{
+ display:flex;
+ gap:10px;
+}
+input{
+ flex:1;
+ min-width:0;
+ padding:14px;
+ border-radius:10px;
+ border:1px solid #8b5cf6;
+ background:#160d2b;
+ color:white;
+ font-size:16px;
+}
+.send{
+ background:#06b6d4;
+ color:#081126;
+}
+.note{
+ color:#c4b5fd;
+ font-size:13px;
+ margin-top:15px;
+}
+.back{
+ display:inline-block;
+ margin-top:18px;
+ color:#67e8f9;
+ text-decoration:none;
+}
+@media(max-width:550px){
+ .input-area{flex-direction:column}
+ .container{padding:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>✨ Mrinal AI Assistant</h1>
+ <p>Ask • Learn • Explore • Discover</p>
+</header>
+
+<main class="container">
+ <div class="panel">
+
+  <div class="modes">
+   <button class="mode active" id="chatMode"
+    onclick="setMode('chat')">AI Chat</button>
+
+   <button class="mode" id="teacherMode"
+    onclick="setMode('teacher')">AI Teacher</button>
+  </div>
+
+  <div id="chat">
+   <div class="message bot">
+    Welcome to Mrinal AI Assistant! Select a mode and start exploring.
+   </div>
+  </div>
+
+  <div class="input-area">
+   <input id="messageInput"
+    type="text"
+    placeholder="Type your message..."
+    onkeydown="if(event.key==='Enter')sendMessage()">
+
+   <button class="send" onclick="sendMessage()">Send</button>
+  </div>
+
+  <p class="note">
+   This is the initial chat interface. The real AI engine will be connected in a later development stage.
+  </p>
+
+  <a class="back" href="home.html">← Back to Homepage</a>
+ </div>
+</main>
+
+<script>
+let currentMode="chat";
+
+function setMode(mode){
+ currentMode=mode;
+
+ document.getElementById("chatMode").classList.toggle(
+  "active",mode==="chat");
+
+ document.getElementById("teacherMode").classList.toggle(
+  "active",mode==="teacher");
+
+ addMessage(
+  mode==="chat"
+   ?"AI Chat mode selected."
+   :"AI Teacher mode selected.",
+  "bot"
+ );
+}
+
+function addMessage(text,type){
+ const chat=document.getElementById("chat");
+ const bubble=document.createElement("div");
+
+ bubble.className="message "+type;
+ bubble.textContent=text;
+
+ chat.appendChild(bubble);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function sendMessage(){
+ const input=document.getElementById("messageInput");
+ const message=input.value.trim();
+
+ if(!message)return;
+
+ addMessage(message,"user");
+ input.value="";
+
+ addMessage(
+  "Thanks for your message! The AI response engine is not connected yet. We'll build and connect it in the next stage.",
+  "bot"
+ );
+}
+</script>
+
+</body>
+</html>
