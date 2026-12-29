@@ -131,6 +131,21 @@ form.addEventListener('submit', async e => {
     button.disabled = false;
   }
 });
+  const selectedClass =
+  new URLSearchParams(window.location.search).get("class") || "1";
+
+document.querySelectorAll(".subject").forEach(card => {
+  const subject = card.querySelector("h3").textContent.trim();
+
+  const link = document.createElement("a");
+  link.className = card.className;
+  link.href = "subject.html?class=" +
+    encodeURIComponent(selectedClass) +
+    "&subject=" + encodeURIComponent(subject);
+
+  link.innerHTML = card.innerHTML;
+  card.replaceWith(link);
+});
 </script>
 </body>
 </html>
