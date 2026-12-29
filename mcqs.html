@@ -1,1399 +1,361 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mrinal AI Teacher - Mrinal Teaches</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mrinal AI Teacher | Practice MCQs</title>
 
 <style>
-* { box-sizing: border-box; }
-
+:root {
+  --bg:#0b1020;
+  --panel:#151d33;
+  --text:#f4f7ff;
+  --muted:#aab6d3;
+  --accent:#7c9cff;
+  --purple:#9b7cff;
+  --border:rgba(255,255,255,.12);
+}
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  padding: 30px 20px;
-  background: #101114;
-  color: #f4f1e9;
-  font-family: Arial, sans-serif;
+  margin:0;
+  padding:24px 16px 48px;
+  min-height:100vh;
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  background:radial-gradient(circle at top,#1b2850 0,var(--bg) 55%);
 }
-
-.container {
-  max-width: 850px;
-  margin: auto;
+.container {width:min(900px,100%);margin:auto}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:28px;
 }
-
-h1 { color: #c9f36b; }
-
-.subtitle { color: #b9bbc2; }
-
-.card {
-  background: #191b20;
-  border: 1px solid #303239;
-  border-radius: 16px;
-  padding: 22px;
-  margin-top: 22px;
-}
-
-.mode-card {
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.mode-card:hover {
-  border-color: #c9f36b;
-  transform: translateY(-2px);
-}
-
-button, a.button {
-  display: inline-block;
-  background: #c9f36b;
-  color: #101114;
-  padding: 12px 18px;
-  border: 0;
-  border-radius: 25px;
-  font-weight: bold;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-button:hover, a.button:hover {
-  background: #d9ff83;
-}
-
+.brand {font-weight:bold;letter-spacing:1px}
+a {color:#b9caff}
 .back {
-  color: #c9f36b;
-  text-decoration: none;
+  text-decoration:none;
+  padding:10px 14px;
+  border:1px solid var(--border);
+  border-radius:12px;
 }
-
-input, select {
-  width: 100%;
-  padding: 12px;
-  margin-top: 8px;
-  border-radius: 9px;
-  border: 1px solid #454750;
-  background: #101114;
-  color: white;
+.hero {text-align:center;margin:30px 0}
+h1 {font-size:clamp(2rem,5vw,3rem);margin-bottom:10px}
+.subtitle,.notice {color:var(--muted);line-height:1.6}
+.class-info {color:#c5d2ff;font-weight:bold;margin-top:12px}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
 }
-
-label {
-  display: block;
-  margin-top: 17px;
-  font-weight: bold;
+.card,.panel {
+  background:linear-gradient(145deg,#1c2945,#131b30);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:24px;
+  box-shadow:0 16px 45px rgba(0,0,0,.2);
 }
-
-.hidden { display: none; }
-
-.question {
-  background: #22252c;
-  padding: 16px;
-  border-radius: 12px;
-  margin: 16px 0;
-}
-
-.option {
-  display: block;
-  margin: 12px 0;
-}
-
-.option input {
-  width: auto;
-  margin-right: 8px;
-}
-
-#result {
-  color: #c9f36b;
-  font-weight: bold;
-}
-
-.note {
-  color: #aeb0b8;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-</style>
-</head>
-
-<body>
-<div class="container">
-
-<a class="back" id="back" href="subject.html">
-← Back to Subject
-</a>
-
-<h1>Mrinal AI Teacher</h1>
-
-<p class="subtitle" id="classInfo"></p>
-
-<p>Welcome! Choose how you want to practise today.</p>
-
-<!-- MAIN MENU -->
-
-<div id="mainMenu">
-
-  <div class="card mode-card" onclick="openMode('generator')">
-    <h2>🤖 AI Quiz Generator</h2>
-    <p>Create a quiz on any topic and test your knowledge.</p>
-    <button type="button">Generate a Quiz</button>
-  </div>
-
-  <div class="card mode-card" onclick="openMode('teacher')">
-    <h2>👨‍🏫 Interactive AI Quiz Teacher</h2>
-    <p>Answer questions one by one, receive hints and learn from explanations.</p>
-    <button type="button">Start Learning</button>
-  </div>
-
-</div>
-
-<!-- QUIZ SETTINGS -->
-
-<div id="settings" class="card hidden">
-
-  <h2 id="modeTitle">Quiz Settings</h2>
-
-  <label for="topic">Topic or Chapter</label>
-  <input id="topic" type="text"
-         placeholder="Example: Fractions, Plants, Grammar">
-
-  <label for="difficulty">Difficulty</label>
-  <select id="difficulty">
-    <option value="Easy">Easy</option>
-    <option value="Medium">Medium</option>
-    <option value="Hard">Hard</option>
-  </select>
-
-  <label for="questionCount">Number of Questions (1–100)</label>
-  <input id="questionCount" type="number"
-         min="1" max="100" value="10">
-
-  <p class="note">
-    You can choose any number between 1 and 100.
-  </p>
-
-  <button type="button" onclick="startQuiz()">
-    Continue
-  </button>
-
-  <button type="button" onclick="goHome()">
-    Back
-  </button>
-
-</div>
-
-<!-- QUIZ AREA -->
-
-<div id="quizArea" class="card hidden">
-
-  <h2 id="quizTitle">Your Practice Quiz</h2>
-
-  <p id="quizDescription" class="note"></p>
-
-  <p id="questionProgress"></p>
-
-  <div id="quiz"></div>
-
-  <p id="result"></p>
-
-  <button id="nextButton" type="button"
-          onclick="nextQuestion()" class="hidden">
-    Next Question
-  </button>
-
-  <button type="button" onclick="goHome()">
-    Back to Menu
-  </button>
-
-</div>
-
-</div>
-
-<script>
-const params = new URLSearchParams(window.location.search);
-
-const grade = params.get("class") || "1";
-const subject = params.get("subject") || "English";
-
-document.getElementById("classInfo").textContent =
-  "Class " + grade + " | " + subject;
-
-document.getElementById("back").href =
-  "subject.html?class=" + encodeURIComponent(grade) +
-  "&subject=" + encodeURIComponent(subject);
-
-let selectedMode = "";
-let currentQuestion = 0;
-let score = 0;
-let totalQuestions = 10;
-let questions = [];
-let answered = false;
-
-// Sample questions for testing only.
-// Real AI-generated questions will be connected later.
-const bank = sampleQuestionBanks[subject];
-
-if (!bank) {
-  alert("Sample questions are not available for this subject yet.");
-  return;
-}
-
-if (totalQuestions > bank.length) {
-  alert(
-    "The sample quiz currently has " + bank.length +
-    " questions for this subject. Larger quizzes will be available after AI is connected."
-  );
-  return;
-}
-
-questions = [...bank]
-  .sort(() => Math.random() - 0.5)
-  .slice(0, totalQuestions);
-    question: "How many days are there in a week?",
-    options: ["5", "6", "7", "8"],
-    answer: "7",
-    explanation: "A week has seven days."
-  },
-  {
-    question: "Which planet do we live on?",
-    options: ["Mars", "Earth", "Jupiter", "Venus"],
-    answer: "Earth",
-    explanation: "We live on planet Earth."
-  }
-];
-
-function openMode(mode) {
-  selectedMode = mode;
-
-  document.getElementById("mainMenu").classList.add("hidden");
-  document.getElementById("settings").classList.remove("hidden");
-
-  document.getElementById("modeTitle").textContent =
-    mode === "generator"
-    ? "AI Quiz Generator Settings"
-    : "AI Quiz Teacher Settings";
-}
-
-function goHome() {
-  document.getElementById("mainMenu").classList.remove("hidden");
-  document.getElementById("settings").classList.add("hidden");
-  document.getElementById("quizArea").classList.add("hidden");
-  document.getElementById("result").textContent = "";
-}
-
-function startQuiz() {
-  const topic = document.getElementById("topic").value.trim();
-  const count = Number(document.getElementById("questionCount").value);
-
-  if (!topic) {
-    alert("Please enter a topic or chapter.");
-    return;
-  }
-
-  if (!Number.isInteger(count) || count < 1 || count > 100) {
-    alert("Please choose a number between 1 and 100.");
-    return;
-  }
-
-  totalQuestions = count;
-  currentQuestion = 0;
-  score = 0;
-
-  document.getElementById("settings").classList.add("hidden");
-  document.getElementById("quizArea").classList.remove("hidden");
-
-  document.getElementById("quizTitle").textContent =
-    selectedMode === "generator"
-    ? "AI Quiz Generator"
-    : "Interactive AI Quiz Teacher";
-
-  document.getElementById("quizDescription").textContent =
-    "Class " + grade + " | " + subject +
-    " | " + topic +
-    " | " + document.getElementById("difficulty").value +
-    " | " + totalQuestions + " questions";
-
-  // Temporary sample quiz.
-  // The real AI service will generate questions in the backend later.
- const bank = sampleQuestionBanks[subject];
-
-if (!bank) {
-  alert("Sample questions are not available for this subject yet.");
-  return;
-}
-
-if (totalQuestions > bank.length) {
-  alert(
-    "The sample quiz currently has " + bank.length +
-    " questions for this subject. Larger quizzes will be available after AI is connected."
-  );
-  return;
-}
-
-questions = [...bank]
-  .sort(() => Math.random() - 0.5)
-  .slice(0, totalQuestions);
-
-  showQuestion();
-}
-
-function showQuestion() {
-  answered = false;
-
-  const q = questions[currentQuestion];
-
-  document.getElementById("questionProgress").textContent =
-    "Question " + (currentQuestion + 1) +
-    " of " + totalQuestions;
-
-  document.getElementById("result").textContent = "";
-  document.getElementById("nextButton").classList.add("hidden");
-
-  let html = "<div class='question'><h3>" +
-    q.question + "</h3>";
-
-  q.options.forEach(option => {
-    html +=
-      "<label class='option'>" +
-      "<input type='radio' name='answer' value='" +
-      option + "'>" + option +
-      "</label>";
-  });
-
-  html += "<button type='button' onclick='checkAnswer()'>Submit Answer</button>";
-  html += "</div>";
-
-  document.getElementById("quiz").innerHTML = html;
-}
-
-function checkAnswer() {
-  if (answered) return;
-
-  const selected = document.querySelector(
-    "input[name='answer']:checked"
-  );
-
-  if (!selected) {
-    alert("Please select an answer first.");
-    return;
-  }
-
-  answered = true;
-
-  const q = questions[currentQuestion];
-  const correct = selected.value === q.answer;
-
-  if (correct) {
-    score++;
-    document.getElementById("result").textContent =
-      "Correct! " + q.explanation;
-  } else {
-    document.getElementById("result").textContent =
-      "Not quite. Correct answer: " + q.answer +
-      ". " + q.explanation;
-  }
-
-  document.getElementById("nextButton").textContent =
-    currentQuestion === totalQuestions - 1
-    ? "See Final Score"
-    : "Next Question";
-
-  document.getElementById("nextButton").classList.remove("hidden");
-}
-
-function nextQuestion() {
-  currentQuestion++;
-
-  if (currentQuestion >= totalQuestions) {
-    finishQuiz();
-  } else {
-    showQuestion();
-  }
-}
-
-function finishQuiz() {
-  document.getElementById("questionProgress").textContent =
-    "Quiz Completed!";
-
-  document.getElementById("quiz").innerHTML = "";
-
-  document.getElementById("result").textContent =
-    "Your score: " + score + " out of " + totalQuestions;
-
-  document.getElementById("nextButton").classList.add("hidden");
-}
-</script>
-
-</body>
-</html>
-
-<script>
-
-Select everything from <script> through the matching </script> and replace it with the complete code below. Keep the HTML and CSS above it unchanged.
-
-
-const params = new URLSearchParams(window.location.search);
-
-const grade = params.get("class") || "1";
-const subject = params.get("subject") || "English";
-
-document.getElementById("classInfo").textContent =
-  "Class " + grade + " | " + subject;
-
-document.getElementById("back").href =
-  "subject.html?class=" + encodeURIComponent(grade) +
-  "&subject=" + encodeURIComponent(subject);
-
-let selectedMode = "";
-let currentQuestion = 0;
-let score = 0;
-let totalQuestions = 10;
-let questions = [];
-let answered = false;
-
-// SUBJECT-WISE SAMPLE QUESTION BANKS
-
-const sampleQuestionBanks = {
-  "English": [
-    {
-      question: "Which of these is a vowel?",
-      options: ["B", "C", "E", "D"],
-      answer: "E",
-      explanation: "E is a vowel."
-    },
-    {
-      question: "What is the plural of book?",
-      options: ["Bookes", "Books", "Bookies", "Book"],
-      answer: "Books",
-      explanation: "We add s to make book plural."
-    },
-    {
-      question: "Which word is a naming word?",
-      options: ["Run", "Beautiful", "School", "Quickly"],
-      answer: "School",
-      explanation: "A noun names a person, place, animal or thing."
-    },
-    {
-      question: "Choose the opposite of Happy.",
-      options: ["Joyful", "Sad", "Glad", "Cheerful"],
-      answer: "Sad",
-      explanation: "Sad is the opposite of happy."
-    },
-    {
-      question: "Which sentence is correct?",
-      options: ["She are happy.", "She is happy.", "She am happy.", "She be happy."],
-      answer: "She is happy.",
-      explanation: "We use is with she."
-    }
-  ],
-
-  "Hindi": [
-    {
-      question: "हिंदी वर्णमाला में पहला स्वर कौन-सा है?",
-      options: ["अ", "क", "च", "त"],
-      answer: "अ",
-      explanation: "अ हिंदी वर्णमाला का पहला स्वर है।"
-    },
-    {
-      question: "कमल क्या है?",
-      options: ["फल", "फूल", "जानवर", "पक्षी"],
-      answer: "फूल",
-      explanation: "कमल एक फूल है।"
-    },
-    {
-      question: "दिन का विलोम शब्द क्या है?",
-      options: ["सुबह", "शाम", "रात", "दोपहर"],
-      answer: "रात",
-      explanation: "दिन का विलोम रात है।"
-    },
-    {
-      question: "संज्ञा किसका नाम बताती है?",
-      options: ["व्यक्ति", "स्थान", "वस्तु", "ये सभी"],
-      answer: "ये सभी",
-      explanation: "संज्ञा व्यक्ति, स्थान और वस्तु का नाम बताती है।"
-    },
-    {
-      question: "सूरज का एक पर्यायवाची शब्द कौन-सा है?",
-      options: ["चंद्रमा", "सूर्य", "तारा", "बादल"],
-      answer: "सूर्य",
-      explanation: "सूर्य, सूरज का पर्यायवाची शब्द है।"
-    }
-  ],
-
-  "Maths": [
-    {
-      question: "What is 5 + 3?",
-      options: ["6", "7", "8", "9"],
-      answer: "8",
-      explanation: "5 + 3 = 8."
-    },
-    {
-      question: "What is 10 - 4?",
-      options: ["4", "5", "6", "7"],
-      answer: "6",
-      explanation: "10 - 4 = 6."
-    },
-    {
-      question: "What is 4 × 3?",
-      options: ["7", "10", "12", "14"],
-      answer: "12",
-      explanation: "4 multiplied by 3 equals 12."
-    },
-    {
-      question: "How many sides does a triangle have?",
-      options: ["2", "3", "4", "5"],
-      answer: "3",
-      explanation: "A triangle has three sides."
-    },
-    {
-      question: "What is half of 20?",
-      options: ["5", "10", "15", "20"],
-      answer: "10",
-      explanation: "20 divided by 2 equals 10."
-    }
-  ],
-
-  "EVS": [
-    {
-      question: "Which part of a plant absorbs water?",
-      options: ["Flower", "Leaf", "Root", "Fruit"],
-      answer: "Root",
-      explanation: "Roots absorb water from the soil."
-    },
-    {
-      question: "Which animal gives us wool?",
-      options: ["Cow", "Sheep", "Dog", "Cat"],
-      answer: "Sheep",
-      explanation: "Sheep provide wool."
-    },
-    {
-      question: "Which of these is a source of water?",
-      options: ["River", "Chair", "Book", "Road"],
-      answer: "River",
-      explanation: "Rivers are natural sources of water."
-    },
-    {
-      question: "Which sense organ helps us hear?",
-      options: ["Eyes", "Ears", "Nose", "Tongue"],
-      answer: "Ears",
-      explanation: "Our ears help us hear sounds."
-    },
-    {
-      question: "What should we do before eating?",
-      options: ["Wash hands", "Play", "Sleep", "Run"],
-      answer: "Wash hands",
-      explanation: "Washing hands helps keep us healthy."
-    }
-  ],
-
-  "Science": [
-    {
-      question: "Which planet do we live on?",
-      options: ["Mars", "Earth", "Jupiter", "Venus"],
-      answer: "Earth",
-      explanation: "We live on planet Earth."
-    },
-    {
-      question: "Which gas do humans need to breathe?",
-      options: ["Oxygen", "Helium", "Hydrogen", "Carbon dioxide"],
-      answer: "Oxygen",
-      explanation: "Humans need oxygen for respiration."
-    },
-    {
-      question: "What is the boiling point of water at sea level?",
-      options: ["50°C", "75°C", "100°C", "150°C"],
-      answer: "100°C",
-      explanation: "Water boils at 100°C at standard atmospheric pressure."
-    },
-    {
-      question: "Which organ pumps blood around the body?",
-      options: ["Brain", "Heart", "Lungs", "Stomach"],
-      answer: "Heart",
-      explanation: "The heart pumps blood around the body."
-    },
-    {
-      question: "What is Earth's main natural source of light?",
-      options: ["Moon", "Stars", "Sun", "Clouds"],
-      answer: "Sun",
-      explanation: "The Sun is Earth's main natural source of light."
-    }
-  ],
-
-  "Social Studies": [
-    {
-      question: "What is the capital of India?",
-      options: ["Mumbai", "New Delhi", "Kolkata", "Chennai"],
-      answer: "New Delhi",
-      explanation: "New Delhi is the capital of India."
-    },
-    {
-      question: "Which planet is known as the Red Planet?",
-      options: ["Earth", "Mars", "Venus", "Saturn"],
-      answer: "Mars",
-      explanation: "Mars is often called the Red Planet."
-    },
-    {
-      question: "Which is the largest continent?",
-      options: ["Africa", "Europe", "Asia", "Australia"],
-      answer: "Asia",
-      explanation: "Asia is the largest continent."
-    },
-    {
-      question: "What do we call a drawing of the Earth or a place?",
-      options: ["Map", "Story", "Poem", "Letter"],
-      answer: "Map",
-      explanation: "A map represents the Earth or a part of it."
-    },
-    {
-      question: "Who leads the Government of India?",
-      options: ["Prime Minister", "Mayor", "Governor", "Principal"],
-      answer: "Prime Minister",
-      explanation: "The Prime Minister leads the Union Government."
-    }
-  ]
-};
-
-function openMode(mode) {
-  selectedMode = mode;
-
-  document.getElementById("mainMenu").classList.add("hidden");
-  document.getElementById("settings").classList.remove("hidden");
-
-  document.getElementById("modeTitle").textContent =
-    mode === "generator"
-    ? "AI Quiz Generator Settings"
-    : "AI Quiz Teacher Settings";
-}
-
-function goHome() {
-  document.getElementById("mainMenu").classList.remove("hidden");
-  document.getElementById("settings").classList.add("hidden");
-  document.getElementById("quizArea").classList.add("hidden");
-  document.getElementById("result").textContent = "";
-}
-
-function startQuiz() {
-  const topic = document.getElementById("topic").value.trim();
-  const count = Number(document.getElementById("questionCount").value);
-
-  if (!topic) {
-    alert("Please enter a topic or chapter.");
-    return;
-  }
-
-  if (!Number.isInteger(count) || count < 1 || count > 100) {
-    alert("Please choose a number between 1 and 100.");
-    return;
-  }
-
-  const bank = sampleQuestionBanks[subject];
-
-  if (!bank) {
-    alert("Sample questions are not available for this subject yet.");
-    return;
-  }
-
-  if (count > bank.length) {
-    alert(
-      "This subject currently has " + bank.length +
-      " sample questions. Larger quizzes will be available after AI is connected."
-    );
-    return;
-  }
-
-  totalQuestions = count;
-  currentQuestion = 0;
-  score = 0;
-
-  questions = [...bank]
-    .sort(() => Math.random() - 0.5)
-    .slice(0, totalQuestions);
-
-  document.getElementById("settings").classList.add("hidden");
-  document.getElementById("quizArea").classList.remove("hidden");
-
-  document.getElementById("quizTitle").textContent =
-    selectedMode === "generator"
-    ? "AI Quiz Generator"
-    : "Interactive AI Quiz Teacher";
-
-  document.getElementById("quizDescription").textContent =
-    "Class " + grade + " | " + subject +
-    " | " + topic +
-    " | " + document.getElementById("difficulty").value +
-    " | " + totalQuestions + " questions";
-
-  showQuestion();
-}
-
-function showQuestion() {
-  answered = false;
-
-  const q = questions[currentQuestion];
-
-  document.getElementById("questionProgress").textContent =
-    "Question " + (currentQuestion + 1) +
-    " of " + totalQuestions;
-
-  document.getElementById("result").textContent = "";
-  document.getElementById("nextButton").classList.add("hidden");
-
-  let html = "<div class='question'><h3>" +
-    q.question + "</h3>";
-
-  q.options.forEach(option => {
-    html +=
-      "<label class='option'>" +
-      "<input type='radio' name='answer' value='" +
-      option + "'>" + option +
-      "</label>";
-  });
-
-  html += "<button type='button' onclick='checkAnswer()'>Submit Answer</button>";
-  html += "</div>";
-
-  document.getElementById("quiz").innerHTML = html;
-}
-
-function checkAnswer() {
-  if (answered) return;
-
-  const selected = document.querySelector(
-    "input[name='answer']:checked"
-  );
-
-  if (!selected) {
-    alert("Please select an answer first.");
-    return;
-  }
-
-  answered = true;
-
-  const q = questions[currentQuestion];
-  const correct = selected.value === q.answer;
-
-  if (correct) {
-    score++;
-    document.getElementById("result").textContent =
-      "Correct! " + q.explanation;
-  } else {
-    document.getElementById("result").textContent =
-      "Not quite. Correct answer: " + q.answer +
-      ". " + q.explanation;
-  }
-
-  document.getElementById("nextButton").textContent =
-    currentQuestion === totalQuestions - 1
-    ? "See Final Score"
-    : "Next Question";
-
-  document.getElementById("nextButton").classList.remove("hidden");
-}
-
-function nextQuestion() {
-  currentQuestion++;
-
-  if (currentQuestion >= totalQuestions) {
-    finishQuiz();
-  } else {
-    showQuestion();
-  }
-}
-
-function finishQuiz() {
-  document.getElementById("questionProgress").textContent =
-    "Quiz Completed!";
-
-  document.getElementById("quiz").innerHTML = "";
-
-  document.getElementById("result").textContent =
-    "Your score: " + score + " out of " + totalQuestions;
-
-  document.getElementById("nextButton").classList.add("hidden");
-}
-
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mrinal AI Teacher - Mrinal Teaches</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 25px 18px;
-  background: #101114;
-  color: #f4f1e9;
-  font-family: Arial, sans-serif;
-}
-
-.container {
-  max-width: 850px;
-  margin: auto;
-}
-
-h1 {
-  color: #c9f36b;
-}
-
-.subtitle {
-  color: #b9bbc2;
-  line-height: 1.6;
-}
-
-.card {
-  background: #191b20;
-  border: 1px solid #303239;
-  border-radius: 16px;
-  padding: 22px;
-  margin-top: 22px;
-}
-
-.mode-card {
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.mode-card:hover {
-  border-color: #c9f36b;
-  transform: translateY(-2px);
-}
-
+.card {display:flex;flex-direction:column;min-height:240px}
+.card-icon {font-size:2rem}
+.card p {color:var(--muted);line-height:1.6;flex:1}
+h2 {margin-top:0}
 button {
-  display: inline-block;
-  background: #c9f36b;
-  color: #101114;
-  padding: 12px 18px;
-  border: 0;
-  border-radius: 25px;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 7px 5px 7px 0;
+  border:0;
+  border-radius:12px;
+  padding:13px 18px;
+  cursor:pointer;
+  color:white;
+  font-size:1rem;
+  font-weight:bold;
+  background:linear-gradient(100deg,var(--accent),var(--purple));
 }
-
-button:hover {
-  background: #d9ff83;
+button:hover {filter:brightness(1.1)}
+button:disabled {opacity:.5;cursor:not-allowed}
+.secondary {background:#33415f}
+.hidden {display:none!important}
+.panel {margin-top:18px}
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
 }
-
-button.secondary {
-  background: #303239;
-  color: white;
+label {display:block;margin-bottom:8px;font-weight:bold}
+input,select {
+  width:100%;
+  padding:13px;
+  border-radius:11px;
+  border:1px solid var(--border);
+  background:#0e172b;
+  color:white;
+  font-size:1rem;
 }
-
-.back {
-  color: #c9f36b;
-  text-decoration: none;
+.full {grid-column:1/-1}
+.button-row {display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.notice {font-size:.92rem}
+.quiz-top {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  gap:10px;
 }
-
-input, select {
-  width: 100%;
-  padding: 12px;
-  margin-top: 8px;
-  border-radius: 9px;
-  border: 1px solid #454750;
-  background: #101114;
-  color: white;
-}
-
-label {
-  display: block;
-  margin-top: 17px;
-  font-weight: bold;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.question {
-  background: #22252c;
-  padding: 16px;
-  border-radius: 12px;
-  margin: 16px 0;
-}
-
-.option {
-  display: block;
-  margin: 12px 0;
-  font-weight: normal;
-  line-height: 1.5;
-}
-
-.option input {
-  width: auto;
-  margin-right: 8px;
-}
-
-.note {
-  color: #aeb0b8;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-#result {
-  color: #c9f36b;
-  font-weight: bold;
-  line-height: 1.7;
-}
-
 .progress-track {
-  width: 100%;
-  height: 10px;
-  background: #303239;
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 12px 0;
+  height:9px;
+  background:#0b1325;
+  border-radius:20px;
+  overflow:hidden;
+  margin:14px 0 24px;
 }
-
 .progress-fill {
-  width: 0%;
-  height: 100%;
-  background: #c9f36b;
-  transition: width 0.3s;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--accent),var(--purple));
+  transition:width .25s;
 }
-
-.small-title {
-  color: #c9f36b;
+#questionText {font-size:1.3rem;line-height:1.5}
+.option {
+  display:flex;
+  gap:12px;
+  padding:14px;
+  margin:10px 0;
+  border:1px solid var(--border);
+  border-radius:12px;
+  cursor:pointer;
+  background:rgba(255,255,255,.04);
 }
-
+.option input {width:auto}
+.feedback {
+  margin-top:18px;
+  padding:14px;
+  border-radius:12px;
+  line-height:1.6;
+}
+.correct {background:#16452f;color:#c8ffe5}
+.incorrect {background:#512b35;color:#ffe0e0}
+.result-score {font-size:2rem;font-weight:bold}
+.footer-note {
+  color:var(--muted);
+  font-size:.85rem;
+  text-align:center;
+  margin-top:28px;
+}
+@media(max-width:650px) {
+  .grid,.form-grid {grid-template-columns:1fr}
+  header {align-items:flex-start;flex-direction:column}
+}
 </style>
 </head>
 
 <body>
+<main class="container">
 
-<div class="container">
+<header>
+  <div class="brand">MRINAL TEACHES</div>
+  <a class="back" id="backLink" href="index.html">← Back to Subject</a>
+</header>
 
-<a class="back" id="back" href="subject.html">
-← Back to Subject
-</a>
+<section class="hero">
+  <h1>Mrinal AI Teacher</h1>
+  <p class="subtitle">Practise, learn, and build confidence one question at a time.</p>
+  <div class="class-info" id="classInfo">Class 1 | English</div>
+</section>
 
-<h1>Mrinal AI Teacher</h1>
+<section id="mainMenu" class="grid">
+  <article class="card">
+    <div class="card-icon">🤖</div>
+    <h2>AI Quiz Generator</h2>
+    <p>Create a practice quiz on a topic and test what you know.</p>
+    <button onclick="openMode('generator')">Generate a Quiz</button>
+  </article>
 
-<p class="subtitle" id="classInfo"></p>
+  <article class="card">
+    <div class="card-icon">👨‍🏫</div>
+    <h2>Interactive AI Quiz Teacher</h2>
+    <p>Answer questions one by one and read explanations after each answer.</p>
+    <button onclick="openMode('teacher')">Start Learning</button>
+  </article>
+</section>
 
-<p>Welcome! Choose how you want to practise today.</p>
-
-<!-- MAIN MENU -->
-
-<div id="mainMenu">
-
-  <div class="card mode-card"
-       onclick="openMode('generator')">
-
-    <h2>🤖 AI Quiz Generator</h2>
-
-    <p>Create a quiz on your chosen topic and test your knowledge.</p>
-
-    <button type="button">Generate a Quiz</button>
-
-  </div>
-
-  <div class="card mode-card"
-       onclick="openMode('teacher')">
-
-    <h2>👨‍🏫 Interactive AI Quiz Teacher</h2>
-
-    <p>Answer questions one by one, receive explanations and learn as you practise.</p>
-
-    <button type="button">Start Learning</button>
-
-  </div>
-
-</div>
-
-<!-- SETTINGS -->
-
-<div id="settings" class="card hidden">
-
+<section id="settings" class="panel hidden">
   <h2 id="modeTitle">Quiz Settings</h2>
 
-  <p class="note">
-    Select your topic, difficulty and the number of questions.
+  <div class="form-grid">
+    <div class="full">
+      <label for="topic">Topic or chapter</label>
+      <input id="topic" placeholder="For example: Plants, Fractions, Nouns">
+    </div>
+
+    <div>
+      <label for="difficulty">Difficulty</label>
+      <select id="difficulty">
+        <option>Easy</option>
+        <option selected>Medium</option>
+        <option>Hard</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="questionCount">Number of questions (1–100)</label>
+      <input id="questionCount" type="number" min="1" max="100" value="5">
+    </div>
+  </div>
+
+  <p class="notice">
+    This version uses sample questions. Each subject currently has five questions.
+    Live AI question generation is not connected yet.
   </p>
 
-  <label for="topic">Topic or Chapter</label>
+  <div class="button-row">
+    <button onclick="startQuiz()">Start Quiz</button>
+    <button class="secondary" onclick="goHome()">Back</button>
+  </div>
+</section>
 
-  <input
-    id="topic"
-    type="text"
-    placeholder="Example: Fractions, Plants, Grammar"
-  >
-
-  <label for="difficulty">Difficulty</label>
-
-  <select id="difficulty">
-    <option value="Easy">Easy</option>
-    <option value="Medium">Medium</option>
-    <option value="Hard">Hard</option>
-  </select>
-
-  <label for="questionCount">
-    Number of Questions (1–100)
-  </label>
-
-  <input
-    id="questionCount"
-    type="number"
-    min="1"
-    max="100"
-    value="5"
-  >
-
-  <p class="note">
-    Choose any whole number from 1 to 100.
-    The current sample question bank has five questions per subject.
-  </p>
-
-  <button type="button" onclick="startQuiz()">
-    Start Quiz
-  </button>
-
-  <button type="button"
-          class="secondary"
-          onclick="goHome()">
-    Back
-  </button>
-
-</div>
-
-<!-- QUIZ AREA -->
-
-<div id="quizArea" class="card hidden">
-
-  <h2 id="quizTitle">Your Quiz</h2>
-
-  <p id="quizDescription" class="note"></p>
-
-  <p id="questionProgress"></p>
+<section id="quizArea" class="panel hidden">
+  <div class="quiz-top">
+    <span id="questionProgress"></span>
+    <span id="scoreLive">Score: 0</span>
+  </div>
 
   <div class="progress-track">
-    <div id="progressFill" class="progress-fill"></div>
+    <div class="progress-fill" id="progressFill"></div>
   </div>
 
-  <div id="quiz"></div>
+  <h2 id="quizTitle">Practice Quiz</h2>
+  <p class="notice" id="quizDescription"></p>
 
-  <p id="result"></p>
+  <h3 id="questionText"></h3>
+  <div id="options"></div>
 
-  <button
-    id="nextButton"
-    type="button"
-    onclick="nextQuestion()"
-    class="hidden">
-    Next Question
-  </button>
+  <div id="feedback" class="feedback hidden" aria-live="polite"></div>
 
-  <button
-    id="retryButton"
-    type="button"
-    onclick="retryQuiz()"
-    class="hidden">
-    Retry Quiz
-  </button>
+  <div class="button-row">
+    <button id="submitButton" onclick="checkAnswer()">Submit Answer</button>
+    <button id="nextButton" class="hidden" onclick="nextQuestion()">Next Question</button>
+    <button class="secondary" onclick="goHome()">Exit Quiz</button>
+  </div>
+</section>
 
-  <button
-    type="button"
-    class="secondary"
-    onclick="goHome()">
-    Back to Menu
-  </button>
+<section id="resultPanel" class="panel hidden">
+  <h2>Quiz completed!</h2>
+  <div class="result-score" id="finalScore"></div>
+  <p id="finalMessage" class="subtitle"></p>
+  <div class="button-row">
+    <button onclick="retryQuiz()">Try Again</button>
+    <button class="secondary" onclick="goHome()">Back to Mrinal AI Teacher</button>
+  </div>
+</section>
 
-</div>
+<p class="footer-note">
+  Mrinal Teaches · Sample practice mode. Live AI is not connected yet.
+</p>
 
-</div>
+</main>
 
 <script>
+"use strict";
 
-// READ CLASS AND SUBJECT
-
-const params = new URLSearchParams(window.location.search);
-
+const params = new URLSearchParams(location.search);
 const grade = params.get("class") || "1";
 const subject = params.get("subject") || "English";
 
 document.getElementById("classInfo").textContent =
   "Class " + grade + " | " + subject;
 
-document.getElementById("back").href =
+document.getElementById("backLink").href =
   "subject.html?class=" + encodeURIComponent(grade) +
   "&subject=" + encodeURIComponent(subject);
 
-
-// QUIZ VARIABLES
-
-let selectedMode = "";
-let currentQuestion = 0;
-let score = 0;
-let totalQuestions = 5;
-let questions = [];
-let answered = false;
-let originalQuestions = [];
-
-
-// SUBJECT-WISE QUESTION BANKS
-
+// SUBJECT-WISE SAMPLE QUESTIONS
 const sampleQuestionBanks = {
 
-  "English": [
-    {
-      question: "Which of these is a vowel?",
-      options: ["B", "C", "E", "D"],
-      answer: "E",
-      explanation: "E is a vowel."
-    },
-    {
-      question: "What is the plural of book?",
-      options: ["Bookes", "Books", "Bookies", "Book"],
-      answer: "Books",
-      explanation: "We add s to make book plural."
-    },
-    {
-      question: "Which word is a naming word?",
-      options: ["Run", "Beautiful", "School", "Quickly"],
-      answer: "School",
-      explanation: "A noun names a person, place, animal or thing."
-    },
-    {
-      question: "Choose the opposite of Happy.",
-      options: ["Joyful", "Sad", "Glad", "Cheerful"],
-      answer: "Sad",
-      explanation: "Sad is the opposite of happy."
-    },
-    {
-      question: "Which sentence is correct?",
-      options: [
-        "She are happy.",
-        "She is happy.",
-        "She am happy.",
-        "She be happy."
-      ],
-      answer: "She is happy.",
-      explanation: "We use is with she."
-    }
-  ],
+"English": [
+{question:"Which of these is a vowel?",options:["B","C","E","D"],answer:"E",explanation:"E is a vowel."},
+{question:"What is the plural of book?",options:["Bookes","Books","Bookies","Book"],answer:"Books",explanation:"We usually add s to make book plural."},
+{question:"Which word is a noun?",options:["Run","Beautiful","School","Quickly"],answer:"School",explanation:"A noun names a person, place, animal or thing."},
+{question:"Choose the opposite of happy.",options:["Joyful","Sad","Glad","Cheerful"],answer:"Sad",explanation:"Sad is the opposite of happy."},
+{question:"Which sentence is correct?",options:["She are happy.","She is happy.","She am happy.","She be happy."],answer:"She is happy.",explanation:"We use is with she."}
+],
 
-  "Hindi": [
-    {
-      question: "हिंदी वर्णमाला में पहला स्वर कौन-सा है?",
-      options: ["अ", "क", "च", "त"],
-      answer: "अ",
-      explanation: "अ हिंदी वर्णमाला का पहला स्वर है।"
-    },
-    {
-      question: "कमल क्या है?",
-      options: ["फल", "फूल", "जानवर", "पक्षी"],
-      answer: "फूल",
-      explanation: "कमल एक फूल है।"
-    },
-    {
-      question: "दिन का विलोम शब्द क्या है?",
-      options: ["सुबह", "शाम", "रात", "दोपहर"],
-      answer: "रात",
-      explanation: "दिन का विलोम रात है।"
-    },
-    {
-      question: "संज्ञा किसका नाम बताती है?",
-      options: ["व्यक्ति", "स्थान", "वस्तु", "ये सभी"],
-      answer: "ये सभी",
-      explanation: "संज्ञा व्यक्ति, स्थान और वस्तु का नाम बताती है।"
-    },
-    {
-      question: "सूरज का एक पर्यायवाची शब्द कौन-सा है?",
-      options: ["चंद्रमा", "सूर्य", "तारा", "बादल"],
-      answer: "सूर्य",
-      explanation: "सूर्य, सूरज का पर्यायवाची शब्द है।"
-    }
-  ],
+"Hindi": [
+{question:"हिंदी वर्णमाला में पहला स्वर कौन-सा है?",options:["अ","क","च","त"],answer:"अ",explanation:"अ हिंदी वर्णमाला का पहला स्वर है।"},
+{question:"कमल क्या है?",options:["फल","फूल","जानवर","पक्षी"],answer:"फूल",explanation:"कमल एक फूल है।"},
+{question:"दिन का विलोम शब्द क्या है?",options:["सुबह","शाम","रात","दोपहर"],answer:"रात",explanation:"दिन का विलोम रात है।"},
+{question:"संज्ञा किसका नाम बताती है?",options:["व्यक्ति","स्थान","वस्तु","ये सभी"],answer:"ये सभी",explanation:"संज्ञा व्यक्ति, स्थान और वस्तु का नाम बताती है।"},
+{question:"सूरज का एक पर्यायवाची शब्द कौन-सा है?",options:["चंद्रमा","सूर्य","तारा","बादल"],answer:"सूर्य",explanation:"सूर्य, सूरज का पर्यायवाची शब्द है।"}
+],
 
-  "Maths": [
-    {
-      question: "What is 5 + 3?",
-      options: ["6", "7", "8", "9"],
-      answer: "8",
-      explanation: "5 + 3 = 8."
-    },
-    {
-      question: "What is 10 - 4?",
-      options: ["4", "5", "6", "7"],
-      answer: "6",
-      explanation: "10 - 4 = 6."
-    },
-    {
-      question: "What is 4 × 3?",
-      options: ["7", "10", "12", "14"],
-      answer: "12",
-      explanation: "4 multiplied by 3 equals 12."
-    },
-    {
-      question: "How many sides does a triangle have?",
-      options: ["2", "3", "4", "5"],
-      answer: "3",
-      explanation: "A triangle has three sides."
-    },
-    {
-      question: "What is half of 20?",
-      options: ["5", "10", "15", "20"],
-      answer: "10",
-      explanation: "20 divided by 2 equals 10."
-    }
-  ],
+"Maths": [
+{question:"What is 5 + 3?",options:["6","7","8","9"],answer:"8",explanation:"5 + 3 = 8."},
+{question:"What is 10 - 4?",options:["4","5","6","7"],answer:"6",explanation:"10 - 4 = 6."},
+{question:"What is 4 × 3?",options:["7","10","12","14"],answer:"12",explanation:"4 multiplied by 3 equals 12."},
+{question:"How many sides does a triangle have?",options:["2","3","4","5"],answer:"3",explanation:"A triangle has three sides."},
+{question:"What is half of 20?",options:["5","10","15","20"],answer:"10",explanation:"20 divided by 2 equals 10."}
+],
 
-  "EVS": [
-    {
-      question: "Which part of a plant absorbs water?",
-      options: ["Flower", "Leaf", "Root", "Fruit"],
-      answer: "Root",
-      explanation: "Roots absorb water from the soil."
-    },
-    {
-      question: "Which animal gives us wool?",
-      options: ["Cow", "Sheep", "Dog", "Cat"],
-      answer: "Sheep",
-      explanation: "Sheep provide wool."
-    },
-    {
-      question: "Which of these is a source of water?",
-      options: ["River", "Chair", "Book", "Road"],
-      answer: "River",
-      explanation: "Rivers are natural sources of water."
-    },
-    {
-      question: "Which sense organ helps us hear?",
-      options: ["Eyes", "Ears", "Nose", "Tongue"],
-      answer: "Ears",
-      explanation: "Our ears help us hear sounds."
-    },
-    {
-      question: "What should we do before eating?",
-      options: ["Wash hands", "Play", "Sleep", "Run"],
-      answer: "Wash hands",
-      explanation: "Washing hands helps keep us healthy."
-    }
-  ],
+"EVS": [
+{question:"Which part of a plant absorbs water?",options:["Flower","Leaf","Root","Fruit"],answer:"Root",explanation:"Roots absorb water from soil."},
+{question:"Which animal gives us wool?",options:["Cow","Sheep","Dog","Cat"],answer:"Sheep",explanation:"Sheep provide wool."},
+{question:"Which of these is a source of water?",options:["River","Chair","Book","Road"],answer:"River",explanation:"Rivers are natural sources of water."},
+{question:"Which sense organ helps us hear?",options:["Eyes","Ears","Nose","Tongue"],answer:"Ears",explanation:"Our ears help us hear sounds."},
+{question:"What should we do before eating?",options:["Wash hands","Play","Sleep","Run"],answer:"Wash hands",explanation:"Washing hands helps keep us healthy."}
+],
 
-  "Science": [
-    {
-      question: "Which planet do we live on?",
-      options: ["Mars", "Earth", "Jupiter", "Venus"],
-      answer: "Earth",
-      explanation: "We live on planet Earth."
-    },
-    {
-      question: "Which gas do humans need to breathe?",
-      options: ["Oxygen", "Helium", "Hydrogen", "Carbon dioxide"],
-      answer: "Oxygen",
-      explanation: "Humans need oxygen for respiration."
-    },
-    {
-      question: "What is the boiling point of water at sea level?",
-      options: ["50°C", "75°C", "100°C", "150°C"],
-      answer: "100°C",
-      explanation: "Water boils at 100°C at standard atmospheric pressure."
-    },
-    {
-      question: "Which organ pumps blood around the body?",
-      options: ["Brain", "Heart", "Lungs", "Stomach"],
-      answer: "Heart",
-      explanation: "The heart pumps blood around the body."
-    },
-    {
-      question: "What is Earth's main natural source of light?",
-      options: ["Moon", "Stars", "Sun", "Clouds"],
-      answer: "Sun",
-      explanation: "The Sun is Earth's main natural source of light."
-    }
-  ],
+"Science": [
+{question:"Which planet do we live on?",options:["Mars","Earth","Jupiter","Venus"],answer:"Earth",explanation:"We live on planet Earth."},
+{question:"Which gas do humans need to breathe?",options:["Oxygen","Helium","Hydrogen","Carbon dioxide"],answer:"Oxygen",explanation:"Humans need oxygen for respiration."},
+{question:"What is the boiling point of water at sea level?",options:["50°C","75°C","100°C","150°C"],answer:"100°C",explanation:"Water boils at 100°C at standard atmospheric pressure."},
+{question:"Which organ pumps blood around the body?",options:["Brain","Heart","Lungs","Stomach"],answer:"Heart",explanation:"The heart pumps blood around the body."},
+{question:"What is Earth's main natural source of light?",options:["Moon","Stars","Sun","Clouds"],answer:"Sun",explanation:"The Sun is Earth's main natural source of light."}
+],
 
-  "Social Studies": [
-    {
-      question: "What is the capital of India?",
-      options: ["Mumbai", "New Delhi", "Kolkata", "Chennai"],
-      answer: "New Delhi",
-      explanation: "New Delhi is the capital of India."
-    },
-    {
-      question: "Which planet is known as the Red Planet?",
-      options: ["Earth", "Mars", "Venus", "Saturn"],
-      answer: "Mars",
-      explanation: "Mars is often called the Red Planet."
-    },
-    {
-      question: "Which is the largest continent?",
-      options: ["Africa", "Europe", "Asia", "Australia"],
-      answer: "Asia",
-      explanation: "Asia is the largest continent."
-    },
-    {
-      question: "What do we call a drawing of the Earth or a place?",
-      options: ["Map", "Story", "Poem", "Letter"],
-      answer: "Map",
-      explanation: "A map represents the Earth or a part of it."
-    },
-    {
-      question: "Who leads the Government of India?",
-      options: ["Prime Minister", "Mayor", "Governor", "Principal"],
-      answer: "Prime Minister",
-      explanation: "The Prime Minister leads the Union Government."
-    }
-  ]
+"Social Studies": [
+{question:"What is the capital of India?",options:["Mumbai","New Delhi","Kolkata","Chennai"],answer:"New Delhi",explanation:"New Delhi is the capital of India."},
+{question:"Which planet is known as the Red Planet?",options:["Earth","Mars","Venus","Saturn"],answer:"Mars",explanation:"Mars is often called the Red Planet."},
+{question:"Which is the largest continent?",options:["Africa","Europe","Asia","Australia"],answer:"Asia",explanation:"Asia is the largest continent."},
+{question:"What do we call a drawing of the Earth or a place?",options:["Map","Story","Poem","Letter"],answer:"Map",explanation:"A map represents the Earth or part of it."},
+{question:"Who leads the Union Government of India?",options:["Prime Minister","Mayor","Governor","Principal"],answer:"Prime Minister",explanation:"The Prime Minister leads the Union Government."}
+]
 
 };
 
+let selectedMode = "generator";
+let currentQuestion = 0;
+let score = 0;
+let totalQuestions = 0;
+let questions = [];
+let answered = false;
+let lastTopic = "";
+let lastDifficulty = "Medium";
 
-// OPEN SELECTED MODE
+const el = id => document.getElementById(id);
+
+function showOnly(section) {
+  ["mainMenu","settings","quizArea","resultPanel"].forEach(id => {
+    el(id).classList.toggle("hidden",id !== section);
+  });
+}
 
 function openMode(mode) {
-
   selectedMode = mode;
-
-  document.getElementById("mainMenu").classList.add("hidden");
-
-  document.getElementById("settings").classList.remove("hidden");
-
-  document.getElementById("modeTitle").textContent =
-    mode === "generator"
-    ? "AI Quiz Generator Settings"
-    : "Interactive AI Quiz Teacher Settings";
-
+  el("modeTitle").textContent =
+    mode === "generator" ? "AI Quiz Generator Settings" :
+    "Interactive AI Quiz Teacher Settings";
+  showOnly("settings");
 }
-
-
-// RETURN TO MENU
 
 function goHome() {
-
-  document.getElementById("mainMenu").classList.remove("hidden");
-
-  document.getElementById("settings").classList.add("hidden");
-
-  document.getElementById("quizArea").classList.add("hidden");
-
-  document.getElementById("result").textContent = "";
-
-  document.getElementById("quiz").innerHTML = "";
-
-  document.getElementById("progressFill").style.width = "0%";
-
+  showOnly("mainMenu");
 }
 
-
-// START QUIZ
-
 function startQuiz() {
-
-  const topic =
-    document.getElementById("topic").value.trim();
-
-  const count =
-    Number(document.getElementById("questionCount").value);
+  const topic = el("topic").value.trim();
+  const count = Number(el("questionCount").value);
+  const bank = sampleQuestionBanks[subject];
 
   if (!topic) {
     alert("Please enter a topic or chapter.");
+    el("topic").focus();
     return;
   }
 
@@ -1402,110 +364,87 @@ function startQuiz() {
     return;
   }
 
-  const bank = sampleQuestionBanks[subject];
-
   if (!bank) {
     alert("Sample questions are not available for this subject yet.");
     return;
   }
 
   if (count > bank.length) {
-    alert(
-      "This subject currently has " + bank.length +
-      " sample questions. Larger quizzes will be available after AI is connected."
-    );
+    alert("This subject currently has " + bank.length +
+      " sample questions. Please choose 1–" + bank.length +
+      ". Larger quizzes will be possible after AI is connected.");
     return;
   }
 
+  lastTopic = topic;
+  lastDifficulty = el("difficulty").value;
   totalQuestions = count;
-
   currentQuestion = 0;
-
   score = 0;
-
-  answered = false;
 
   questions = [...bank]
     .sort(() => Math.random() - 0.5)
-    .slice(0, totalQuestions);
+    .slice(0,totalQuestions);
 
-  originalQuestions = [...questions];
+  el("quizTitle").textContent =
+    selectedMode === "generator" ?
+    "AI Quiz Generator · Practice Quiz" :
+    "Interactive AI Quiz Teacher · Practice Quiz";
 
-  document.getElementById("settings").classList.add("hidden");
+  el("quizDescription").textContent =
+    "Class " + grade + " | " + subject + " | " +
+    lastTopic + " | " + lastDifficulty + " | " +
+    totalQuestions + " questions";
 
-  document.getElementById("quizArea").classList.remove("hidden");
-
-  document.getElementById("quizTitle").textContent =
-    selectedMode === "generator"
-    ? "AI Quiz Generator"
-    : "Interactive AI Quiz Teacher";
-
-  document.getElementById("quizDescription").textContent =
-    "Class " + grade + " | " + subject +
-    " | " + topic +
-    " | " + document.getElementById("difficulty").value +
-    " | " + totalQuestions + " questions";
-
+  showOnly("quizArea");
   showQuestion();
-
 }
-
-
-// SHOW QUESTION
 
 function showQuestion() {
-
   answered = false;
-
   const q = questions[currentQuestion];
 
-  document.getElementById("questionProgress").textContent =
-    "Question " + (currentQuestion + 1) +
-    " of " + totalQuestions;
+  el("questionProgress").textContent =
+    "Question " + (currentQuestion + 1) + " of " + totalQuestions;
 
-  document.getElementById("progressFill").style.width =
-    ((currentQuestion + 1) / totalQuestions * 100) + "%";
+  el("scoreLive").textContent = "Score: " + score;
 
-  document.getElementById("result").textContent = "";
+  el("progressFill").style.width =
+    (currentQuestion / totalQuestions * 100) + "%";
 
-  document.getElementById("nextButton").classList.add("hidden");
+  el("questionText").textContent = q.question;
+  el("feedback").className = "feedback hidden";
+  el("feedback").textContent = "";
 
-  document.getElementById("retryButton").classList.add("hidden");
+  el("submitButton").classList.remove("hidden");
+  el("nextButton").classList.add("hidden");
 
-  let html = "<div class='question'><h3>" +
-    q.question + "</h3>";
+  const box = el("options");
+  box.replaceChildren();
 
-  q.options.forEach(option => {
+  q.options.forEach((option,index) => {
+    const label = document.createElement("label");
+    label.className = "option";
 
-    html +=
-      "<label class='option'>" +
-      "<input type='radio' name='answer' value='" +
-      option + "'>" +
-      option +
-      "</label>";
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "answer";
+    radio.value = option;
+    radio.id = "option" + index;
 
+    const text = document.createElement("span");
+    text.textContent = option;
+
+    label.append(radio,text);
+    box.appendChild(label);
   });
-
-  html +=
-    "<button type='button' onclick='checkAnswer()'>" +
-    "Submit Answer</button>";
-
-  html += "</div>";
-
-  document.getElementById("quiz").innerHTML = html;
-
 }
 
-
-// CHECK ANSWER
-
 function checkAnswer() {
-
   if (answered) return;
 
-  const selected = document.querySelector(
-    "input[name='answer']:checked"
-  );
+  const selected =
+    document.querySelector('input[name="answer"]:checked');
 
   if (!selected) {
     alert("Please select an answer first.");
@@ -1515,98 +454,72 @@ function checkAnswer() {
   answered = true;
 
   const q = questions[currentQuestion];
-
   const correct = selected.value === q.answer;
+  const feedback = el("feedback");
 
   if (correct) {
-
     score++;
-
-    document.getElementById("result").textContent =
-      "Correct! " + q.explanation;
-
+    feedback.className = "feedback correct";
+    feedback.textContent = "Correct! " + q.explanation;
   } else {
-
-    document.getElementById("result").textContent =
-      "Not quite. Correct answer: " +
+    feedback.className = "feedback incorrect";
+    feedback.textContent =
+      "Not quite. The correct answer is " +
       q.answer + ". " + q.explanation;
-
   }
 
-  document.getElementById("nextButton").textContent =
-    currentQuestion === totalQuestions - 1
-    ? "See Final Score"
-    : "Next Question";
+  document.querySelectorAll('input[name="answer"]').forEach(input => {
+    input.disabled = true;
+  });
 
-  document.getElementById("nextButton").classList.remove("hidden");
+  el("scoreLive").textContent = "Score: " + score;
+  el("submitButton").classList.add("hidden");
 
+  el("nextButton").textContent =
+    currentQuestion === totalQuestions - 1 ?
+    "See Final Score" : "Next Question";
+
+  el("nextButton").classList.remove("hidden");
 }
 
-
-// NEXT QUESTION
-
 function nextQuestion() {
-
   currentQuestion++;
 
   if (currentQuestion >= totalQuestions) {
-
     finishQuiz();
-
   } else {
-
     showQuestion();
-
   }
-
 }
-
-
-// FINAL SCORE
 
 function finishQuiz() {
+  el("progressFill").style.width = "100%";
 
-  const percentage =
-    Math.round((score / totalQuestions) * 100);
+  const percentage = Math.round(score / totalQuestions * 100);
 
-  document.getElementById("questionProgress").textContent =
-    "Quiz Completed!";
+  el("finalScore").textContent =
+    score + " / " + totalQuestions + " (" + percentage + "%)";
 
-  document.getElementById("progressFill").style.width = "100%";
+  let message = "Good effort! Keep practising and learning.";
 
-  document.getElementById("quiz").innerHTML = "";
+  if (percentage === 100) {
+    message = "Excellent work! You answered every question correctly.";
+  } else if (percentage >= 70) {
+    message = "Great work! You have a good understanding of these questions.";
+  } else if (percentage >= 40) {
+    message = "Nice try! Review the explanations and practise again.";
+  }
 
-  document.getElementById("result").textContent =
-    "Your score: " + score +
-    " out of " + totalQuestions +
-    " (" + percentage + "%)";
-
-  document.getElementById("nextButton").classList.add("hidden");
-
-  document.getElementById("retryButton").classList.remove("hidden");
-
+  el("finalMessage").textContent = message;
+  showOnly("resultPanel");
 }
-
-
-// RETRY QUIZ
 
 function retryQuiz() {
-
-  questions = [...originalQuestions];
-
-  currentQuestion = 0;
-
-  score = 0;
-
-  showQuestion();
-
+  el("questionCount").value = totalQuestions;
+  el("topic").value = lastTopic;
+  el("difficulty").value = lastDifficulty;
+  startQuiz();
 }
-
 </script>
-
 </body>
 </html>
-
-
-
-
