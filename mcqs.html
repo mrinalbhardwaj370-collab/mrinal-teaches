@@ -1,22 +1,4 @@
 
-Continued from your past chat
-I pasted it and committed change.
-Excellent! Now the quiz is connected to the subject-wise question banks. 🎉
-
-Step 3 — Test the changes
-Open Mrinal Teaches.
-
-Please test these three things:
-
-Open Maths → Practice MCQs and start a quiz with 5 questions.
-
-Go back and open English → Practice MCQs. Check that the questions are different.
-
-Try entering 6 questions. It should show a message explaining that only 5 sample questions are currently available.
-
-Expected result Each subject should use its own questions, in a randomized order.
-
-Tell me whether all three tests work. Then we'll improve the score screen and add a progress bar.
 
 <!DOCTYPE html>
 <html lang="en">
@@ -443,20 +425,6 @@ function finishQuiz() {
 
 </body>
 </html>
-I checked your entire code carefully. I found the problem, but don't worry—we can fix it.
-
-There are three issues:
-
-The sampleQuestionBanks object containing the six subjects is missing.
-
-The const bank = sampleQuestionBanks[subject] code was accidentally placed outside startQuiz().
-
-Some leftover questions from the old sampleQuestions array are still present.
-
-Because of these issues, the JavaScript won't run correctly.
-
-Step 1 — Replace the entire JavaScript section
-In GitHub, open mcqs.html and find:
 
 <script>
 
