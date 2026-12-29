@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practice MCQs - Mrinal Teaches</title>
+<title>Mrinal AI Teacher - Mrinal Teaches</title>
 
 <style>
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
   padding: 30px 20px;
@@ -13,11 +15,16 @@ body {
   color: #f4f1e9;
   font-family: Arial, sans-serif;
 }
+
 .container {
   max-width: 850px;
   margin: auto;
 }
+
 h1 { color: #c9f36b; }
+
+.subtitle { color: #b9bbc2; }
+
 .card {
   background: #191b20;
   border: 1px solid #303239;
@@ -25,7 +32,18 @@ h1 { color: #c9f36b; }
   padding: 22px;
   margin-top: 22px;
 }
-button, a {
+
+.mode-card {
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.mode-card:hover {
+  border-color: #c9f36b;
+  transform: translateY(-2px);
+}
+
+button, a.button {
   display: inline-block;
   background: #c9f36b;
   color: #101114;
@@ -36,44 +54,163 @@ button, a {
   text-decoration: none;
   cursor: pointer;
 }
-.question {
-  margin: 20px 0;
+
+button:hover, a.button:hover {
+  background: #d9ff83;
 }
+
+.back {
+  color: #c9f36b;
+  text-decoration: none;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 9px;
+  border: 1px solid #454750;
+  background: #101114;
+  color: white;
+}
+
+label {
+  display: block;
+  margin-top: 17px;
+  font-weight: bold;
+}
+
+.hidden { display: none; }
+
+.question {
+  background: #22252c;
+  padding: 16px;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+
 .option {
   display: block;
   margin: 12px 0;
 }
+
+.option input {
+  width: auto;
+  margin-right: 8px;
+}
+
 #result {
   color: #c9f36b;
   font-weight: bold;
 }
+
+.note {
+  color: #aeb0b8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
 </style>
 </head>
 
 <body>
 <div class="container">
 
-<a id="back" href="subject.html">← Back to Subject</a>
+<a class="back" id="back" href="subject.html">
+← Back to Subject
+</a>
 
-<h1 id="heading">Practice MCQs</h1>
-<p id="classInfo"></p>
+<h1>Mrinal AI Teacher</h1>
 
-<div class="card">
-  <h2>Quiz</h2>
-  <p>Questions for this subject will be added here.</p>
+<p class="subtitle" id="classInfo"></p>
+
+<p>Welcome! Choose how you want to practise today.</p>
+
+<!-- MAIN MENU -->
+
+<div id="mainMenu">
+
+  <div class="card mode-card" onclick="openMode('generator')">
+    <h2>🤖 AI Quiz Generator</h2>
+    <p>Create a quiz on any topic and test your knowledge.</p>
+    <button type="button">Generate a Quiz</button>
+  </div>
+
+  <div class="card mode-card" onclick="openMode('teacher')">
+    <h2>👨‍🏫 Interactive AI Quiz Teacher</h2>
+    <p>Answer questions one by one, receive hints and learn from explanations.</p>
+    <button type="button">Start Learning</button>
+  </div>
+
+</div>
+
+<!-- QUIZ SETTINGS -->
+
+<div id="settings" class="card hidden">
+
+  <h2 id="modeTitle">Quiz Settings</h2>
+
+  <label for="topic">Topic or Chapter</label>
+  <input id="topic" type="text"
+         placeholder="Example: Fractions, Plants, Grammar">
+
+  <label for="difficulty">Difficulty</label>
+  <select id="difficulty">
+    <option value="Easy">Easy</option>
+    <option value="Medium">Medium</option>
+    <option value="Hard">Hard</option>
+  </select>
+
+  <label for="questionCount">Number of Questions (1–100)</label>
+  <input id="questionCount" type="number"
+         min="1" max="100" value="10">
+
+  <p class="note">
+    You can choose any number between 1 and 100.
+  </p>
+
+  <button type="button" onclick="startQuiz()">
+    Continue
+  </button>
+
+  <button type="button" onclick="goHome()">
+    Back
+  </button>
+
+</div>
+
+<!-- QUIZ AREA -->
+
+<div id="quizArea" class="card hidden">
+
+  <h2 id="quizTitle">Your Practice Quiz</h2>
+
+  <p id="quizDescription" class="note"></p>
+
+  <p id="questionProgress"></p>
+
   <div id="quiz"></div>
+
   <p id="result"></p>
+
+  <button id="nextButton" type="button"
+          onclick="nextQuestion()" class="hidden">
+    Next Question
+  </button>
+
+  <button type="button" onclick="goHome()">
+    Back to Menu
+  </button>
+
 </div>
 
 </div>
 
 <script>
 const params = new URLSearchParams(window.location.search);
+
 const grade = params.get("class") || "1";
 const subject = params.get("subject") || "English";
-
-document.getElementById("heading").textContent =
-  subject + " - Practice MCQs";
 
 document.getElementById("classInfo").textContent =
   "Class " + grade + " | " + subject;
@@ -81,6 +218,183 @@ document.getElementById("classInfo").textContent =
 document.getElementById("back").href =
   "subject.html?class=" + encodeURIComponent(grade) +
   "&subject=" + encodeURIComponent(subject);
+
+let selectedMode = "";
+let currentQuestion = 0;
+let score = 0;
+let totalQuestions = 10;
+let questions = [];
+let answered = false;
+
+// Sample questions for testing only.
+// Real AI-generated questions will be connected later.
+const sampleQuestions = [
+  {
+    question: "Which of these is a vowel?",
+    options: ["B", "C", "E", "D"],
+    answer: "E",
+    explanation: "E is a vowel."
+  },
+  {
+    question: "How many days are there in a week?",
+    options: ["5", "6", "7", "8"],
+    answer: "7",
+    explanation: "A week has seven days."
+  },
+  {
+    question: "Which planet do we live on?",
+    options: ["Mars", "Earth", "Jupiter", "Venus"],
+    answer: "Earth",
+    explanation: "We live on planet Earth."
+  }
+];
+
+function openMode(mode) {
+  selectedMode = mode;
+
+  document.getElementById("mainMenu").classList.add("hidden");
+  document.getElementById("settings").classList.remove("hidden");
+
+  document.getElementById("modeTitle").textContent =
+    mode === "generator"
+    ? "AI Quiz Generator Settings"
+    : "AI Quiz Teacher Settings";
+}
+
+function goHome() {
+  document.getElementById("mainMenu").classList.remove("hidden");
+  document.getElementById("settings").classList.add("hidden");
+  document.getElementById("quizArea").classList.add("hidden");
+  document.getElementById("result").textContent = "";
+}
+
+function startQuiz() {
+  const topic = document.getElementById("topic").value.trim();
+  const count = Number(document.getElementById("questionCount").value);
+
+  if (!topic) {
+    alert("Please enter a topic or chapter.");
+    return;
+  }
+
+  if (!Number.isInteger(count) || count < 1 || count > 100) {
+    alert("Please choose a number between 1 and 100.");
+    return;
+  }
+
+  totalQuestions = count;
+  currentQuestion = 0;
+  score = 0;
+
+  document.getElementById("settings").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+
+  document.getElementById("quizTitle").textContent =
+    selectedMode === "generator"
+    ? "AI Quiz Generator"
+    : "Interactive AI Quiz Teacher";
+
+  document.getElementById("quizDescription").textContent =
+    "Class " + grade + " | " + subject +
+    " | " + topic +
+    " | " + document.getElementById("difficulty").value +
+    " | " + totalQuestions + " questions";
+
+  // Temporary sample quiz.
+  // The real AI service will generate questions in the backend later.
+  questions = Array.from(
+    { length: totalQuestions },
+    (_, i) => sampleQuestions[i % sampleQuestions.length]
+  );
+
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+
+  const q = questions[currentQuestion];
+
+  document.getElementById("questionProgress").textContent =
+    "Question " + (currentQuestion + 1) +
+    " of " + totalQuestions;
+
+  document.getElementById("result").textContent = "";
+  document.getElementById("nextButton").classList.add("hidden");
+
+  let html = "<div class='question'><h3>" +
+    q.question + "</h3>";
+
+  q.options.forEach(option => {
+    html +=
+      "<label class='option'>" +
+      "<input type='radio' name='answer' value='" +
+      option + "'>" + option +
+      "</label>";
+  });
+
+  html += "<button type='button' onclick='checkAnswer()'>Submit Answer</button>";
+  html += "</div>";
+
+  document.getElementById("quiz").innerHTML = html;
+}
+
+function checkAnswer() {
+  if (answered) return;
+
+  const selected = document.querySelector(
+    "input[name='answer']:checked"
+  );
+
+  if (!selected) {
+    alert("Please select an answer first.");
+    return;
+  }
+
+  answered = true;
+
+  const q = questions[currentQuestion];
+  const correct = selected.value === q.answer;
+
+  if (correct) {
+    score++;
+    document.getElementById("result").textContent =
+      "Correct! " + q.explanation;
+  } else {
+    document.getElementById("result").textContent =
+      "Not quite. Correct answer: " + q.answer +
+      ". " + q.explanation;
+  }
+
+  document.getElementById("nextButton").textContent =
+    currentQuestion === totalQuestions - 1
+    ? "See Final Score"
+    : "Next Question";
+
+  document.getElementById("nextButton").classList.remove("hidden");
+}
+
+function nextQuestion() {
+  currentQuestion++;
+
+  if (currentQuestion >= totalQuestions) {
+    finishQuiz();
+  } else {
+    showQuestion();
+  }
+}
+
+function finishQuiz() {
+  document.getElementById("questionProgress").textContent =
+    "Quiz Completed!";
+
+  document.getElementById("quiz").innerHTML = "";
+
+  document.getElementById("result").textContent =
+    "Your score: " + score + " out of " + totalQuestions;
+
+  document.getElementById("nextButton").classList.add("hidden");
+}
 </script>
 
 </body>
