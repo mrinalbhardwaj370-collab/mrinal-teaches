@@ -1,3 +1,23 @@
+
+Continued from your past chat
+I pasted it and committed change.
+Excellent! Now the quiz is connected to the subject-wise question banks. 🎉
+
+Step 3 — Test the changes
+Open Mrinal Teaches.
+
+Please test these three things:
+
+Open Maths → Practice MCQs and start a quiz with 5 questions.
+
+Go back and open English → Practice MCQs. Check that the questions are different.
+
+Try entering 6 questions. It should show a message explaining that only 5 sample questions are currently available.
+
+Expected result Each subject should use its own questions, in a randomized order.
+
+Tell me whether all three tests work. Then we'll improve the score screen and add a progress bar.
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -423,3 +443,1254 @@ function finishQuiz() {
 
 </body>
 </html>
+I checked your entire code carefully. I found the problem, but don't worry—we can fix it.
+
+There are three issues:
+
+The sampleQuestionBanks object containing the six subjects is missing.
+
+The const bank = sampleQuestionBanks[subject] code was accidentally placed outside startQuiz().
+
+Some leftover questions from the old sampleQuestions array are still present.
+
+Because of these issues, the JavaScript won't run correctly.
+
+Step 1 — Replace the entire JavaScript section
+In GitHub, open mcqs.html and find:
+
+<script>
+
+Select everything from <script> through the matching </script> and replace it with the complete code below. Keep the HTML and CSS above it unchanged.
+
+
+const params = new URLSearchParams(window.location.search);
+
+const grade = params.get("class") || "1";
+const subject = params.get("subject") || "English";
+
+document.getElementById("classInfo").textContent =
+  "Class " + grade + " | " + subject;
+
+document.getElementById("back").href =
+  "subject.html?class=" + encodeURIComponent(grade) +
+  "&subject=" + encodeURIComponent(subject);
+
+let selectedMode = "";
+let currentQuestion = 0;
+let score = 0;
+let totalQuestions = 10;
+let questions = [];
+let answered = false;
+
+// SUBJECT-WISE SAMPLE QUESTION BANKS
+
+const sampleQuestionBanks = {
+  "English": [
+    {
+      question: "Which of these is a vowel?",
+      options: ["B", "C", "E", "D"],
+      answer: "E",
+      explanation: "E is a vowel."
+    },
+    {
+      question: "What is the plural of book?",
+      options: ["Bookes", "Books", "Bookies", "Book"],
+      answer: "Books",
+      explanation: "We add s to make book plural."
+    },
+    {
+      question: "Which word is a naming word?",
+      options: ["Run", "Beautiful", "School", "Quickly"],
+      answer: "School",
+      explanation: "A noun names a person, place, animal or thing."
+    },
+    {
+      question: "Choose the opposite of Happy.",
+      options: ["Joyful", "Sad", "Glad", "Cheerful"],
+      answer: "Sad",
+      explanation: "Sad is the opposite of happy."
+    },
+    {
+      question: "Which sentence is correct?",
+      options: ["She are happy.", "She is happy.", "She am happy.", "She be happy."],
+      answer: "She is happy.",
+      explanation: "We use is with she."
+    }
+  ],
+
+  "Hindi": [
+    {
+      question: "हिंदी वर्णमाला में पहला स्वर कौन-सा है?",
+      options: ["अ", "क", "च", "त"],
+      answer: "अ",
+      explanation: "अ हिंदी वर्णमाला का पहला स्वर है।"
+    },
+    {
+      question: "कमल क्या है?",
+      options: ["फल", "फूल", "जानवर", "पक्षी"],
+      answer: "फूल",
+      explanation: "कमल एक फूल है।"
+    },
+    {
+      question: "दिन का विलोम शब्द क्या है?",
+      options: ["सुबह", "शाम", "रात", "दोपहर"],
+      answer: "रात",
+      explanation: "दिन का विलोम रात है।"
+    },
+    {
+      question: "संज्ञा किसका नाम बताती है?",
+      options: ["व्यक्ति", "स्थान", "वस्तु", "ये सभी"],
+      answer: "ये सभी",
+      explanation: "संज्ञा व्यक्ति, स्थान और वस्तु का नाम बताती है।"
+    },
+    {
+      question: "सूरज का एक पर्यायवाची शब्द कौन-सा है?",
+      options: ["चंद्रमा", "सूर्य", "तारा", "बादल"],
+      answer: "सूर्य",
+      explanation: "सूर्य, सूरज का पर्यायवाची शब्द है।"
+    }
+  ],
+
+  "Maths": [
+    {
+      question: "What is 5 + 3?",
+      options: ["6", "7", "8", "9"],
+      answer: "8",
+      explanation: "5 + 3 = 8."
+    },
+    {
+      question: "What is 10 - 4?",
+      options: ["4", "5", "6", "7"],
+      answer: "6",
+      explanation: "10 - 4 = 6."
+    },
+    {
+      question: "What is 4 × 3?",
+      options: ["7", "10", "12", "14"],
+      answer: "12",
+      explanation: "4 multiplied by 3 equals 12."
+    },
+    {
+      question: "How many sides does a triangle have?",
+      options: ["2", "3", "4", "5"],
+      answer: "3",
+      explanation: "A triangle has three sides."
+    },
+    {
+      question: "What is half of 20?",
+      options: ["5", "10", "15", "20"],
+      answer: "10",
+      explanation: "20 divided by 2 equals 10."
+    }
+  ],
+
+  "EVS": [
+    {
+      question: "Which part of a plant absorbs water?",
+      options: ["Flower", "Leaf", "Root", "Fruit"],
+      answer: "Root",
+      explanation: "Roots absorb water from the soil."
+    },
+    {
+      question: "Which animal gives us wool?",
+      options: ["Cow", "Sheep", "Dog", "Cat"],
+      answer: "Sheep",
+      explanation: "Sheep provide wool."
+    },
+    {
+      question: "Which of these is a source of water?",
+      options: ["River", "Chair", "Book", "Road"],
+      answer: "River",
+      explanation: "Rivers are natural sources of water."
+    },
+    {
+      question: "Which sense organ helps us hear?",
+      options: ["Eyes", "Ears", "Nose", "Tongue"],
+      answer: "Ears",
+      explanation: "Our ears help us hear sounds."
+    },
+    {
+      question: "What should we do before eating?",
+      options: ["Wash hands", "Play", "Sleep", "Run"],
+      answer: "Wash hands",
+      explanation: "Washing hands helps keep us healthy."
+    }
+  ],
+
+  "Science": [
+    {
+      question: "Which planet do we live on?",
+      options: ["Mars", "Earth", "Jupiter", "Venus"],
+      answer: "Earth",
+      explanation: "We live on planet Earth."
+    },
+    {
+      question: "Which gas do humans need to breathe?",
+      options: ["Oxygen", "Helium", "Hydrogen", "Carbon dioxide"],
+      answer: "Oxygen",
+      explanation: "Humans need oxygen for respiration."
+    },
+    {
+      question: "What is the boiling point of water at sea level?",
+      options: ["50°C", "75°C", "100°C", "150°C"],
+      answer: "100°C",
+      explanation: "Water boils at 100°C at standard atmospheric pressure."
+    },
+    {
+      question: "Which organ pumps blood around the body?",
+      options: ["Brain", "Heart", "Lungs", "Stomach"],
+      answer: "Heart",
+      explanation: "The heart pumps blood around the body."
+    },
+    {
+      question: "What is Earth's main natural source of light?",
+      options: ["Moon", "Stars", "Sun", "Clouds"],
+      answer: "Sun",
+      explanation: "The Sun is Earth's main natural source of light."
+    }
+  ],
+
+  "Social Studies": [
+    {
+      question: "What is the capital of India?",
+      options: ["Mumbai", "New Delhi", "Kolkata", "Chennai"],
+      answer: "New Delhi",
+      explanation: "New Delhi is the capital of India."
+    },
+    {
+      question: "Which planet is known as the Red Planet?",
+      options: ["Earth", "Mars", "Venus", "Saturn"],
+      answer: "Mars",
+      explanation: "Mars is often called the Red Planet."
+    },
+    {
+      question: "Which is the largest continent?",
+      options: ["Africa", "Europe", "Asia", "Australia"],
+      answer: "Asia",
+      explanation: "Asia is the largest continent."
+    },
+    {
+      question: "What do we call a drawing of the Earth or a place?",
+      options: ["Map", "Story", "Poem", "Letter"],
+      answer: "Map",
+      explanation: "A map represents the Earth or a part of it."
+    },
+    {
+      question: "Who leads the Government of India?",
+      options: ["Prime Minister", "Mayor", "Governor", "Principal"],
+      answer: "Prime Minister",
+      explanation: "The Prime Minister leads the Union Government."
+    }
+  ]
+};
+
+function openMode(mode) {
+  selectedMode = mode;
+
+  document.getElementById("mainMenu").classList.add("hidden");
+  document.getElementById("settings").classList.remove("hidden");
+
+  document.getElementById("modeTitle").textContent =
+    mode === "generator"
+    ? "AI Quiz Generator Settings"
+    : "AI Quiz Teacher Settings";
+}
+
+function goHome() {
+  document.getElementById("mainMenu").classList.remove("hidden");
+  document.getElementById("settings").classList.add("hidden");
+  document.getElementById("quizArea").classList.add("hidden");
+  document.getElementById("result").textContent = "";
+}
+
+function startQuiz() {
+  const topic = document.getElementById("topic").value.trim();
+  const count = Number(document.getElementById("questionCount").value);
+
+  if (!topic) {
+    alert("Please enter a topic or chapter.");
+    return;
+  }
+
+  if (!Number.isInteger(count) || count < 1 || count > 100) {
+    alert("Please choose a number between 1 and 100.");
+    return;
+  }
+
+  const bank = sampleQuestionBanks[subject];
+
+  if (!bank) {
+    alert("Sample questions are not available for this subject yet.");
+    return;
+  }
+
+  if (count > bank.length) {
+    alert(
+      "This subject currently has " + bank.length +
+      " sample questions. Larger quizzes will be available after AI is connected."
+    );
+    return;
+  }
+
+  totalQuestions = count;
+  currentQuestion = 0;
+  score = 0;
+
+  questions = [...bank]
+    .sort(() => Math.random() - 0.5)
+    .slice(0, totalQuestions);
+
+  document.getElementById("settings").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+
+  document.getElementById("quizTitle").textContent =
+    selectedMode === "generator"
+    ? "AI Quiz Generator"
+    : "Interactive AI Quiz Teacher";
+
+  document.getElementById("quizDescription").textContent =
+    "Class " + grade + " | " + subject +
+    " | " + topic +
+    " | " + document.getElementById("difficulty").value +
+    " | " + totalQuestions + " questions";
+
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+
+  const q = questions[currentQuestion];
+
+  document.getElementById("questionProgress").textContent =
+    "Question " + (currentQuestion + 1) +
+    " of " + totalQuestions;
+
+  document.getElementById("result").textContent = "";
+  document.getElementById("nextButton").classList.add("hidden");
+
+  let html = "<div class='question'><h3>" +
+    q.question + "</h3>";
+
+  q.options.forEach(option => {
+    html +=
+      "<label class='option'>" +
+      "<input type='radio' name='answer' value='" +
+      option + "'>" + option +
+      "</label>";
+  });
+
+  html += "<button type='button' onclick='checkAnswer()'>Submit Answer</button>";
+  html += "</div>";
+
+  document.getElementById("quiz").innerHTML = html;
+}
+
+function checkAnswer() {
+  if (answered) return;
+
+  const selected = document.querySelector(
+    "input[name='answer']:checked"
+  );
+
+  if (!selected) {
+    alert("Please select an answer first.");
+    return;
+  }
+
+  answered = true;
+
+  const q = questions[currentQuestion];
+  const correct = selected.value === q.answer;
+
+  if (correct) {
+    score++;
+    document.getElementById("result").textContent =
+      "Correct! " + q.explanation;
+  } else {
+    document.getElementById("result").textContent =
+      "Not quite. Correct answer: " + q.answer +
+      ". " + q.explanation;
+  }
+
+  document.getElementById("nextButton").textContent =
+    currentQuestion === totalQuestions - 1
+    ? "See Final Score"
+    : "Next Question";
+
+  document.getElementById("nextButton").classList.remove("hidden");
+}
+
+function nextQuestion() {
+  currentQuestion++;
+
+  if (currentQuestion >= totalQuestions) {
+    finishQuiz();
+  } else {
+    showQuestion();
+  }
+}
+
+function finishQuiz() {
+  document.getElementById("questionProgress").textContent =
+    "Quiz Completed!";
+
+  document.getElementById("quiz").innerHTML = "";
+
+  document.getElementById("result").textContent =
+    "Your score: " + score + " out of " + totalQuestions;
+
+  document.getElementById("nextButton").classList.add("hidden");
+}
+
+Step 2 — Save, then test
+After replacing the script, commit the changes.
+
+For now, each subject has five sample questions, so students can choose 1–5 questions. The 1–100 input is still there, but larger quizzes will need the future AI connection.
+
+Please tell me when you've replaced the script. We'll check the page before making any more changes.
+
+Please make the whole code again and give me and I will replace whole code against your code
+Absolutely. That's the safer approach. We'll replace the entire mcqs.html file with one clean, corrected version instead of making several small edits.
+
+This version includes:
+
+Mrinal AI Teacher homepage.
+
+AI Quiz Generator and Interactive AI Quiz Teacher.
+
+All six subject question banks.
+
+Random question selection without repetition.
+
+Class and subject recognition.
+
+Topic and difficulty settings.
+
+Question selection from 1–100.
+
+A clear message when more questions are requested than the sample bank contains.
+
+Progress bar, final score, percentage and retry option.
+
+Back navigation to the correct subject dashboard.
+
+One clarification: This is a functional sample-quiz version, not a live AI connection yet. Both modes have their own interface, and we'll connect actual AI through a secure backend later.
+
+Complete mcqs.html
+Open GitHub → mcqs.html → pencil icon → select all old code → replace it with this:
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mrinal AI Teacher - Mrinal Teaches</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 18px;
+  background: #101114;
+  color: #f4f1e9;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+h1 {
+  color: #c9f36b;
+}
+
+.subtitle {
+  color: #b9bbc2;
+  line-height: 1.6;
+}
+
+.card {
+  background: #191b20;
+  border: 1px solid #303239;
+  border-radius: 16px;
+  padding: 22px;
+  margin-top: 22px;
+}
+
+.mode-card {
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.mode-card:hover {
+  border-color: #c9f36b;
+  transform: translateY(-2px);
+}
+
+button {
+  display: inline-block;
+  background: #c9f36b;
+  color: #101114;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 7px 5px 7px 0;
+}
+
+button:hover {
+  background: #d9ff83;
+}
+
+button.secondary {
+  background: #303239;
+  color: white;
+}
+
+.back {
+  color: #c9f36b;
+  text-decoration: none;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 9px;
+  border: 1px solid #454750;
+  background: #101114;
+  color: white;
+}
+
+label {
+  display: block;
+  margin-top: 17px;
+  font-weight: bold;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.question {
+  background: #22252c;
+  padding: 16px;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+
+.option {
+  display: block;
+  margin: 12px 0;
+  font-weight: normal;
+  line-height: 1.5;
+}
+
+.option input {
+  width: auto;
+  margin-right: 8px;
+}
+
+.note {
+  color: #aeb0b8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#result {
+  color: #c9f36b;
+  font-weight: bold;
+  line-height: 1.7;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: #303239;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: #c9f36b;
+  transition: width 0.3s;
+}
+
+.small-title {
+  color: #c9f36b;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<a class="back" id="back" href="subject.html">
+← Back to Subject
+</a>
+
+<h1>Mrinal AI Teacher</h1>
+
+<p class="subtitle" id="classInfo"></p>
+
+<p>Welcome! Choose how you want to practise today.</p>
+
+<!-- MAIN MENU -->
+
+<div id="mainMenu">
+
+  <div class="card mode-card"
+       onclick="openMode('generator')">
+
+    <h2>🤖 AI Quiz Generator</h2>
+
+    <p>Create a quiz on your chosen topic and test your knowledge.</p>
+
+    <button type="button">Generate a Quiz</button>
+
+  </div>
+
+  <div class="card mode-card"
+       onclick="openMode('teacher')">
+
+    <h2>👨‍🏫 Interactive AI Quiz Teacher</h2>
+
+    <p>Answer questions one by one, receive explanations and learn as you practise.</p>
+
+    <button type="button">Start Learning</button>
+
+  </div>
+
+</div>
+
+<!-- SETTINGS -->
+
+<div id="settings" class="card hidden">
+
+  <h2 id="modeTitle">Quiz Settings</h2>
+
+  <p class="note">
+    Select your topic, difficulty and the number of questions.
+  </p>
+
+  <label for="topic">Topic or Chapter</label>
+
+  <input
+    id="topic"
+    type="text"
+    placeholder="Example: Fractions, Plants, Grammar"
+  >
+
+  <label for="difficulty">Difficulty</label>
+
+  <select id="difficulty">
+    <option value="Easy">Easy</option>
+    <option value="Medium">Medium</option>
+    <option value="Hard">Hard</option>
+  </select>
+
+  <label for="questionCount">
+    Number of Questions (1–100)
+  </label>
+
+  <input
+    id="questionCount"
+    type="number"
+    min="1"
+    max="100"
+    value="5"
+  >
+
+  <p class="note">
+    Choose any whole number from 1 to 100.
+    The current sample question bank has five questions per subject.
+  </p>
+
+  <button type="button" onclick="startQuiz()">
+    Start Quiz
+  </button>
+
+  <button type="button"
+          class="secondary"
+          onclick="goHome()">
+    Back
+  </button>
+
+</div>
+
+<!-- QUIZ AREA -->
+
+<div id="quizArea" class="card hidden">
+
+  <h2 id="quizTitle">Your Quiz</h2>
+
+  <p id="quizDescription" class="note"></p>
+
+  <p id="questionProgress"></p>
+
+  <div class="progress-track">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+
+  <div id="quiz"></div>
+
+  <p id="result"></p>
+
+  <button
+    id="nextButton"
+    type="button"
+    onclick="nextQuestion()"
+    class="hidden">
+    Next Question
+  </button>
+
+  <button
+    id="retryButton"
+    type="button"
+    onclick="retryQuiz()"
+    class="hidden">
+    Retry Quiz
+  </button>
+
+  <button
+    type="button"
+    class="secondary"
+    onclick="goHome()">
+    Back to Menu
+  </button>
+
+</div>
+
+</div>
+
+<script>
+
+// READ CLASS AND SUBJECT
+
+const params = new URLSearchParams(window.location.search);
+
+const grade = params.get("class") || "1";
+const subject = params.get("subject") || "English";
+
+document.getElementById("classInfo").textContent =
+  "Class " + grade + " | " + subject;
+
+document.getElementById("back").href =
+  "subject.html?class=" + encodeURIComponent(grade) +
+  "&subject=" + encodeURIComponent(subject);
+
+
+// QUIZ VARIABLES
+
+let selectedMode = "";
+let currentQuestion = 0;
+let score = 0;
+let totalQuestions = 5;
+let questions = [];
+let answered = false;
+let originalQuestions = [];
+
+
+// SUBJECT-WISE QUESTION BANKS
+
+const sampleQuestionBanks = {
+
+  "English": [
+    {
+      question: "Which of these is a vowel?",
+      options: ["B", "C", "E", "D"],
+      answer: "E",
+      explanation: "E is a vowel."
+    },
+    {
+      question: "What is the plural of book?",
+      options: ["Bookes", "Books", "Bookies", "Book"],
+      answer: "Books",
+      explanation: "We add s to make book plural."
+    },
+    {
+      question: "Which word is a naming word?",
+      options: ["Run", "Beautiful", "School", "Quickly"],
+      answer: "School",
+      explanation: "A noun names a person, place, animal or thing."
+    },
+    {
+      question: "Choose the opposite of Happy.",
+      options: ["Joyful", "Sad", "Glad", "Cheerful"],
+      answer: "Sad",
+      explanation: "Sad is the opposite of happy."
+    },
+    {
+      question: "Which sentence is correct?",
+      options: [
+        "She are happy.",
+        "She is happy.",
+        "She am happy.",
+        "She be happy."
+      ],
+      answer: "She is happy.",
+      explanation: "We use is with she."
+    }
+  ],
+
+  "Hindi": [
+    {
+      question: "हिंदी वर्णमाला में पहला स्वर कौन-सा है?",
+      options: ["अ", "क", "च", "त"],
+      answer: "अ",
+      explanation: "अ हिंदी वर्णमाला का पहला स्वर है।"
+    },
+    {
+      question: "कमल क्या है?",
+      options: ["फल", "फूल", "जानवर", "पक्षी"],
+      answer: "फूल",
+      explanation: "कमल एक फूल है।"
+    },
+    {
+      question: "दिन का विलोम शब्द क्या है?",
+      options: ["सुबह", "शाम", "रात", "दोपहर"],
+      answer: "रात",
+      explanation: "दिन का विलोम रात है।"
+    },
+    {
+      question: "संज्ञा किसका नाम बताती है?",
+      options: ["व्यक्ति", "स्थान", "वस्तु", "ये सभी"],
+      answer: "ये सभी",
+      explanation: "संज्ञा व्यक्ति, स्थान और वस्तु का नाम बताती है।"
+    },
+    {
+      question: "सूरज का एक पर्यायवाची शब्द कौन-सा है?",
+      options: ["चंद्रमा", "सूर्य", "तारा", "बादल"],
+      answer: "सूर्य",
+      explanation: "सूर्य, सूरज का पर्यायवाची शब्द है।"
+    }
+  ],
+
+  "Maths": [
+    {
+      question: "What is 5 + 3?",
+      options: ["6", "7", "8", "9"],
+      answer: "8",
+      explanation: "5 + 3 = 8."
+    },
+    {
+      question: "What is 10 - 4?",
+      options: ["4", "5", "6", "7"],
+      answer: "6",
+      explanation: "10 - 4 = 6."
+    },
+    {
+      question: "What is 4 × 3?",
+      options: ["7", "10", "12", "14"],
+      answer: "12",
+      explanation: "4 multiplied by 3 equals 12."
+    },
+    {
+      question: "How many sides does a triangle have?",
+      options: ["2", "3", "4", "5"],
+      answer: "3",
+      explanation: "A triangle has three sides."
+    },
+    {
+      question: "What is half of 20?",
+      options: ["5", "10", "15", "20"],
+      answer: "10",
+      explanation: "20 divided by 2 equals 10."
+    }
+  ],
+
+  "EVS": [
+    {
+      question: "Which part of a plant absorbs water?",
+      options: ["Flower", "Leaf", "Root", "Fruit"],
+      answer: "Root",
+      explanation: "Roots absorb water from the soil."
+    },
+    {
+      question: "Which animal gives us wool?",
+      options: ["Cow", "Sheep", "Dog", "Cat"],
+      answer: "Sheep",
+      explanation: "Sheep provide wool."
+    },
+    {
+      question: "Which of these is a source of water?",
+      options: ["River", "Chair", "Book", "Road"],
+      answer: "River",
+      explanation: "Rivers are natural sources of water."
+    },
+    {
+      question: "Which sense organ helps us hear?",
+      options: ["Eyes", "Ears", "Nose", "Tongue"],
+      answer: "Ears",
+      explanation: "Our ears help us hear sounds."
+    },
+    {
+      question: "What should we do before eating?",
+      options: ["Wash hands", "Play", "Sleep", "Run"],
+      answer: "Wash hands",
+      explanation: "Washing hands helps keep us healthy."
+    }
+  ],
+
+  "Science": [
+    {
+      question: "Which planet do we live on?",
+      options: ["Mars", "Earth", "Jupiter", "Venus"],
+      answer: "Earth",
+      explanation: "We live on planet Earth."
+    },
+    {
+      question: "Which gas do humans need to breathe?",
+      options: ["Oxygen", "Helium", "Hydrogen", "Carbon dioxide"],
+      answer: "Oxygen",
+      explanation: "Humans need oxygen for respiration."
+    },
+    {
+      question: "What is the boiling point of water at sea level?",
+      options: ["50°C", "75°C", "100°C", "150°C"],
+      answer: "100°C",
+      explanation: "Water boils at 100°C at standard atmospheric pressure."
+    },
+    {
+      question: "Which organ pumps blood around the body?",
+      options: ["Brain", "Heart", "Lungs", "Stomach"],
+      answer: "Heart",
+      explanation: "The heart pumps blood around the body."
+    },
+    {
+      question: "What is Earth's main natural source of light?",
+      options: ["Moon", "Stars", "Sun", "Clouds"],
+      answer: "Sun",
+      explanation: "The Sun is Earth's main natural source of light."
+    }
+  ],
+
+  "Social Studies": [
+    {
+      question: "What is the capital of India?",
+      options: ["Mumbai", "New Delhi", "Kolkata", "Chennai"],
+      answer: "New Delhi",
+      explanation: "New Delhi is the capital of India."
+    },
+    {
+      question: "Which planet is known as the Red Planet?",
+      options: ["Earth", "Mars", "Venus", "Saturn"],
+      answer: "Mars",
+      explanation: "Mars is often called the Red Planet."
+    },
+    {
+      question: "Which is the largest continent?",
+      options: ["Africa", "Europe", "Asia", "Australia"],
+      answer: "Asia",
+      explanation: "Asia is the largest continent."
+    },
+    {
+      question: "What do we call a drawing of the Earth or a place?",
+      options: ["Map", "Story", "Poem", "Letter"],
+      answer: "Map",
+      explanation: "A map represents the Earth or a part of it."
+    },
+    {
+      question: "Who leads the Government of India?",
+      options: ["Prime Minister", "Mayor", "Governor", "Principal"],
+      answer: "Prime Minister",
+      explanation: "The Prime Minister leads the Union Government."
+    }
+  ]
+
+};
+
+
+// OPEN SELECTED MODE
+
+function openMode(mode) {
+
+  selectedMode = mode;
+
+  document.getElementById("mainMenu").classList.add("hidden");
+
+  document.getElementById("settings").classList.remove("hidden");
+
+  document.getElementById("modeTitle").textContent =
+    mode === "generator"
+    ? "AI Quiz Generator Settings"
+    : "Interactive AI Quiz Teacher Settings";
+
+}
+
+
+// RETURN TO MENU
+
+function goHome() {
+
+  document.getElementById("mainMenu").classList.remove("hidden");
+
+  document.getElementById("settings").classList.add("hidden");
+
+  document.getElementById("quizArea").classList.add("hidden");
+
+  document.getElementById("result").textContent = "";
+
+  document.getElementById("quiz").innerHTML = "";
+
+  document.getElementById("progressFill").style.width = "0%";
+
+}
+
+
+// START QUIZ
+
+function startQuiz() {
+
+  const topic =
+    document.getElementById("topic").value.trim();
+
+  const count =
+    Number(document.getElementById("questionCount").value);
+
+  if (!topic) {
+    alert("Please enter a topic or chapter.");
+    return;
+  }
+
+  if (!Number.isInteger(count) || count < 1 || count > 100) {
+    alert("Please choose a whole number between 1 and 100.");
+    return;
+  }
+
+  const bank = sampleQuestionBanks[subject];
+
+  if (!bank) {
+    alert("Sample questions are not available for this subject yet.");
+    return;
+  }
+
+  if (count > bank.length) {
+    alert(
+      "This subject currently has " + bank.length +
+      " sample questions. Larger quizzes will be available after AI is connected."
+    );
+    return;
+  }
+
+  totalQuestions = count;
+
+  currentQuestion = 0;
+
+  score = 0;
+
+  answered = false;
+
+  questions = [...bank]
+    .sort(() => Math.random() - 0.5)
+    .slice(0, totalQuestions);
+
+  originalQuestions = [...questions];
+
+  document.getElementById("settings").classList.add("hidden");
+
+  document.getElementById("quizArea").classList.remove("hidden");
+
+  document.getElementById("quizTitle").textContent =
+    selectedMode === "generator"
+    ? "AI Quiz Generator"
+    : "Interactive AI Quiz Teacher";
+
+  document.getElementById("quizDescription").textContent =
+    "Class " + grade + " | " + subject +
+    " | " + topic +
+    " | " + document.getElementById("difficulty").value +
+    " | " + totalQuestions + " questions";
+
+  showQuestion();
+
+}
+
+
+// SHOW QUESTION
+
+function showQuestion() {
+
+  answered = false;
+
+  const q = questions[currentQuestion];
+
+  document.getElementById("questionProgress").textContent =
+    "Question " + (currentQuestion + 1) +
+    " of " + totalQuestions;
+
+  document.getElementById("progressFill").style.width =
+    ((currentQuestion + 1) / totalQuestions * 100) + "%";
+
+  document.getElementById("result").textContent = "";
+
+  document.getElementById("nextButton").classList.add("hidden");
+
+  document.getElementById("retryButton").classList.add("hidden");
+
+  let html = "<div class='question'><h3>" +
+    q.question + "</h3>";
+
+  q.options.forEach(option => {
+
+    html +=
+      "<label class='option'>" +
+      "<input type='radio' name='answer' value='" +
+      option + "'>" +
+      option +
+      "</label>";
+
+  });
+
+  html +=
+    "<button type='button' onclick='checkAnswer()'>" +
+    "Submit Answer</button>";
+
+  html += "</div>";
+
+  document.getElementById("quiz").innerHTML = html;
+
+}
+
+
+// CHECK ANSWER
+
+function checkAnswer() {
+
+  if (answered) return;
+
+  const selected = document.querySelector(
+    "input[name='answer']:checked"
+  );
+
+  if (!selected) {
+    alert("Please select an answer first.");
+    return;
+  }
+
+  answered = true;
+
+  const q = questions[currentQuestion];
+
+  const correct = selected.value === q.answer;
+
+  if (correct) {
+
+    score++;
+
+    document.getElementById("result").textContent =
+      "Correct! " + q.explanation;
+
+  } else {
+
+    document.getElementById("result").textContent =
+      "Not quite. Correct answer: " +
+      q.answer + ". " + q.explanation;
+
+  }
+
+  document.getElementById("nextButton").textContent =
+    currentQuestion === totalQuestions - 1
+    ? "See Final Score"
+    : "Next Question";
+
+  document.getElementById("nextButton").classList.remove("hidden");
+
+}
+
+
+// NEXT QUESTION
+
+function nextQuestion() {
+
+  currentQuestion++;
+
+  if (currentQuestion >= totalQuestions) {
+
+    finishQuiz();
+
+  } else {
+
+    showQuestion();
+
+  }
+
+}
+
+
+// FINAL SCORE
+
+function finishQuiz() {
+
+  const percentage =
+    Math.round((score / totalQuestions) * 100);
+
+  document.getElementById("questionProgress").textContent =
+    "Quiz Completed!";
+
+  document.getElementById("progressFill").style.width = "100%";
+
+  document.getElementById("quiz").innerHTML = "";
+
+  document.getElementById("result").textContent =
+    "Your score: " + score +
+    " out of " + totalQuestions +
+    " (" + percentage + "%)";
+
+  document.getElementById("nextButton").classList.add("hidden");
+
+  document.getElementById("retryButton").classList.remove("hidden");
+
+}
+
+
+// RETRY QUIZ
+
+function retryQuiz() {
+
+  questions = [...originalQuestions];
+
+  currentQuestion = 0;
+
+  score = 0;
+
+  showQuestion();
+
+}
+
+</script>
+
+</body>
+</html>
+
+After replacing the code
+Commit the changes in GitHub.
+
+Open your live website.
+
+Test English, Maths and Hindi.
+
+Try a five-question quiz.
+
+Complete it and check the score and retry button.
+
+One important note: The question banks currently have five questions per subject, and these are general sample questions rather than verified chapter-specific questions for every class. We'll improve that before the AI integration.
+
+Tell me when you've committed the complete replacement. We'll test it together before moving to the next feature.
+
+
+
+
+
