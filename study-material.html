@@ -4,54 +4,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Study Materials - Mrinal Teaches</title>
-
 <style>
 body {
   margin: 0;
-  padding: 30px 20px;
+  padding: 25px 18px;
   background: #101114;
   color: #f4f1e9;
   font-family: Arial, sans-serif;
 }
-.container {
-  max-width: 850px;
-  margin: auto;
-}
-h1 { color: #c9f36b; }
+.container { max-width: 850px; margin: auto; }
+h1, h2 { color: #c9f36b; }
 .card {
   background: #191b20;
   border: 1px solid #303239;
-  border-radius: 16px;
-  padding: 22px;
-  margin-top: 22px;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 18px 0;
 }
-a {
+.back {
   display: inline-block;
   background: #c9f36b;
   color: #101114;
   padding: 12px 18px;
   border-radius: 25px;
-  font-weight: bold;
   text-decoration: none;
+  font-weight: bold;
 }
+p { color: #c5c5c5; line-height: 1.6; }
 </style>
 </head>
-
 <body>
 <div class="container">
-
-<a id="back" href="subject.html">← Back to Subject</a>
-
+<a class="back" id="back" href="home.html">← Back</a>
 <h1 id="heading">Study Materials</h1>
 <p id="classInfo"></p>
 
 <div class="card">
-  <h2>Chapter Notes</h2>
-  <p id="notes">
-    Study notes and chapter explanations will be added here.
-  </p>
+<h2>📚 Chapter Notes</h2>
+<p>Chapter-wise notes and important concepts will be available here.</p>
 </div>
 
+<div class="card">
+<h2>📖 Chapter Explanations</h2>
+<p>Simple explanations to help you understand every topic clearly.</p>
+</div>
+
+<div class="card">
+<h2>✏️ Examples</h2>
+<p>Learn concepts through clear, step-by-step examples.</p>
+</div>
+
+<div class="card">
+<h2>🎓 Need help?</h2>
+<p>Ask Mrinal AI Teacher whenever you need help understanding a topic.</p>
+<a id="teacherLink" href="ai-assistant.html" style="color:#c9f36b;">Open Mrinal AI Teacher →</a>
+</div>
 </div>
 
 <script>
@@ -60,7 +67,7 @@ const grade = params.get("class") || "1";
 const subject = params.get("subject") || "English";
 
 document.getElementById("heading").textContent =
-  subject + " - Study Materials";
+  subject + " Study Materials";
 
 document.getElementById("classInfo").textContent =
   "Class " + grade + " | " + subject;
@@ -68,7 +75,9 @@ document.getElementById("classInfo").textContent =
 document.getElementById("back").href =
   "subject.html?class=" + encodeURIComponent(grade) +
   "&subject=" + encodeURIComponent(subject);
-</script>
 
+document.getElementById("teacherLink").href =
+  "ai-assistant.html?class=" + encodeURIComponent(grade);
+</script>
 </body>
 </html>
