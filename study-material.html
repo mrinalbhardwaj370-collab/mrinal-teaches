@@ -3,104 +3,313 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Study Materials | Mrinal Teaches</title>
+<title>Subjects | Mrinal Teaches</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  min-height:100vh;
-  font-family:Arial,sans-serif;
-  color:#172554;
-  padding:20px;
-  background:linear-gradient(-45deg,#dbeafe,#f3e8ff,#fce7f3,#dcfce7);
-  background-size:400% 400%;
-  animation:bg 14s ease infinite;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-@keyframes bg{
-  0%{background-position:0 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0 50%}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  min-height: 100vh;
+  color: #24304a;
+  background: linear-gradient(-45deg, #d9f3ff, #f2e5ff, #fff0dc, #ddfff0);
+  background-size: 400% 400%;
+  animation: backgroundMove 14s ease infinite;
+  overflow-x: hidden;
 }
-header{text-align:center;margin:20px auto 28px}
-header h1{
-  font-size:clamp(2rem,6vw,3.5rem);
-  background:linear-gradient(90deg,#2563eb,#9333ea,#ec4899);
-  color:transparent;background-clip:text;
-  -webkit-background-clip:text;
+
+@keyframes backgroundMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
-header p{margin-top:12px;color:#475569;line-height:1.6}
-.container{max-width:1050px;margin:auto}
-.panel{
-  background:rgba(255,255,255,.9);
-  padding:22px;border-radius:22px;
-  margin-bottom:22px;
-  box-shadow:0 12px 35px #1e293b18;
-  animation:rise .6s ease both;
+
+header {
+  text-align: center;
+  padding: 30px 15px 18px;
 }
-@keyframes rise{
-  from{opacity:0;transform:translateY(15px)}
-  to{opacity:1;transform:translateY(0)}
+
+header h1 {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  color: #5533a5;
+  animation: titleFloat 3s ease-in-out infinite;
 }
-h2{color:#312e81;margin-bottom:15px}
-select{
-  width:100%;padding:14px;border:2px solid #c4b5fd;
-  border-radius:12px;background:white;font-size:16px;
-  margin-top:8px;
+
+@keyframes titleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
 }
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:16px;margin-top:18px;
+
+header p {
+  margin-top: 10px;
+  color: #536078;
+  font-size: 1.05rem;
 }
-.subject{
-  background:white;border:2px solid #e0e7ff;
-  border-radius:18px;padding:20px;
-  text-align:left;min-height:150px;
-  cursor:pointer;transition:.25s;
+
+.class-label {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 9px 20px;
+  background: #ffffffc9;
+  border-radius: 30px;
+  font-weight: bold;
+  color: #5533a5;
+  box-shadow: 0 5px 18px #5d4a8b20;
 }
-.subject:not(:disabled):hover{
-  transform:translateY(-6px);
-  box-shadow:0 12px 25px #4f46e533;
-  border-color:#818cf8;
+
+.container {
+  width: min(1100px, 92%);
+  margin: 20px auto 45px;
 }
-.subject h3{margin-bottom:10px;font-size:19px}
-.subject p{color:#64748b;line-height:1.5}
-.subject:disabled{
-  cursor:not-allowed;opacity:.65;
-  background:#e2e8f0;border:2px dashed #94a3b8;
+
+.section-title {
+  text-align: center;
+  font-size: 1.6rem;
+  margin: 25px 0 20px;
+  color: #44318c;
 }
-.status{
-  display:inline-block;margin-top:12px;
-  padding:5px 10px;border-radius:20px;
-  background:#dcfce7;color:#166534;
-  font-size:12px;font-weight:bold;
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
 }
-.locked{background:#e2e8f0;color:#475569}
-button.action,.action{
-  display:inline-block;border:0;
-  padding:12px 17px;border-radius:12px;
-  background:linear-gradient(90deg,#2563eb,#7c3aed);
-  color:white;font-weight:bold;font-size:15px;
-  cursor:pointer;text-decoration:none;margin:6px 5px 6px 0;
+
+.subject-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 185px;
+  padding: 24px 18px;
+  border-radius: 22px;
+  background: #ffffffd9;
+  border: 2px solid #ffffff;
+  box-shadow: 0 9px 25px #39476b18;
+  cursor: pointer;
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+  animation: cardAppear .65s both;
 }
-button.secondary{background:#475569}
-.notice{
-  background:#eff6ff;border-left:5px solid #3b82f6;
-  padding:15px;border-radius:10px;
-  line-height:1.65;margin-top:15px;color:#334155;
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-#subjectPanel{display:none}
-#subjectPanel p{line-height:1.7;color:#475569}
-.book-name{font-weight:bold;color:#312e81}
-footer{text-align:center;color:#64748b;margin:30px 0 10px}
-@media(max-width:600px){
-  body{padding:12px}
-  .panel{padding:17px}
+
+.subject-card:hover {
+  transform: translateY(-9px) scale(1.02);
+  box-shadow: 0 16px 32px #39476b25;
 }
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
+
+.subject-card.selected {
+  border-color: #7451d3;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px #7451d326, 0 12px 28px #39476b20;
+}
+
+.subject-icon {
+  font-size: 2.8rem;
+  margin-bottom: 12px;
+}
+
+.subject-card h3 {
+  color: #49318d;
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.subject-card p {
+  color: #647087;
+  line-height: 1.5;
+  font-size: .94rem;
+}
+
+.book-name {
+  display: inline-block;
+  margin-top: 13px;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #eee8ff;
+  color: #5738a2;
+  font-size: .83rem;
+  font-weight: 700;
+}
+
+.selected-label {
+  display: none;
+  margin-top: 12px;
+  color: #26834e;
+  font-weight: bold;
+  font-size: .9rem;
+}
+
+.subject-card.selected .selected-label {
+  display: block;
+}
+
+.learning-panel {
+  margin-top: 35px;
+  padding: 25px;
+  background: #ffffffd9;
+  border: 1px solid #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 10px 28px #39476b18;
+  text-align: center;
+}
+
+.learning-panel h2 {
+  color: #49318d;
+  margin-bottom: 9px;
+}
+
+.learning-panel p {
+  color: #647087;
+  line-height: 1.6;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 17px;
+  margin-top: 22px;
+}
+
+.action-card {
+  display: block;
+  text-decoration: none;
+  padding: 22px 16px;
+  border-radius: 18px;
+  color: white;
+  transition: transform .25s, filter .25s;
+}
+
+.action-card:hover {
+  transform: translateY(-6px);
+  filter: brightness(1.06);
+}
+
+.study {
+  background: linear-gradient(135deg, #6950d8, #9675ed);
+}
+
+.teacher {
+  background: linear-gradient(135deg, #087e9e, #28b8b2);
+}
+
+.action-card .action-icon {
+  font-size: 2.2rem;
+  margin-bottom: 9px;
+}
+
+.action-card h3 {
+  margin-bottom: 7px;
+  font-size: 1.2rem;
+}
+
+.action-card p {
+  color: #ffffffed;
+  font-size: .92rem;
+  line-height: 1.5;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.nav-button {
+  display: inline-block;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #5533a5;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #39476b18;
+  transition: transform .2s;
+}
+
+.nav-button:hover {
+  transform: translateY(-3px);
+}
+
+.ncert-note {
+  margin: 28px auto 0;
+  max-width: 760px;
+  text-align: center;
+  color: #59657a;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.ncert-note a {
+  color: #5533a5;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 22px 12px;
+  color: #657087;
+  font-size: .9rem;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding-top: 23px;
+  }
+
+  .subject-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .subject-card {
+    min-height: 180px;
+    padding: 17px 13px;
+  }
+
+  .subject-icon {
+    font-size: 2.3rem;
+  }
+
+  .subject-card h3 {
+    font-size: 1.05rem;
+  }
+
+  .subject-card p {
+    font-size: .84rem;
+  }
+
+  .learning-panel {
+    padding: 20px 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .subject-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
   }
 }
 </style>
@@ -109,405 +318,231 @@ footer{text-align:center;color:#64748b;margin:30px 0 10px}
 <body>
 
 <header>
-  <h1>📚 Mrinal Study Materials</h1>
-  <p>
-    Welcome to your learning world!<br>
-    Select your class and explore your subjects and textbooks.
-  </p>
+  <h1>📚 Mrinal Teaches</h1>
+  <p>Choose a subject and start your learning adventure!</p>
+  <div class="class-label" id="classLabel">Class 1</div>
 </header>
 
 <main class="container">
 
-  <section class="panel">
-    <h2>🎒 Select Your Class</h2>
-    <select id="classSelect" aria-label="Select class">
-      <option value="1">Class 1</option>
-      <option value="2">Class 2</option>
-      <option value="3">Class 3</option>
-      <option value="4">Class 4</option>
-      <option value="5">Class 5</option>
-    </select>
-  </section>
+  <h2 class="section-title">🌟 Choose Your Subject</h2>
 
-  <section class="panel">
-    <h2>🌟 Your Subjects</h2>
-    <p id="classMessage"></p>
-    <div class="grid" id="subjectGrid"></div>
-    <div class="notice">
-      🔒 Locked subjects are not shown as separate NCERT subjects
-      for the selected class. Your school may offer additional
-      subjects under its own syllabus.
-    </div>
-  </section>
+  <div class="subject-grid" id="subjectGrid"></div>
 
-  <section class="panel" id="subjectPanel">
-    <h2 id="subjectTitle"></h2>
-    <p id="subjectDescription"></p>
+  <section class="learning-panel">
+    <h2 id="selectedTitle">Select a subject</h2>
+    <p id="selectedDescription">
+      Choose one of the subject cards above to continue.
+    </p>
 
-    <div class="notice">
-      <strong>📖 Textbook:</strong>
-      <span class="book-name" id="bookName"></span>
-      <br><br>
-      Open the official NCERT textbook catalogue to find the
-      textbook and its available chapters.
-    </div>
+    <div class="action-grid">
+      <a class="action-card study" id="studyLink"
+         href="study-material.html">
+        <div class="action-icon">📚</div>
+        <h3>Study Materials</h3>
+        <p>Explore chapter notes, explanations, examples and revision materials.</p>
+      </a>
 
-    <br>
-    <a class="action"
-       href="https://ncert.nic.in/textbook.php"
-       target="_blank" rel="noopener">
-      📚 Open NCERT Textbook Chapters ↗
-    </a>
-
-    <br><br>
-    <h2>🔊 Read Aloud</h2>
-    <p>Listen to the subject introduction.</p>
-    <br>
-    <button class="action" onclick="readAloud()">▶ Read</button>
-    <button class="action secondary" onclick="pauseAloud()">⏸ Pause / Resume</button>
-    <button class="action secondary" onclick="stopAloud()">⏹ Stop</button>
-
-    <div class="notice">
-      <strong>Need help with a chapter?</strong><br>
-      Open Mrinal AI Teacher and ask your question.
-      <br><br>
-      <a class="action" id="teacherLink" href="ai-assistant.html">
-        🎓 Open Mrinal AI Teacher
+      <a class="action-card teacher" id="aiTeacherLink"
+         href="ai-assistant.html">
+        <div class="action-icon">🎓</div>
+        <h3>Mrinal AI Teacher</h3>
+        <p>Ask questions and learn topics with your interactive AI teacher.</p>
       </a>
     </div>
+
+    <div class="button-row">
+      <a class="nav-button" id="backButton" href="home.html">← Back to Home</a>
+    </div>
   </section>
 
-  <section class="panel">
-    <button class="action secondary" onclick="goBack()">
-      ← Back to Subjects
-    </button>
-  </section>
+  <div class="ncert-note">
+    Textbook names and subject groups are based on the NCERT textbook
+    information available for the relevant grades. Study notes on this
+    website are supplementary learning material, not a replacement for
+    your official textbook.
+    <br><br>
+    <a href="https://ncert.nic.in/textbook.php" target="_blank"
+       rel="noopener noreferrer">Visit the official NCERT textbook portal ↗</a>
+  </div>
 
 </main>
 
 <footer>
-  © Mrinal Teaches | Learn Something New Every Day ✨
+  © 2026 Mrinal Teaches | Learn • Explore • Grow 🌈
 </footer>
 
 <script>
-const NCERT_CATALOGUE = "https://ncert.nic.in/textbook.php";
+const params = new URLSearchParams(window.location.search);
 
-const curriculum = {
-  1: {
-    "English": {
-      icon:"📘",
-      book:"Mridang",
-      description:"English language and early reading."
-    },
-    "Hindi": {
-      icon:"📕",
-      book:"Sarangi",
-      description:"Hindi language, reading and expression."
-    },
-    "Mathematics": {
-      icon:"🔢",
-      book:"Joyful Mathematics",
-      description:"Numbers, shapes and early mathematical thinking."
-    }
+let classLevel = Number(params.get("class")) || 1;
+
+if (!Number.isInteger(classLevel) || classLevel < 1 || classLevel > 5) {
+  classLevel = 1;
+}
+
+document.getElementById("classLabel").textContent =
+  "Class " + classLevel;
+
+document.getElementById("backButton").href =
+  "home.html?class=" + classLevel;
+
+/*
+  NCERT subject groups for Classes 1–5.
+
+  Classes 1–2:
+  English, Hindi and Mathematics.
+
+  Classes 3–5:
+  English, Hindi, Mathematics, The World Around Us,
+  Arts Education and Physical Education and Well-being.
+*/
+
+const juniorSubjects = [
+  {
+    name: "English",
+    icon: "📖",
+    book: "Mridang",
+    description: "English reading, stories, poems and language learning."
   },
-
-  2: {
-    "English": {
-      icon:"📘",
-      book:"Mridang",
-      description:"English language and reading."
-    },
-    "Hindi": {
-      icon:"📕",
-      book:"Sarangi",
-      description:"Hindi language, stories and poems."
-    },
-    "Mathematics": {
-      icon:"🔢",
-      book:"Joyful Mathematics",
-      description:"Numbers, shapes and mathematical thinking."
-    }
+  {
+    name: "Hindi",
+    icon: "🪷",
+    book: "Sarangi",
+    description: "हिंदी भाषा, कहानियाँ, कविताएँ और भाषा अभ्यास।"
   },
-
-  3: {
-    "English": {
-      icon:"📘",
-      book:"Santoor",
-      description:"English language, stories and poems."
-    },
-    "Hindi": {
-      icon:"📕",
-      book:"Veena",
-      description:"Hindi language, stories and poems."
-    },
-    "Mathematics": {
-      icon:"🔢",
-      book:"Maths Mela",
-      description:"Mathematics and problem-solving."
-    },
-    "EVS / The World Around Us": {
-      icon:"🌍",
-      book:"Our Wondrous World",
-      description:"Integrated learning about nature, people and surroundings."
-    },
-    "Arts": {
-      icon:"🎨",
-      book:"Bansuri",
-      description:"Creative arts and artistic expression."
-    },
-    "Physical Education": {
-      icon:"⚽",
-      book:"Khel Yoga",
-      description:"Physical education and well-being."
-    }
-  },
-
-  4: {
-    "English": {
-      icon:"📘",
-      book:"Santoor",
-      description:"English language, stories and poems."
-    },
-    "Hindi": {
-      icon:"📕",
-      book:"Veena",
-      description:"Hindi language, stories and poems."
-    },
-    "Mathematics": {
-      icon:"🔢",
-      book:"Maths Mela",
-      description:"Mathematics and problem-solving."
-    },
-    "EVS / The World Around Us": {
-      icon:"🌍",
-      book:"Our Wondrous World",
-      description:"Integrated learning about nature, people and society."
-    },
-    "Arts": {
-      icon:"🎨",
-      book:"Bansuri",
-      description:"Creative arts and artistic expression."
-    },
-    "Physical Education": {
-      icon:"⚽",
-      book:"Khel Yoga",
-      description:"Physical education and well-being."
-    }
-  },
-
-  5: {
-    "English": {
-      icon:"📘",
-      book:"Santoor",
-      description:"English language, stories and poems."
-    },
-    "Hindi": {
-      icon:"📕",
-      book:"Veena",
-      description:"Hindi language, stories and poems."
-    },
-    "Mathematics": {
-      icon:"🔢",
-      book:"Maths Mela",
-      description:"Mathematics and problem-solving."
-    },
-    "EVS / The World Around Us": {
-      icon:"🌍",
-      book:"Our Wondrous World",
-      description:"Integrated learning about nature, people and society."
-    },
-    "Arts": {
-      icon:"🎨",
-      book:"Bansuri",
-      description:"Creative arts and artistic expression."
-    },
-    "Physical Education": {
-      icon:"⚽",
-      book:"Khel Yoga",
-      description:"Physical education and well-being."
-    }
+  {
+    name: "Mathematics",
+    icon: "➗",
+    book: "Joyful Mathematics",
+    description: "Numbers, patterns, shapes and mathematical thinking."
   }
-};
-
-const lockedSubjects = [
-  "Science",
-  "Social Studies"
 ];
 
-const classSelect = document.getElementById("classSelect");
+const preparatorySubjects = [
+  {
+    name: "English",
+    icon: "📖",
+    book: "Santoor",
+    description: "English stories, poems, reading and language skills."
+  },
+  {
+    name: "Hindi",
+    icon: "🪷",
+    book: "Veena",
+    description: "हिंदी कहानियाँ, कविताएँ, पठन और भाषा अभ्यास।"
+  },
+  {
+    name: "Mathematics",
+    icon: "➗",
+    book: "Maths Mela",
+    description: "Explore numbers, shapes, measurement and patterns."
+  },
+  {
+    name: "TWAU (The World Around Us)",
+    icon: "🌍",
+    book: "Our Wondrous World",
+    description: "Explore people, places, plants, animals and our surroundings."
+  },
+  {
+    name: "Arts",
+    icon: "🎨",
+    book: "Bansuri",
+    description: "Explore creative expression and arts education."
+  },
+  {
+    name: "Physical Education",
+    icon: "🤸",
+    book: "Khel Yoga",
+    description: "Games, movement, yoga and well-being activities."
+  }
+];
+
+const subjects = classLevel <= 2
+  ? juniorSubjects
+  : preparatorySubjects;
+
 const subjectGrid = document.getElementById("subjectGrid");
-const subjectPanel = document.getElementById("subjectPanel");
+const selectedTitle = document.getElementById("selectedTitle");
+const selectedDescription = document.getElementById("selectedDescription");
+const studyLink = document.getElementById("studyLink");
+const aiTeacherLink = document.getElementById("aiTeacherLink");
 
-let currentClass = "1";
-let currentSubject = "";
-let speechText = "";
+let selectedSubject = null;
 
-function renderSubjects() {
-  currentClass = classSelect.value;
-  const subjects = curriculum[currentClass];
+function makeSubjectCard(subject, index) {
+  const card = document.createElement("article");
+  card.className = "subject-card";
+  card.style.animationDelay = (index * 0.08) + "s";
+  card.tabIndex = 0;
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-label", "Select " + subject.name);
 
-  subjectGrid.innerHTML = "";
-  subjectPanel.style.display = "none";
+  card.innerHTML = `
+    <div class="subject-icon">${subject.icon}</div>
+    <h3>${subject.name}</h3>
+    <p>${subject.description}</p>
+    <span class="book-name">${subject.book}</span>
+    <div class="selected-label">✓ Selected</div>
+  `;
 
-  document.getElementById("classMessage").textContent =
-    "Available subjects for Class " + currentClass + ":";
-
-  Object.entries(subjects).forEach(([name, data]) => {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "subject";
-
-    card.innerHTML = `
-      <h3>${data.icon} ${name}</h3>
-      <p>${data.description}</p>
-      <span class="status">Available</span>
-    `;
-
-    card.addEventListener("click", () => openSubject(name));
-    subjectGrid.appendChild(card);
+  card.addEventListener("click", () => {
+    selectSubject(subject, card);
   });
 
-  lockedSubjects.forEach(name => {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "subject";
-    card.disabled = true;
-
-    card.innerHTML = `
-      <h3>🔒 ${name}</h3>
-      <p>Not listed as a separate NCERT subject for this class.</p>
-      <span class="status locked">Locked</span>
-    `;
-
-    subjectGrid.appendChild(card);
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      selectSubject(subject, card);
+    }
   });
 
-  updateURL();
+  subjectGrid.appendChild(card);
 }
 
-function openSubject(name) {
-  const data = curriculum[currentClass][name];
-  if (!data) return;
+function selectSubject(subject, selectedCard) {
+  selectedSubject = subject;
 
-  stopAloud();
-  currentSubject = name;
+  document.querySelectorAll(".subject-card").forEach(card => {
+    card.classList.remove("selected");
+  });
 
-  document.getElementById("subjectTitle").textContent =
-    data.icon + " Class " + currentClass + " — " + name;
+  selectedCard.classList.add("selected");
 
-  document.getElementById("subjectDescription").textContent =
-    data.description;
+  selectedTitle.textContent = subject.icon + " " + subject.name;
+  selectedDescription.textContent =
+    "Class " + classLevel + " • NCERT textbook: " + subject.book +
+    ". Choose Study Materials or Mrinal AI Teacher to continue.";
 
-  document.getElementById("bookName").textContent = data.book;
+  const query =
+    "?class=" + encodeURIComponent(classLevel) +
+    "&subject=" + encodeURIComponent(subject.name);
 
-  speechText =
-    "Welcome to Class " + currentClass + " " + name +
-    ". Your textbook is " + data.book + ". " +
-    data.description +
-    " Open the NCERT textbook catalogue to explore the available chapters.";
+  studyLink.href = "study-material.html" + query;
+  aiTeacherLink.href = "ai-assistant.html" + query;
 
-  const teacherParams = new URLSearchParams();
-  teacherParams.set("class", currentClass);
-  teacherParams.set("subject", name);
-
-  document.getElementById("teacherLink").href =
-    "ai-assistant.html?" + teacherParams.toString();
-
-  subjectPanel.style.display = "block";
-
-  const params = new URLSearchParams();
-  params.set("class", currentClass);
-  params.set("subject", name);
-
-  history.replaceState(
-    null,
-    "",
-    "study-material.html?" + params.toString()
-  );
-
-  subjectPanel.scrollIntoView({
-    behavior:"smooth",
-    block:"start"
+  document.querySelector(".learning-panel").scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
   });
 }
 
-function updateURL() {
-  const params = new URLSearchParams(location.search);
-  params.set("class", currentClass);
-  params.delete("subject");
+subjects.forEach(makeSubjectCard);
 
-  history.replaceState(
-    null,
-    "",
-    "study-material.html?" + params.toString()
-  );
-}
+/* If a subject was passed from the previous page, select it. */
+const requestedSubject = params.get("subject");
 
-function readAloud() {
-  if (!("speechSynthesis" in window)) {
-    alert("Read Aloud is not supported in this browser.");
-    return;
-  }
-
-  stopAloud();
-
-  const utterance = new SpeechSynthesisUtterance(
-    speechText || "Welcome to Mrinal Study Materials."
+if (requestedSubject) {
+  const match = subjects.find(subject =>
+    subject.name.toLowerCase() === requestedSubject.toLowerCase()
   );
 
-  utterance.lang = "en-IN";
-  utterance.rate = 0.9;
-  speechSynthesis.speak(utterance);
-}
-
-function pauseAloud() {
-  if (!("speechSynthesis" in window)) return;
-
-  if (speechSynthesis.paused) {
-    speechSynthesis.resume();
-  } else {
-    speechSynthesis.pause();
+  if (match) {
+    const cards = document.querySelectorAll(".subject-card");
+    const index = subjects.indexOf(match);
+    selectSubject(match, cards[index]);
   }
 }
-
-function stopAloud() {
-  if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-  }
-}
-
-function goBack() {
-  stopAloud();
-  window.location.href =
-    "subject.html?class=" + currentClass;
-}
-
-classSelect.addEventListener("change", () => {
-  stopAloud();
-  renderSubjects();
-});
-
-function initialize() {
-  const params = new URLSearchParams(location.search);
-  const requestedClass = params.get("class");
-  const requestedSubject = params.get("subject");
-
-  if (["1","2","3","4","5"].includes(requestedClass)) {
-    classSelect.value = requestedClass;
-  }
-
-  renderSubjects();
-
-  if (
-    requestedSubject &&
-    curriculum[classSelect.value][requestedSubject]
-  ) {
-    openSubject(requestedSubject);
-  }
-}
-
-initialize();
-window.addEventListener("beforeunload", stopAloud);
 </script>
 
 </body>
