@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="theme-color" content="#090511">
 <title>Mrinal Teaches | Learn and Grow</title>
 
 <style>
@@ -18,24 +18,24 @@ html {
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #080510;
+  font-family: Arial, sans-serif;
+  background: #090511;
   color: #fff;
   overflow-x: hidden;
 }
 
-/* BACKGROUND EFFECTS */
+/* ANIMATED BACKGROUND */
 
 body::before {
   content: "";
   position: fixed;
-  inset: -50%;
+  inset: -40%;
   z-index: -3;
   background:
-    radial-gradient(circle at 25% 30%, #5710a8 0, transparent 27%),
-    radial-gradient(circle at 75% 65%, #351080 0, transparent 30%),
-    radial-gradient(circle at 50% 90%, #170a42 0, transparent 35%);
-  animation: backgroundMove 16s ease-in-out infinite alternate;
+    radial-gradient(circle at 20% 30%, #6414a5, transparent 28%),
+    radial-gradient(circle at 80% 60%, #3c117d, transparent 30%),
+    radial-gradient(circle at 50% 90%, #1b093d, transparent 35%);
+  animation: backgroundMove 18s ease-in-out infinite alternate;
 }
 
 body::after {
@@ -44,279 +44,194 @@ body::after {
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  opacity: 0.13;
-  background-image:
-    radial-gradient(#ffffff 0.7px, transparent 0.7px);
-  background-size: 24px 24px;
+  opacity: .12;
+  background-image: radial-gradient(#fff 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
 @keyframes backgroundMove {
-  0% {
-    transform: translate(-3%, -2%) rotate(0deg) scale(1);
-  }
-  100% {
-    transform: translate(3%, 2%) rotate(8deg) scale(1.12);
-  }
+  from { transform: translate(-2%, -2%) scale(1); }
+  to { transform: translate(3%, 2%) scale(1.15); }
 }
-
-/* FLOATING ORBS */
 
 .orb {
   position: fixed;
+  z-index: -1;
   border-radius: 50%;
   filter: blur(65px);
-  opacity: 0.35;
+  opacity: .35;
   pointer-events: none;
-  z-index: -1;
-  animation: orbFloat 12s ease-in-out infinite alternate;
+  animation: floatOrb 12s ease-in-out infinite alternate;
 }
 
-.orb-one {
-  width: 230px;
-  height: 230px;
+.orb1 {
+  width: 240px;
+  height: 240px;
   background: #a020f0;
-  top: 18%;
-  left: -90px;
+  top: 15%;
+  left: -100px;
 }
 
-.orb-two {
+.orb2 {
   width: 280px;
   height: 280px;
-  background: #5b21b6;
-  right: -100px;
+  background: #6d28d9;
+  right: -110px;
   top: 55%;
-  animation-delay: 2s;
+  animation-delay: 3s;
 }
 
-.orb-three {
-  width: 170px;
-  height: 170px;
+.orb3 {
+  width: 180px;
+  height: 180px;
   background: #d946ef;
-  bottom: 2%;
-  left: 35%;
-  animation-delay: 4s;
+  bottom: 5%;
+  left: 30%;
+  animation-delay: 5s;
 }
 
-@keyframes orbFloat {
-  from {
-    transform: translate(0, 0) scale(0.9);
-  }
-  to {
-    transform: translate(60px, -50px) scale(1.2);
-  }
+@keyframes floatOrb {
+  to { transform: translate(60px, -45px) scale(1.2); }
 }
 
-/* HEADER */
+/* NAVIGATION */
 
 header {
   position: sticky;
   top: 0;
   z-index: 100;
-  min-height: 76px;
-  padding: 16px 7%;
+  min-height: 78px;
+  padding: 15px 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
-  background: rgba(10, 5, 20, 0.78);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(192, 132, 252, 0.25);
-  box-shadow: 0 5px 30px rgba(128, 0, 255, 0.08);
+  gap: 15px;
+  background: rgba(10, 5, 20, .88);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(192,132,252,.3);
+  box-shadow: 0 5px 30px rgba(126,34,206,.12);
 }
 
 .logo {
-  color: #d8b4fe;
+  color: #e9c8ff;
   text-decoration: none;
   font-size: 25px;
   font-weight: 900;
-  letter-spacing: 0.5px;
-  text-shadow: 0 0 15px #a855f7;
-  transition: 0.3s;
+  text-shadow: 0 0 18px #a855f7;
+  transition: .3s;
 }
 
 .logo:hover {
   transform: scale(1.06);
-  text-shadow: 0 0 25px #d8b4fe;
 }
 
 .navlinks {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 23px;
+  gap: 12px;
 }
 
 .navlinks a {
-  position: relative;
   color: #e9d5ff;
   text-decoration: none;
   font-size: 14px;
   font-weight: bold;
-  transition: 0.3s;
-}
-
-.navlinks a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -7px;
-  height: 2px;
-  width: 0;
-  background: #d946ef;
-  box-shadow: 0 0 10px #d946ef;
-  transition: width 0.3s;
+  padding: 11px 14px;
+  border-radius: 10px;
+  transition: .3s;
 }
 
 .navlinks a:hover {
-  color: #f0abfc;
-  text-shadow: 0 0 12px #d946ef;
+  color: white;
+  background: rgba(168,85,247,.2);
+  box-shadow: 0 0 18px rgba(168,85,247,.3);
+  transform: translateY(-3px);
 }
 
-.navlinks a:hover::after {
-  width: 100%;
+.navlinks .materials-nav {
+  background: linear-gradient(135deg,#54218e,#8527bd);
+  color: white;
 }
 
-/* HERO SECTION */
+.navlinks .teacher-nav {
+  background: linear-gradient(135deg,#8b26ba,#c026d3);
+  color: white;
+}
+
+/* HERO */
 
 .hero {
   min-height: 650px;
-  padding: 110px 20px 100px;
+  padding: 100px 20px;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   text-align: center;
   position: relative;
   overflow: hidden;
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 400px;
-  height: 400px;
-  border: 1px solid rgba(216, 180, 254, 0.12);
-  border-radius: 50%;
-  box-shadow:
-    0 0 50px rgba(168, 85, 247, 0.12),
-    inset 0 0 50px rgba(168, 85, 247, 0.08);
-  animation: ringPulse 5s ease-in-out infinite;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 540px;
-  height: 540px;
-  border: 1px dashed rgba(192, 132, 252, 0.15);
-  border-radius: 50%;
-  animation: rotateRing 35s linear infinite;
-}
-
-@keyframes ringPulse {
-  0%, 100% {
-    transform: scale(0.9);
-    opacity: 0.4;
-  }
-  50% {
-    transform: scale(1.12);
-    opacity: 1;
-  }
-}
-
-@keyframes rotateRing {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 .hero h1 {
-  position: relative;
-  z-index: 2;
-  font-size: clamp(38px, 7vw, 72px);
-  font-weight: 900;
-  line-height: 1.15;
   max-width: 950px;
   margin-bottom: 25px;
+  font-size: clamp(38px,7vw,72px);
+  font-weight: 900;
+  line-height: 1.15;
   background: linear-gradient(
-    90deg,
-    #c084fc,
-    #f0abfc,
-    #ffffff,
-    #a855f7,
-    #c084fc
+    90deg,#c084fc,#f0abfc,#fff,#a855f7,#c084fc
   );
   background-size: 300% auto;
   color: transparent;
   background-clip: text;
   -webkit-background-clip: text;
-  animation: textGlow 6s linear infinite, heroEnter 1s ease both;
-  filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.35));
+  filter: drop-shadow(0 0 15px rgba(168,85,247,.4));
+  animation: textShine 6s linear infinite, enter 1s ease both;
 }
 
-@keyframes textGlow {
-  to {
-    background-position: 300% center;
-  }
+@keyframes textShine {
+  to { background-position: 300% center; }
 }
 
-@keyframes heroEnter {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes enter {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .hero p {
-  position: relative;
-  z-index: 2;
   max-width: 650px;
   color: #ded2f5;
   font-size: 18px;
   line-height: 1.8;
   margin-bottom: 40px;
-  animation: heroEnter 1.2s ease both;
+  animation: enter 1.3s ease both;
 }
 
-/* BUTTONS */
+/* HERO BUTTONS */
 
 .main-buttons {
-  position: relative;
-  z-index: 3;
   display: flex;
   justify-content: center;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 25px;
+  gap: 24px;
 }
 
 .main-button {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
   min-width: 245px;
   padding: 21px 28px;
-  border: 1px solid rgba(255,255,255,0.25);
-  border-radius: 17px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 16px;
   color: white;
   text-decoration: none;
   font-size: 17px;
   font-weight: bold;
-  letter-spacing: 0.3px;
-  box-shadow:
-    0 10px 35px rgba(0,0,0,0.35),
-    0 0 20px rgba(168,85,247,0.2);
-  transition: transform 0.35s, box-shadow 0.35s;
-  animation: buttonFloat 3.5s ease-in-out infinite;
+  box-shadow: 0 10px 35px rgba(0,0,0,.35);
+  transition: .35s;
 }
 
 .main-button::before {
@@ -324,12 +239,12 @@ header {
   position: absolute;
   z-index: -1;
   top: -100%;
-  left: -50%;
-  width: 40%;
+  left: -60%;
+  width: 45%;
   height: 300%;
-  background: rgba(255,255,255,0.22);
+  background: rgba(255,255,255,.25);
   transform: rotate(25deg);
-  transition: left 0.6s;
+  transition: .6s;
 }
 
 .main-button:hover::before {
@@ -338,56 +253,42 @@ header {
 
 .main-button:hover {
   transform: translateY(-9px) scale(1.05);
-  box-shadow:
-    0 18px 40px rgba(0,0,0,0.4),
-    0 0 35px rgba(192,132,252,0.5);
+  box-shadow: 0 15px 40px rgba(168,85,247,.45);
 }
 
 .teacher-button {
-  background: linear-gradient(135deg, #701acb, #b026e8, #6d28d9);
+  background: linear-gradient(135deg,#701acb,#c026d3,#6d28d9);
   background-size: 200% 200%;
-  animation: buttonFloat 3.5s ease-in-out infinite,
-             gradientShift 5s ease infinite;
+  animation: gradient 5s ease infinite, buttonFloat 3s ease-in-out infinite;
 }
 
 .materials-button {
-  background: linear-gradient(135deg, #3b147a, #7e22ce, #a21caf);
+  background: linear-gradient(135deg,#35106b,#7924bd,#a21caf);
   background-size: 200% 200%;
-  animation: buttonFloat 3.5s ease-in-out infinite 0.4s,
-             gradientShift 6s ease infinite;
+  animation: gradient 6s ease infinite, buttonFloat 3s ease-in-out infinite;
+  animation-delay: 0s,.5s;
+}
+
+@keyframes gradient {
+  50% { background-position: 100% 50%; }
 }
 
 @keyframes buttonFloat {
-  0%, 100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -8px;
-  }
+  50% { translate: 0 -8px; }
 }
 
-@keyframes gradientShift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-/* SECTION DESIGN */
+/* SECTIONS */
 
 section {
   padding: 85px 8%;
   text-align: center;
-  position: relative;
 }
 
 .section-title {
   color: #d8b4fe;
-  font-size: clamp(28px, 4vw, 40px);
+  font-size: clamp(29px,4vw,40px);
   margin-bottom: 20px;
-  text-shadow: 0 0 20px rgba(192,132,252,0.35);
+  text-shadow: 0 0 20px rgba(192,132,252,.4);
 }
 
 .section-description {
@@ -398,33 +299,27 @@ section {
   line-height: 1.9;
 }
 
-/* SUBJECTS SECTION - NO CARDS */
+/* SUBJECTS SECTION - NO SUBJECT CARDS */
 
 .subjects-section {
-  background: rgba(30, 12, 55, 0.45);
-  border-top: 1px solid rgba(192,132,252,0.16);
-  border-bottom: 1px solid rgba(192,132,252,0.16);
+  background: rgba(35,12,60,.42);
+  border-top: 1px solid rgba(192,132,252,.2);
+  border-bottom: 1px solid rgba(192,132,252,.2);
   backdrop-filter: blur(10px);
 }
 
 .subjects-section .section-title {
-  display: inline-block;
-  animation: titlePulse 3s ease-in-out infinite;
+  animation: glowPulse 3s ease-in-out infinite;
 }
 
-@keyframes titlePulse {
-  0%, 100% {
-    text-shadow: 0 0 12px rgba(192,132,252,0.35);
-  }
-  50% {
-    text-shadow: 0 0 30px rgba(216,180,254,0.8);
-  }
+@keyframes glowPulse {
+  50% { text-shadow: 0 0 30px #c084fc; }
 }
 
-/* ABOUT SECTION */
+/* ABOUT */
 
 .about-section {
-  background: rgba(8, 5, 16, 0.45);
+  background: rgba(8,5,16,.45);
 }
 
 .about-box {
@@ -432,29 +327,27 @@ section {
   margin: 30px auto 0;
   padding: 35px;
   border-radius: 20px;
-  border: 1px solid rgba(192,132,252,0.28);
+  border: 1px solid rgba(192,132,252,.3);
   background: linear-gradient(
-    135deg,
-    rgba(88,28,135,0.22),
-    rgba(30,15,55,0.5)
+    135deg,rgba(88,28,135,.25),rgba(30,15,55,.6)
   );
   color: #e4d8f4;
   line-height: 2;
-  box-shadow: 0 0 35px rgba(126,34,206,0.12);
-  transition: 0.4s;
+  box-shadow: 0 0 35px rgba(126,34,206,.12);
+  transition: .4s;
 }
 
 .about-box:hover {
   transform: translateY(-7px);
   border-color: #c084fc;
-  box-shadow: 0 12px 45px rgba(147,51,234,0.2);
+  box-shadow: 0 12px 45px rgba(147,51,234,.25);
 }
 
-/* CONTACT SECTION */
+/* CONTACT */
 
 .contact-section {
-  background: rgba(35, 12, 60, 0.4);
-  border-top: 1px solid rgba(192,132,252,0.14);
+  background: rgba(35,12,60,.4);
+  border-top: 1px solid rgba(192,132,252,.2);
 }
 
 .contact-form {
@@ -469,13 +362,13 @@ section {
 .contact-form textarea {
   width: 100%;
   padding: 16px 18px;
-  border: 1px solid rgba(192,132,252,0.35);
+  border: 1px solid rgba(192,132,252,.35);
   border-radius: 12px;
-  background: rgba(15,8,28,0.8);
+  background: rgba(15,8,28,.85);
   color: white;
   font-size: 16px;
   outline: none;
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .contact-form input::placeholder,
@@ -486,8 +379,7 @@ section {
 .contact-form input:focus,
 .contact-form textarea:focus {
   border-color: #d8b4fe;
-  box-shadow: 0 0 18px rgba(168,85,247,0.3);
-  transform: scale(1.01);
+  box-shadow: 0 0 18px rgba(168,85,247,.3);
 }
 
 .contact-form textarea {
@@ -497,19 +389,19 @@ section {
 
 .contact-form button {
   padding: 16px;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,.2);
   border-radius: 12px;
-  background: linear-gradient(135deg, #701acb, #a21caf);
+  background: linear-gradient(135deg,#701acb,#a21caf);
   color: white;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .contact-form button:hover {
   transform: translateY(-4px);
-  box-shadow: 0 0 25px rgba(192,132,252,0.5);
+  box-shadow: 0 0 25px rgba(192,132,252,.5);
 }
 
 /* FOOTER */
@@ -518,17 +410,17 @@ footer {
   padding: 30px 15px;
   text-align: center;
   background: #05030a;
-  border-top: 1px solid rgba(192,132,252,0.2);
+  border-top: 1px solid rgba(192,132,252,.2);
   color: #bda9d6;
   line-height: 1.8;
 }
 
-/* SCROLL REVEAL */
+/* REVEAL */
 
 .reveal {
   opacity: 0;
   transform: translateY(35px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+  transition: opacity .8s ease, transform .8s ease;
 }
 
 .reveal.visible {
@@ -538,34 +430,25 @@ footer {
 
 /* MOBILE */
 
-@media (max-width: 650px) {
+@media(max-width:650px) {
   header {
     justify-content: center;
-    padding: 16px 5%;
+    padding: 15px 4%;
   }
 
   .navlinks {
     justify-content: center;
-    gap: 15px;
+    gap: 5px;
   }
 
   .navlinks a {
-    font-size: 13px;
+    font-size: 12px;
+    padding: 9px;
   }
 
   .hero {
-    min-height: 590px;
-    padding: 90px 18px;
-  }
-
-  .hero::before {
-    width: 280px;
-    height: 280px;
-  }
-
-  .hero::after {
-    width: 350px;
-    height: 350px;
+    min-height: 570px;
+    padding: 85px 18px;
   }
 
   .hero p {
@@ -574,11 +457,11 @@ footer {
 
   .main-buttons {
     flex-direction: column;
-    width: 100%;
+    align-items: center;
   }
 
   .main-button {
-    width: min(100%, 320px);
+    width: min(100%,320px);
   }
 
   section {
@@ -592,13 +475,11 @@ footer {
 
 /* ACCESSIBILITY */
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
 
@@ -612,25 +493,25 @@ footer {
 
 <body>
 
-<div class="orb orb-one"></div>
-<div class="orb orb-two"></div>
-<div class="orb orb-three"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
 
 <header>
-  <a class="logo" href="home.html">Mrinal Teaches</a>
+
+  <a href="home.html" class="logo">Mrinal Teaches</a>
 
   <nav class="navlinks">
     <a href="home.html">Home</a>
-    <a href="index.html">Choose Class</a>
-    <a href="#subjects">Subjects</a>
+    <a href="index.html" class="materials-nav">📚 Subject Materials</a>
+    <a href="ai-assistant.html" class="teacher-nav">🎓 Mrinal AI Teacher</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
+
 </header>
 
 <main>
-
-  <!-- HERO -->
 
   <section class="hero">
 
@@ -657,7 +538,7 @@ footer {
 
   </section>
 
-  <!-- SUBJECTS: TEXT ONLY, NO CARDS -->
+  <!-- SUBJECTS SECTION WITHOUT SUBJECT CARDS -->
 
   <section class="subjects-section reveal" id="subjects">
 
@@ -671,8 +552,6 @@ footer {
     </p>
 
   </section>
-
-  <!-- ABOUT -->
 
   <section class="about-section reveal" id="about">
 
@@ -691,8 +570,6 @@ footer {
 
   </section>
 
-  <!-- CONTACT -->
-
   <section class="contact-section reveal" id="contact">
 
     <h2 class="section-title">Contact Us</h2>
@@ -701,34 +578,29 @@ footer {
       Have a question or suggestion? Send us a message.
     </p>
 
+    <!-- Keep your existing EmailJS form configuration here
+         if you already use EmailJS. -->
+
     <form class="contact-form"
           action="mailto:YOUR_EMAIL_ADDRESS"
           method="post"
           enctype="text/plain">
 
-      <input
-        type="text"
-        name="Name"
-        placeholder="Your Name"
-        required
-      >
+      <input type="text"
+             name="Name"
+             placeholder="Your Name"
+             required>
 
-      <input
-        type="email"
-        name="Email"
-        placeholder="Your Email"
-        required
-      >
+      <input type="email"
+             name="Email"
+             placeholder="Your Email"
+             required>
 
-      <textarea
-        name="Message"
-        placeholder="Write your message here..."
-        required
-      ></textarea>
+      <textarea name="Message"
+                placeholder="Write your message here..."
+                required></textarea>
 
-      <button type="submit">
-        Send Message ✉️
-      </button>
+      <button type="submit">Send Message ✉️</button>
 
     </form>
 
@@ -742,25 +614,26 @@ footer {
 </footer>
 
 <script>
-/* SCROLL REVEAL ANIMATION */
+/* SCROLL REVEAL */
 
 const revealElements = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window) {
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: 0.12
-    }
-  );
+  const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach((entry) => {
+
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+
+    });
+
+  }, {
+    threshold: 0.12
+  });
 
   revealElements.forEach((element) => {
     observer.observe(element);
