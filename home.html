@@ -1,970 +1,778 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101114">
-<title>Mrinal Teaches — Keep Learning, Keep Growing</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mrinal Teaches | Learn and Grow</title>
 
 <style>
-:root{
-  --bg:#101114;
-  --panel:#191b20;
-  --ink:#f4f1e9;
-  --muted:#aaa9a3;
-  --lime:#c9f36b;
-  --line:#303239;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  overflow-x:hidden;
+html {
+  scroll-behavior: smooth;
 }
 
-body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.12;
-  z-index:5;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #080510;
+  color: #fff;
+  overflow-x: hidden;
 }
 
-a{color:inherit;text-decoration:none}
+/* BACKGROUND EFFECTS */
 
-.wrap{
-  width:min(1160px,calc(100% - 44px));
-  margin:auto;
-}
-
-.nav{
-  height:82px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid var(--line);
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  font-weight:800;
-  letter-spacing:-.04em;
-}
-
-.mark{
-  width:35px;
-  height:35px;
-  display:grid;
-  place-items:center;
-  border:1px solid var(--lime);
-  border-radius:11px;
-  color:var(--lime);
-  font-weight:900;
-  font-size:14px;
-  transform:rotate(-5deg);
-}
-
-.navlinks{
-  display:flex;
-  gap:27px;
-  color:var(--muted);
-  font-size:13px;
-}
-
-.navlinks a:hover{color:var(--lime)}
-
-.nav-cta,.btn{
-  background:var(--lime);
-  color:#11130c;
-  padding:13px 18px;
-  border-radius:100px;
-  font-weight:800;
-  font-size:13px;
-  display:inline-flex;
-  align-items:center;
-  gap:12px;
-  transition:.25s;
-}
-
-.nav-cta:hover,.btn:hover{
-  transform:translateY(-3px);
-  box-shadow:0 12px 30px #c9f36225;
-}
-
-.hero{
-  padding:95px 0 78px;
-  position:relative;
-}
-
-.eyebrow{
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:.19em;
-  color:var(--lime);
-  font-weight:800;
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.eyebrow:before{
-  content:"";
-  width:25px;
-  height:1px;
-  background:var(--lime);
-}
-
-h1{
-  font-size:clamp(56px,10vw,130px);
-  line-height:.91;
-  letter-spacing:-.085em;
-  margin:28px 0 24px;
-  max-width:950px;
-  font-weight:850;
-}
-
-.outline{
-  color:transparent;
-  -webkit-text-stroke:1.3px var(--ink);
-}
-
-.hero-bottom{
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:35px;
-}
-
-.hero-copy{
-  font-size:17px;
-  line-height:1.65;
-  color:var(--muted);
-  max-width:410px;
-}
-
-.hero-copy strong{color:var(--ink)}
-
-.hero-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:25px;
-}
-
-.hero-sticker{
-  width:160px;
-  height:160px;
-  border-radius:50%;
-  background:var(--lime);
-  color:#17190f;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  font-weight:900;
-  line-height:1.1;
-  transform:rotate(9deg);
-  box-shadow:0 20px 70px #c9f36b20;
-  animation:float 5s ease-in-out infinite;
-}
-
-.hero-sticker span{
-  font-size:30px;
-  display:block;
-}
-
-.scrollnote{
-  margin-top:55px;
-  color:#777982;
-  font-size:10px;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-}
-
-.marquee{
-  overflow:hidden;
-  border-block:1px solid var(--line);
-  padding:17px 0;
-  background:#15171b;
-}
-
-.marquee-track{
-  display:flex;
-  gap:35px;
-  white-space:nowrap;
-  width:max-content;
-  animation:move 32s linear infinite;
-  color:#d4d3cc;
-  font-size:12px;
-  text-transform:uppercase;
-  letter-spacing:.16em;
-  font-weight:800;
-}
-
-.marquee b{
-  color:var(--lime);
-  font-size:18px;
-  line-height:10px;
-}
-
-.section{padding:105px 0}
-
-.section-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:30px;
-  margin-bottom:38px;
-}
-
-.kicker{
-  font-size:11px;
-  color:var(--lime);
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  font-weight:800;
-}
-
-.section h2{
-  font-size:clamp(38px,6vw,70px);
-  letter-spacing:-.07em;
-  line-height:.98;
-  margin:13px 0 0;
-}
-
-.section-intro{
-  max-width:330px;
-  color:var(--muted);
-  line-height:1.7;
-  font-size:14px;
-}
-
-.class-box{
-  border:1px solid var(--line);
-  border-radius:25px;
-  padding:clamp(28px,6vw,65px);
+body::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: -3;
   background:
-    radial-gradient(circle at 90% 10%,#c9f36b18,transparent 35%),
-    linear-gradient(145deg,#202229,#17191e);
-  text-align:center;
-  transition:.3s;
+    radial-gradient(circle at 25% 30%, #5710a8 0, transparent 27%),
+    radial-gradient(circle at 75% 65%, #351080 0, transparent 30%),
+    radial-gradient(circle at 50% 90%, #170a42 0, transparent 35%);
+  animation: backgroundMove 16s ease-in-out infinite alternate;
 }
 
-.class-box:hover{
-  border-color:#657c39;
-  transform:translateY(-4px);
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.13;
+  background-image:
+    radial-gradient(#ffffff 0.7px, transparent 0.7px);
+  background-size: 24px 24px;
 }
 
-.class-symbol{
-  font-size:55px;
-  margin-bottom:15px;
-}
-
-.class-box h3{
-  font-size:clamp(25px,4vw,40px);
-  letter-spacing:-.05em;
-  margin:0 0 12px;
-}
-
-.class-box p{
-  color:var(--muted);
-  line-height:1.7;
-  max-width:500px;
-  margin:0 auto 25px;
-  font-size:14px;
-}
-
-.class-box .btn{
-  font-size:15px;
-  padding:16px 25px;
-}
-
-.about{
-  background:#17191e;
-  border-block:1px solid var(--line);
-}
-
-.about-layout{
-  display:grid;
-  grid-template-columns:.8fr 1.2fr;
-  gap:75px;
-}
-
-.profile-card{
-  border:1px solid #3a3d43;
-  border-radius:22px;
-  padding:27px;
-  min-height:320px;
-  background:linear-gradient(145deg,#24272d,#17191e);
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-}
-
-.avatar{
-  width:74px;
-  height:74px;
-  border-radius:22px;
-  background:var(--lime);
-  color:#17190f;
-  display:grid;
-  place-items:center;
-  font-size:26px;
-  font-weight:900;
-  transform:rotate(-5deg);
-}
-
-.profile-card h3{
-  font-size:28px;
-  letter-spacing:-.06em;
-  margin:0 0 6px;
-}
-
-.profile-card p{
-  color:var(--muted);
-  font-size:13px;
-  margin:0;
-}
-
-.profile-tag{
-  border-top:1px solid var(--line);
-  padding-top:17px;
-  color:var(--lime);
-  font-size:10px;
-  letter-spacing:.13em;
-  text-transform:uppercase;
-}
-
-.about-copy h2{margin-bottom:24px}
-
-.about-copy>p{
-  color:var(--muted);
-  font-size:16px;
-  line-height:1.8;
-  max-width:650px;
-}
-
-.facts{
-  margin-top:32px;
-  border-top:1px solid var(--line);
-}
-
-.fact{
-  display:grid;
-  grid-template-columns:140px 1fr;
-  gap:20px;
-  padding:17px 0;
-  border-bottom:1px solid var(--line);
-  font-size:13px;
-}
-
-.fact span:first-child{color:#858891}
-.fact span:last-child{color:#eeece5}
-
-.callout{padding:85px 0}
-
-.callout-box{
-  border-radius:26px;
-  background:var(--lime);
-  color:#17190f;
-  padding:clamp(28px,6vw,65px);
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:30px;
-}
-
-.callout h2{
-  font-size:clamp(38px,6vw,72px);
-  letter-spacing:-.075em;
-  line-height:.95;
-  margin:16px 0;
-}
-
-.callout p{
-  max-width:430px;
-  line-height:1.7;
-  font-size:14px;
-}
-
-.callout .btn{
-  background:#17190f;
-  color:var(--lime);
-  white-space:nowrap;
-}
-
-.contact{padding-top:50px}
-
-.contact-layout{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:65px;
-}
-
-.contact-copy p{
-  color:var(--muted);
-  line-height:1.8;
-  max-width:410px;
-}
-
-.contact-card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  padding:28px;
-  border-radius:20px;
-}
-
-.field{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  margin-bottom:17px;
-}
-
-.field label{
-  font-size:11px;
-  color:#c9c9c2;
-  font-weight:700;
-}
-
-.field input,.field select,.field textarea{
-  width:100%;
-  border:1px solid #3b3e45;
-  background:#111317;
-  color:var(--ink);
-  border-radius:10px;
-  padding:13px;
-  font:inherit;
-  font-size:13px;
-  outline:none;
-}
-
-.field input:focus,.field select:focus,.field textarea:focus{
-  border-color:var(--lime);
-}
-
-.field textarea{
-  min-height:100px;
-  resize:vertical;
-}
-
-.form-note{
-  font-size:11px;
-  color:#92949b;
-  line-height:1.5;
-  margin:13px 0 0;
-}
-
-.submit{
-  border:0;
-  cursor:pointer;
-  width:100%;
-  justify-content:center;
-  font:inherit;
-}
-
-.status{
-  font-size:12px;
-  color:var(--lime);
-  margin-top:12px;
-  min-height:18px;
-}
-
-.footer{
-  padding:35px 0;
-  border-top:1px solid var(--line);
-  margin-top:90px;
-  display:flex;
-  justify-content:space-between;
-  gap:25px;
-  color:#858891;
-  font-size:11px;
-}
-
-.footer strong{color:var(--ink)}
-
-.reveal{
-  opacity:0;
-  transform:translateY(24px);
-  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);
-}
-
-.reveal.visible{
-  opacity:1;
-  transform:none;
-}
-
-@keyframes move{
-  to{transform:translateX(-50%)}
-}
-
-@keyframes float{
-  50%{transform:translateY(-12px) rotate(4deg)}
-}
-
-@media(max-width:760px){
-  .wrap{width:min(100% - 32px,560px)}
-  .nav{height:70px}
-  .navlinks{display:none}
-  .nav-cta{padding:11px 14px}
-  .hero{padding:70px 0 55px}
-  h1{font-size:clamp(54px,16vw,90px)}
-  .hero-bottom{align-items:start}
-  .hero-sticker{
-    width:100px;
-    height:100px;
-    font-size:10px;
-    flex-shrink:0;
+@keyframes backgroundMove {
+  0% {
+    transform: translate(-3%, -2%) rotate(0deg) scale(1);
   }
-  .hero-sticker span{font-size:23px}
-  .section{padding:75px 0}
-  .section-head{display:block}
-  .section-intro{margin-top:20px}
-  .about-layout,.contact-layout{
-    grid-template-columns:1fr;
-    gap:25px;
+  100% {
+    transform: translate(3%, 2%) rotate(8deg) scale(1.12);
   }
-  .profile-card{min-height:260px}
-  .fact{grid-template-columns:105px 1fr}
-  .callout-box{display:block}
-  .callout .btn{margin-top:12px}
-  .footer{display:block;line-height:2.1}
-  .footer span{display:block}
 }
 
-@media(max-width:430px){
-  .hero-bottom{display:block}
-  .hero-sticker{margin:28px 0 0 10px}
-  .hero-copy{font-size:15px}
+/* FLOATING ORBS */
+
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(65px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: -1;
+  animation: orbFloat 12s ease-in-out infinite alternate;
 }
 
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{
-    scroll-behavior:auto!important;
-    animation:none!important;
-    transition:none!important;
+.orb-one {
+  width: 230px;
+  height: 230px;
+  background: #a020f0;
+  top: 18%;
+  left: -90px;
+}
+
+.orb-two {
+  width: 280px;
+  height: 280px;
+  background: #5b21b6;
+  right: -100px;
+  top: 55%;
+  animation-delay: 2s;
+}
+
+.orb-three {
+  width: 170px;
+  height: 170px;
+  background: #d946ef;
+  bottom: 2%;
+  left: 35%;
+  animation-delay: 4s;
+}
+
+@keyframes orbFloat {
+  from {
+    transform: translate(0, 0) scale(0.9);
   }
-  .reveal{opacity:1;transform:none}
+  to {
+    transform: translate(60px, -50px) scale(1.2);
+  }
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 76px;
+  padding: 16px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: rgba(10, 5, 20, 0.78);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(192, 132, 252, 0.25);
+  box-shadow: 0 5px 30px rgba(128, 0, 255, 0.08);
+}
+
+.logo {
+  color: #d8b4fe;
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 15px #a855f7;
+  transition: 0.3s;
+}
+
+.logo:hover {
+  transform: scale(1.06);
+  text-shadow: 0 0 25px #d8b4fe;
+}
+
+.navlinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 23px;
+}
+
+.navlinks a {
+  position: relative;
+  color: #e9d5ff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.navlinks a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  height: 2px;
+  width: 0;
+  background: #d946ef;
+  box-shadow: 0 0 10px #d946ef;
+  transition: width 0.3s;
+}
+
+.navlinks a:hover {
+  color: #f0abfc;
+  text-shadow: 0 0 12px #d946ef;
+}
+
+.navlinks a:hover::after {
+  width: 100%;
+}
+
+/* HERO SECTION */
+
+.hero {
+  min-height: 650px;
+  padding: 110px 20px 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border: 1px solid rgba(216, 180, 254, 0.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 50px rgba(168, 85, 247, 0.12),
+    inset 0 0 50px rgba(168, 85, 247, 0.08);
+  animation: ringPulse 5s ease-in-out infinite;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 540px;
+  height: 540px;
+  border: 1px dashed rgba(192, 132, 252, 0.15);
+  border-radius: 50%;
+  animation: rotateRing 35s linear infinite;
+}
+
+@keyframes ringPulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes rotateRing {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero h1 {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(38px, 7vw, 72px);
+  font-weight: 900;
+  line-height: 1.15;
+  max-width: 950px;
+  margin-bottom: 25px;
+  background: linear-gradient(
+    90deg,
+    #c084fc,
+    #f0abfc,
+    #ffffff,
+    #a855f7,
+    #c084fc
+  );
+  background-size: 300% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: textGlow 6s linear infinite, heroEnter 1s ease both;
+  filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.35));
+}
+
+@keyframes textGlow {
+  to {
+    background-position: 300% center;
+  }
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero p {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  color: #ded2f5;
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  animation: heroEnter 1.2s ease both;
+}
+
+/* BUTTONS */
+
+.main-buttons {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.main-button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-width: 245px;
+  padding: 21px 28px;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 17px;
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+  box-shadow:
+    0 10px 35px rgba(0,0,0,0.35),
+    0 0 20px rgba(168,85,247,0.2);
+  transition: transform 0.35s, box-shadow 0.35s;
+  animation: buttonFloat 3.5s ease-in-out infinite;
+}
+
+.main-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -100%;
+  left: -50%;
+  width: 40%;
+  height: 300%;
+  background: rgba(255,255,255,0.22);
+  transform: rotate(25deg);
+  transition: left 0.6s;
+}
+
+.main-button:hover::before {
+  left: 130%;
+}
+
+.main-button:hover {
+  transform: translateY(-9px) scale(1.05);
+  box-shadow:
+    0 18px 40px rgba(0,0,0,0.4),
+    0 0 35px rgba(192,132,252,0.5);
+}
+
+.teacher-button {
+  background: linear-gradient(135deg, #701acb, #b026e8, #6d28d9);
+  background-size: 200% 200%;
+  animation: buttonFloat 3.5s ease-in-out infinite,
+             gradientShift 5s ease infinite;
+}
+
+.materials-button {
+  background: linear-gradient(135deg, #3b147a, #7e22ce, #a21caf);
+  background-size: 200% 200%;
+  animation: buttonFloat 3.5s ease-in-out infinite 0.4s,
+             gradientShift 6s ease infinite;
+}
+
+@keyframes buttonFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* SECTION DESIGN */
+
+section {
+  padding: 85px 8%;
+  text-align: center;
+  position: relative;
+}
+
+.section-title {
+  color: #d8b4fe;
+  font-size: clamp(28px, 4vw, 40px);
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px rgba(192,132,252,0.35);
+}
+
+.section-description {
+  max-width: 750px;
+  margin: auto;
+  color: #d6c9e9;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+/* SUBJECTS SECTION - NO CARDS */
+
+.subjects-section {
+  background: rgba(30, 12, 55, 0.45);
+  border-top: 1px solid rgba(192,132,252,0.16);
+  border-bottom: 1px solid rgba(192,132,252,0.16);
+  backdrop-filter: blur(10px);
+}
+
+.subjects-section .section-title {
+  display: inline-block;
+  animation: titlePulse 3s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+  0%, 100% {
+    text-shadow: 0 0 12px rgba(192,132,252,0.35);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(216,180,254,0.8);
+  }
+}
+
+/* ABOUT SECTION */
+
+.about-section {
+  background: rgba(8, 5, 16, 0.45);
+}
+
+.about-box {
+  max-width: 850px;
+  margin: 30px auto 0;
+  padding: 35px;
+  border-radius: 20px;
+  border: 1px solid rgba(192,132,252,0.28);
+  background: linear-gradient(
+    135deg,
+    rgba(88,28,135,0.22),
+    rgba(30,15,55,0.5)
+  );
+  color: #e4d8f4;
+  line-height: 2;
+  box-shadow: 0 0 35px rgba(126,34,206,0.12);
+  transition: 0.4s;
+}
+
+.about-box:hover {
+  transform: translateY(-7px);
+  border-color: #c084fc;
+  box-shadow: 0 12px 45px rgba(147,51,234,0.2);
+}
+
+/* CONTACT SECTION */
+
+.contact-section {
+  background: rgba(35, 12, 60, 0.4);
+  border-top: 1px solid rgba(192,132,252,0.14);
+}
+
+.contact-form {
+  max-width: 550px;
+  margin: 35px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid rgba(192,132,252,0.35);
+  border-radius: 12px;
+  background: rgba(15,8,28,0.8);
+  color: white;
+  font-size: 16px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #b9a5d4;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #d8b4fe;
+  box-shadow: 0 0 18px rgba(168,85,247,0.3);
+  transform: scale(1.01);
+}
+
+.contact-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.contact-form button {
+  padding: 16px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #701acb, #a21caf);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px rgba(192,132,252,0.5);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 30px 15px;
+  text-align: center;
+  background: #05030a;
+  border-top: 1px solid rgba(192,132,252,0.2);
+  color: #bda9d6;
+  line-height: 1.8;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  header {
+    justify-content: center;
+    padding: 16px 5%;
+  }
+
+  .navlinks {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .navlinks a {
+    font-size: 13px;
+  }
+
+  .hero {
+    min-height: 590px;
+    padding: 90px 18px;
+  }
+
+  .hero::before {
+    width: 280px;
+    height: 280px;
+  }
+
+  .hero::after {
+    width: 350px;
+    height: 350px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .main-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .main-button {
+    width: min(100%, 320px);
+  }
+
+  section {
+    padding: 65px 6%;
+  }
+
+  .about-box {
+    padding: 24px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header class="wrap nav">
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+<div class="orb orb-three"></div>
 
-  <a class="brand" href="home.html" aria-label="Mrinal Teaches home">
-    <span class="mark">MT.</span>
-    <span>MRINAL TEACHES</span>
-  </a>
+<header>
+  <a class="logo" href="home.html">Mrinal Teaches</a>
 
   <nav class="navlinks">
+    <a href="home.html">Home</a>
     <a href="index.html">Choose Class</a>
+    <a href="#subjects">Subjects</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
-
-  <a class="nav-cta" href="#contact">
-    Get in touch <span>↗</span>
-  </a>
-
 </header>
 
-<main id="top">
+<main>
 
-<section class="wrap hero">
+  <!-- HERO -->
 
-  <div class="eyebrow">
-    CBSE learning support · Grades 1–5
-  </div>
+  <section class="hero">
 
-  <h1>
-    <span class="reveal">Small steps.</span><br>
-    <span class="outline reveal">Big learning.</span>
-  </h1>
-
-  <div class="hero-bottom">
-
-    <div>
-      <p class="hero-copy">
-        <strong>Hi, I'm Mrinal.</strong>
-        I’m a student based in Lucknow, exploring teaching and technology through this learning project.
-        <br><br>
-        <strong>Keep Learning, Keep Growing!</strong>
-      </p>
-
-      <div class="hero-actions">
-        <a class="btn" href="index.html">
-          Start Learning ↗
-        </a>
-      </div>
-    </div>
-
-    <div class="hero-sticker">
-      <div>
-        <span>✳</span>
-        LEARN<br>WITH CURIOSITY
-      </div>
-    </div>
-
-  </div>
-
-  <div class="scrollnote">
-    ↓ &nbsp; Scroll to explore
-  </div>
-
-</section>
-
-<div class="marquee" aria-label="Learning">
-  <div class="marquee-track">
-    <span>LEARN</span><b>✳</b>
-    <span>EXPLORE</span><b>✳</b>
-    <span>DISCOVER</span><b>✳</b>
-    <span>CREATE</span><b>✳</b>
-    <span>GROW</span><b>✳</b>
-    <span>LEARN</span><b>✳</b>
-    <span>EXPLORE</span><b>✳</b>
-    <span>DISCOVER</span><b>✳</b>
-    <span>CREATE</span><b>✳</b>
-    <span>GROW</span><b>✳</b>
-  </div>
-</div>
-
-<!-- CLASS SELECTION SECTION -->
-
-<section class="wrap section" id="classes">
-
-  <div class="section-head reveal">
-
-    <div>
-      <div class="kicker">01 / Start learning</div>
-      <h2>Your learning<br>journey starts here.</h2>
-    </div>
-
-    <p class="section-intro">
-      Choose your class to explore subjects, chapter notes and your AI teacher.
-    </p>
-
-  </div>
-
-  <div class="class-box reveal">
-
-    <div class="class-symbol">🎓</div>
-
-    <h3>Ready to begin?</h3>
+    <h1>Welcome to Mrinal Teaches</h1>
 
     <p>
-      Select your class and enter your learning space.
-      You can then choose a subject and explore its study materials
-      or learn with Mrinal AI Teacher.
+      Discover the joy of learning! Explore educational materials
+      and learn with your very own AI teacher.
     </p>
 
-    <a class="btn" href="index.html">
-      Choose Your Class ↗
-    </a>
+    <div class="main-buttons">
 
-  </div>
+      <a href="ai-assistant.html"
+         class="main-button teacher-button">
+        🎓 Mrinal AI Teacher
+      </a>
 
-</section>
-
-<!-- ABOUT SECTION -->
-
-<section class="about section" id="about">
-
-  <div class="wrap about-layout">
-
-    <aside class="profile-card reveal">
-
-      <div class="avatar">MB</div>
-
-      <div>
-        <h3>Mrinal</h3>
-        <p>Student · Curious learner · Project creator</p>
-      </div>
-
-      <div class="profile-tag">
-        A little about the person behind the project ↗
-      </div>
-
-    </aside>
-
-    <div class="about-copy reveal">
-
-      <div class="kicker">02 / About me</div>
-
-      <h2>
-        Learning is a<br>
-        <span class="outline">two-way journey.</span>
-      </h2>
-
-      <p>
-        Hello! I’m Mrinal, a student based in Lucknow.
-        I enjoy exploring new ideas and projects, and building this website
-        is one way I’m bringing my interest in learning and technology together.
-      </p>
-
-      <p>
-        This initiative is about helping younger students approach their
-        school subjects with curiosity, patience and regular practice.
-        I’m still a student myself, so I believe learning should stay
-        friendly, clear and full of questions.
-      </p>
-
-      <div class="facts">
-
-        <div class="fact">
-          <span>Location</span>
-          <span>Lucknow, Uttar Pradesh</span>
-        </div>
-
-        <div class="fact">
-          <span>Project focus</span>
-          <span>CBSE learning support · Grades 1–5</span>
-        </div>
-
-        <div class="fact">
-          <span>Interests</span>
-          <span>Learning, creativity and technology projects</span>
-        </div>
-
-      </div>
+      <a href="index.html"
+         class="main-button materials-button">
+        📚 Subject Materials
+      </a>
 
     </div>
 
-  </div>
+  </section>
 
-</section>
+  <!-- SUBJECTS: TEXT ONLY, NO CARDS -->
 
-<!-- OFFLINE LEARNING SECTION -->
+  <section class="subjects-section reveal" id="subjects">
 
-<section class="wrap callout">
+    <h2 class="section-title">📚 Subjects</h2>
 
-  <div class="callout-box reveal">
+    <p class="section-description">
+      Explore different subjects and discover exciting lessons,
+      chapter explanations, notes and learning resources.
+      Select your class through Subject Materials to see
+      the subjects available for your class.
+    </p>
 
-    <div>
+  </section>
 
-      <div class="kicker" style="color:#3b4a1e">
-        03 / Offline learning
-      </div>
+  <!-- ABOUT -->
 
-      <h2>
-        Prefer learning<br>
-        face to face?
-      </h2>
+  <section class="about-section reveal" id="about">
 
-      <p>
-        Parents in Lucknow who would like to discuss possible offline
-        learning support can get in touch. Any in-person arrangements
-        should be discussed and coordinated with a parent or guardian.
-      </p>
+    <h2 class="section-title">About Mrinal Teaches</h2>
 
+    <div class="about-box">
+      Mrinal Teaches is a learning platform designed to make
+      education interesting, accessible and enjoyable.
+
+      Students can explore study materials, understand lessons
+      and ask questions using Mrinal AI Teacher.
+
+      Our goal is to make learning easier and more engaging
+      for every student.
     </div>
 
-    <a class="btn" href="#contact">
-      Contact for details ↗
-    </a>
+  </section>
 
-  </div>
+  <!-- CONTACT -->
 
-</section>
+  <section class="contact-section reveal" id="contact">
 
-<!-- CONTACT SECTION -->
+    <h2 class="section-title">Contact Us</h2>
 
-<section class="wrap section contact" id="contact">
+    <p class="section-description">
+      Have a question or suggestion? Send us a message.
+    </p>
 
-  <div class="contact-layout">
+    <form class="contact-form"
+          action="mailto:YOUR_EMAIL_ADDRESS"
+          method="post"
+          enctype="text/plain">
 
-    <div class="contact-copy reveal">
+      <input
+        type="text"
+        name="Name"
+        placeholder="Your Name"
+        required
+      >
 
-      <div class="kicker">04 / Get in touch</div>
+      <input
+        type="email"
+        name="Email"
+        placeholder="Your Email"
+        required
+      >
 
-      <h2>
-        Let's start<br>
-        a conversation.
-      </h2>
+      <textarea
+        name="Message"
+        placeholder="Write your message here..."
+        required
+      ></textarea>
 
-      <p>
-        Parents or guardians can use the enquiry form to share a little
-        about the student's grade and learning needs.
-        Please don't include sensitive personal information.
-      </p>
-
-      <p style="font-size:12px">
-        For privacy, this demo does not publish a personal email address.
-        A parent/guardian-managed contact address can be added before
-        the site goes live.
-      </p>
-
-    </div>
-
-    <form class="contact-card reveal" id="enquiry">
-
-      <div class="field">
-        <label for="parent">Parent / guardian name</label>
-        <input
-          id="parent"
-          name="parent"
-          autocomplete="name"
-          required
-          placeholder="Your name">
-      </div>
-
-      <div class="field">
-        <label for="email">Parent / guardian email</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autocomplete="email"
-          required
-          placeholder="you@example.com">
-      </div>
-
-      <div class="field">
-        <label for="grade">Student's grade</label>
-        <select id="grade" name="grade" required>
-          <option value="">Select a grade</option>
-          <option>Grade 1</option>
-          <option>Grade 2</option>
-          <option>Grade 3</option>
-          <option>Grade 4</option>
-          <option>Grade 5</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="message">How can I help?</label>
-        <textarea
-          id="message"
-          name="message"
-          required
-          placeholder="Share the subject or topic you'd like to discuss."></textarea>
-      </div>
-
-      <button class="btn submit" type="submit">
-        Prepare enquiry ↗
+      <button type="submit">
+        Send Message ✉️
       </button>
-
-      <div
-        class="status"
-        id="status"
-        role="status"
-        aria-live="polite">
-      </div>
-
-      <p class="form-note">
-        Your enquiry will be sent using the configured enquiry service.
-      </p>
 
     </form>
 
-  </div>
-
-</section>
+  </section>
 
 </main>
 
-<footer class="wrap footer">
-
-  <span>
-    <strong>MRINAL TEACHES</strong>
-    · Keep Learning, Keep Growing!
-  </span>
-
-  <span>
-    Made as a student project in Lucknow · ©
-    <span id="year"></span>
-  </span>
-
+<footer>
+  <p>© 2026 Mrinal Teaches. All Rights Reserved.</p>
+  <p>Learn • Explore • Discover • Grow</p>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
 <script>
+/* SCROLL REVEAL ANIMATION */
 
-// Footer year
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+const revealElements = document.querySelectorAll(".reveal");
 
-// Scroll animations
-const observer = new IntersectionObserver(entries => {
+if ("IntersectionObserver" in window) {
 
-  entries.forEach(entry => {
-
-    if(entry.isIntersecting){
-
-      entry.target.classList.add("visible");
-
-      observer.unobserve(entry.target);
-
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12
     }
+  );
 
+  revealElements.forEach((element) => {
+    observer.observe(element);
   });
 
-},{threshold:0.12});
+} else {
 
-document.querySelectorAll(".reveal").forEach(el => {
-  observer.observe(el);
-});
-
-// Email enquiry form
-const form = document.getElementById("enquiry");
-const status = document.getElementById("status");
-const button = form.querySelector('button[type="submit"]');
-
-if(window.emailjs){
-
-  emailjs.init({
-    publicKey: "Yr1fKw9k_RTZHvNXH"
+  revealElements.forEach((element) => {
+    element.classList.add("visible");
   });
 
 }
-
-form.addEventListener("submit",async e => {
-
-  e.preventDefault();
-
-  button.disabled = true;
-  status.textContent = "Sending enquiry...";
-
-  try{
-
-    if(!window.emailjs){
-      throw new Error("Email service unavailable");
-    }
-
-    await emailjs.sendForm(
-      "service_gz9vl5w",
-      "template_iir2phy",
-      form
-    );
-
-    status.textContent = "Enquiry sent successfully!";
-    form.reset();
-
-  }catch(error){
-
-    console.error(error);
-
-    status.textContent =
-      "Unable to send. Please try again.";
-
-  }finally{
-
-    button.disabled = false;
-
-  }
-
-});
-
 </script>
 
 </body>
