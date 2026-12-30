@@ -142,14 +142,13 @@ onkeydown="if(event.key==='Enter')sendMessage()">
 </label>
 
 <select id="voiceSelect" onchange="setVoice(this.value)">
-<option value="">Loading available voices...</option>
+<option value="">Automatic Hindi-English voices</option>
 </select>
 </div>
 
 <p class="small">
-You can type or speak your questions. Mrinal AI Teacher can respond with text and voice.
-Voice recognition depends on browser support and microphone permission.
-Available speaking voices depend on your device and browser.
+Hindi text uses a Hindi voice and English text uses an English voice when available.
+Voice availability depends on your device and browser.
 </p>
 
 </div>
@@ -168,6 +167,7 @@ let mode = "chat";
 let recognition = null;
 let isSending = false;
 let availableVoices = [];
+let selectedVoiceIndex = "";
 
 const welcome = {
  chat: "Hello! Welcome to Mrinal AI Teacher. What would you like to learn today?",
@@ -247,9 +247,6 @@ async function sendMessage() {
   }
 
   addMessage(data.reply, "teacher");
-  document.getElementById("status").textContent =
-   "Ready to learn!";
-
   speak(data.reply);
 
  } catch (error) {
@@ -263,7 +260,7 @@ async function sendMessage() {
  }
 }
 
-/* VOICE SELECTION */
+/* VOICE LOADING */
 
 function loadVoices() {
  if (!("speechSynthesis" in window)) return;
@@ -271,11 +268,13 @@ function loadVoices() {
  availableVoices = speechSynthesis.getVoices();
 
  const selector = document.getElementById("voiceSelect");
+ const previousValue = selector.value;
+
  selector.innerHTML = "";
 
  const automatic = document.createElement("option");
  automatic.value = "";
- automatic.textContent = "Automatic recommended voice";
+ automatic.textContent = "Automatic Hindi-English voices";
  selector.appendChild(automatic);
 
  availableVoices.forEach((voice, index) => {
@@ -285,25 +284,33 @@ function loadVoices() {
   selector.appendChild(option);
  });
 
- const indianIndex = availableVoices.findIndex(voice =>
-  voice.lang.toLowerCase() === "en-in"
- );
-
- if (indianIndex >= 0) {
-  selector.value = String(indianIndex);
+ if (
+  previousValue !== "" &&
+  Number(previousValue) < availableVoices.length
+ ) {
+  selector.value = previousValue;
+ } else {
+  selector.value = "";
  }
 }
 
 function setVoice(value) {
- if (!value) return;
+ selectedVoiceIndex = value;
 
- const voice = availableVoices[Number(value)];
+ if (value !== "") {
+  const voice = availableVoices[Number(value)];
 
- if (voice) {
+  if (voice) {
+   document.getElementById("status").textContent =
+    "Selected voice: " + voice.name;
+  }
+ } else {
   document.getElementById("status").textContent =
-   "Voice selected: " + voice.name;
+   "Automatic Hindi-English voices selected.";
  }
 }
+
+/* CLEAN AI RESPONSE FOR SPEECH */
 
 function prepareSpeechText(message) {
  return String(message)
@@ -318,6 +325,89 @@ function prepareSpeechText(message) {
   .trim();
 }
 
+/* DETECT HINDI AND ENGLISH SEGMENTS */
+
+function splitLanguageSegments(text) {
+ const tokens = text.match(
+  /[\u0900-\u097F]+|[A-Za-z]+|[0-9]+|[^\u0900-\u097F A-Za-z0-9]+|\s+/g
+ ) || [];
+
+ const segments = [];
+
+ tokens.forEach(token => {
+  let language = "neutral";
+
+  if (/[\u0900-\u097F]/.test(token)) {
+   language = "hi";
+  } else if (/[A-Za-z]/.test(token)) {
+   language = "en";
+  }
+
+  if (
+   language === "neutral" &&
+   segments.length > 0
+  ) {
+   segments[segments.length - 1].text += token;
+   return;
+  }
+
+  if (
+   language !== "neutral" &&
+   segments.length > 0 &&
+   segments[segments.length - 1].language === language
+  ) {
+   segments[segments.length - 1].text += token;
+  } else if (language !== "neutral") {
+   segments.push({language: language, text: token});
+  } else {
+   segments.push({language: "en", text: token});
+  }
+ });
+
+ return segments.filter(segment => segment.text.trim());
+}
+
+/* CHOOSE THE CORRECT VOICE FOR EACH LANGUAGE */
+
+function findVoice(language) {
+ const prefix = language === "hi" ? "hi" : "en";
+
+ if (selectedVoiceIndex !== "") {
+  const selected = availableVoices[Number(selectedVoiceIndex)];
+
+  if (
+   selected &&
+   selected.lang.toLowerCase().startsWith(prefix)
+  ) {
+   return selected;
+  }
+ }
+
+ if (language === "hi") {
+  return (
+   availableVoices.find(v =>
+    v.lang.toLowerCase() === "hi-in"
+   ) ||
+   availableVoices.find(v =>
+    v.lang.toLowerCase().startsWith("hi")
+   ) ||
+   null
+  );
+ }
+
+ return (
+  availableVoices.find(v =>
+   v.lang.toLowerCase() === "en-in"
+  ) ||
+  availableVoices.find(v =>
+   v.lang.toLowerCase().startsWith("en")
+  ) ||
+  null
+ );
+}
+
+/* SPEAK MIXED HINDI-ENGLISH TEXT */
+
 function speak(message) {
  if (!("speechSynthesis" in window)) {
   document.getElementById("status").textContent =
@@ -330,51 +420,58 @@ function speak(message) {
  const cleanMessage = prepareSpeechText(message);
  if (!cleanMessage) return;
 
- const utterance = new SpeechSynthesisUtterance(cleanMessage);
+ const segments = splitLanguageSegments(cleanMessage);
 
- utterance.lang = "en-IN";
- utterance.rate = 0.92;
- utterance.pitch = 1.12;
- utterance.volume = 0.9;
+ if (!segments.length) return;
 
- const selectedValue =
-  document.getElementById("voiceSelect").value;
+ let currentIndex = 0;
 
- let selectedVoice = null;
+ function speakNext() {
+  if (currentIndex >= segments.length) {
+   document.getElementById("status").textContent =
+    "Ready to learn!";
+   return;
+  }
 
- if (selectedValue !== "") {
-  selectedVoice = availableVoices[Number(selectedValue)];
- } else {
-  selectedVoice =
-   availableVoices.find(v =>
-    v.lang.toLowerCase() === "en-in"
-   ) ||
-   availableVoices.find(v =>
-    v.lang.toLowerCase().startsWith("en")
-   );
+  const segment = segments[currentIndex];
+  currentIndex++;
+
+  const utterance = new SpeechSynthesisUtterance(segment.text);
+
+  const language = segment.language === "hi" ? "hi" : "en";
+
+  utterance.lang = language === "hi" ? "hi-IN" : "en-IN";
+  utterance.rate = 0.9;
+  utterance.pitch = 1.05;
+  utterance.volume = 1;
+
+  const voice = findVoice(language);
+
+  if (voice) {
+   utterance.voice = voice;
+   utterance.lang = voice.lang;
+  }
+
+  utterance.onstart = () => {
+   document.getElementById("status").textContent =
+    "Mrinal AI is speaking...";
+  };
+
+  utterance.onend = () => {
+   speakNext();
+  };
+
+  utterance.onerror = event => {
+   if (event.error !== "canceled" && event.error !== "interrupted") {
+    document.getElementById("status").textContent =
+     "Voice playback could not continue.";
+   }
+  };
+
+  speechSynthesis.speak(utterance);
  }
 
- if (selectedVoice) {
-  utterance.voice = selectedVoice;
-  utterance.lang = selectedVoice.lang;
- }
-
- utterance.onstart = () => {
-  document.getElementById("status").textContent =
-   "Mrinal AI is speaking...";
- };
-
- utterance.onend = () => {
-  document.getElementById("status").textContent =
-   "Ready to learn!";
- };
-
- utterance.onerror = () => {
-  document.getElementById("status").textContent =
-   "Voice playback could not continue.";
- };
-
- speechSynthesis.speak(utterance);
+ speakNext();
 }
 
 function stopVoice() {
@@ -408,6 +505,7 @@ function startListening() {
  }
 
  recognition = new Speech();
+
  recognition.lang = "en-IN";
  recognition.interimResults = false;
  recognition.continuous = false;
@@ -438,9 +536,15 @@ function startListening() {
  recognition.start();
 }
 
+/* NEW CHAT */
+
 function newChat() {
  if ("speechSynthesis" in window) {
   speechSynthesis.cancel();
+ }
+
+ if (recognition) {
+  recognition.stop();
  }
 
  document.getElementById("chat").innerHTML = "";
@@ -458,7 +562,7 @@ function clearChat() {
   "Conversation cleared.";
 }
 
-/* LOAD DEVICE VOICES */
+/* INITIALIZE VOICES */
 
 if ("speechSynthesis" in window) {
  loadVoices();
