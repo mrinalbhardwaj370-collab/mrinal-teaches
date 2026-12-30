@@ -3,232 +3,302 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b24">
 <title>Choose Your Class | Mrinal Teaches</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-html { scroll-behavior: smooth; }
+html{scroll-behavior:smooth}
 
-body {
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: white;
+body{
+  min-height:100vh;
+  font-family:Arial,Helvetica,sans-serif;
+  color:#fff;
   background:
-    radial-gradient(ellipse at top left, #482064 0%, transparent 45%),
-    radial-gradient(ellipse at bottom right, #35104d 0%, transparent 45%),
-    #10051d;
+    radial-gradient(ellipse at 15% 15%,#542a873b,transparent 40%),
+    radial-gradient(ellipse at 85% 80%,#263b8c38,transparent 40%),
+    linear-gradient(135deg,#0c091b,#17102d,#10152d);
+  overflow-x:hidden;
 }
 
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding: 17px 6%;
-  background: #160821;
-  border-bottom: 2px solid #9637c9;
+a{
+  color:inherit;
+  text-decoration:none;
 }
 
-.logo {
-  color: #dfaaff;
-  font-size: 23px;
-  font-weight: bold;
-  text-decoration: none;
+/* Background decoration */
+.background-glow{
+  position:fixed;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  background:#9d63ff;
+  filter:blur(120px);
+  opacity:.12;
+  pointer-events:none;
+  z-index:-1;
 }
 
-.nav-links {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
+.glow-one{top:10%;left:-150px}
+.glow-two{bottom:0;right:-150px;background:#4169e1}
+
+/* Navigation */
+header{
+  width:100%;
+  padding:20px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #ffffff18;
+  background:#100b24a8;
+  backdrop-filter:blur(12px);
+  position:relative;
+  z-index:2;
 }
 
-.nav-links a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
+.logo{
+  font-size:23px;
+  font-weight:800;
+  color:#d2b2ff;
+  letter-spacing:.4px;
 }
 
-.nav-links a:hover {
-  color: #dda5ff;
+.nav-links{
+  display:flex;
+  gap:22px;
+  align-items:center;
 }
 
-header {
-  text-align: center;
-  padding: 65px 20px 35px;
+.nav-links a{
+  color:#d7d0e8;
+  font-size:14px;
+  transition:color .25s;
 }
 
-header h1 {
-  font-size: clamp(35px, 6vw, 55px);
-  color: #e0aaff;
-  margin-bottom: 15px;
+.nav-links a:hover{color:#d2a8ff}
+
+.nav-button{
+  padding:11px 17px;
+  border-radius:12px;
+  border:1px solid #a77bff70;
+  background:#8d55d52a;
 }
 
-header h2 {
-  font-size: 25px;
-  margin-bottom: 12px;
+/* Main section */
+main{
+  max-width:1150px;
+  margin:auto;
+  padding:65px 22px 75px;
 }
 
-header p {
-  color: #d3c0e2;
-  line-height: 1.7;
+.hero{
+  text-align:center;
+  margin-bottom:45px;
+  animation:fadeUp .8s ease both;
 }
 
-.container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 20px 22px 70px;
+.hero-icon{
+  font-size:65px;
+  display:inline-block;
+  margin-bottom:15px;
+  animation:float 4s ease-in-out infinite;
 }
 
-.classes {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 20px;
+.hero h1{
+  font-size:clamp(32px,5vw,54px);
+  line-height:1.15;
+  margin-bottom:16px;
+  background:linear-gradient(90deg,#fff,#d1a7ff,#a9baff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
 
-.class-card {
-  overflow: hidden;
-  display: block;
-  text-align: center;
-  text-decoration: none;
-  color: white;
-  background: linear-gradient(150deg, #32164b, #1b0d2c);
-  border: 2px solid #873bb5;
-  border-radius: 20px;
-  box-shadow: 0 8px 24px #0005;
-  transition: transform .2s, border-color .2s;
+.hero p{
+  max-width:650px;
+  margin:auto;
+  line-height:1.7;
+  color:#c8c1dc;
+  font-size:16px;
 }
 
-.class-card:hover {
-  transform: translateY(-7px);
-  border-color: #e1a3ff;
+.highlight{color:#d4adff}
+
+/* Class cards */
+.class-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:23px;
 }
 
-.character {
-  height: 180px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(circle at center, #e5caff 0%, #a96bd4 65%, #51216d 100%);
-  position: relative;
-  overflow: hidden;
+.class-card{
+  position:relative;
+  overflow:hidden;
+  min-height:245px;
+  padding:27px 23px;
+  border-radius:23px;
+  border:1px solid #ffffff20;
+  background:linear-gradient(145deg,#ffffff13,#ffffff06);
+  box-shadow:0 12px 35px #00000020;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  transition:
+    transform .3s ease,
+    border-color .3s ease,
+    background .3s ease,
+    box-shadow .3s ease;
+  animation:fadeUp .7s ease both;
 }
 
-.character::before,
-.character::after {
-  content: "✦";
-  position: absolute;
-  color: white;
-  font-size: 22px;
-  opacity: .8;
+.class-card:nth-child(2){animation-delay:.08s}
+.class-card:nth-child(3){animation-delay:.16s}
+.class-card:nth-child(4){animation-delay:.24s}
+.class-card:nth-child(5){animation-delay:.32s}
+
+.class-card::before{
+  content:"";
+  position:absolute;
+  width:140px;
+  height:140px;
+  right:-65px;
+  top:-65px;
+  border-radius:50%;
+  background:#a879ff;
+  opacity:.10;
+  transition:transform .4s ease;
 }
 
-.character::before {
-  top: 18px;
-  left: 20px;
+.class-card:hover{
+  transform:translateY(-9px);
+  border-color:#c49aff;
+  background:linear-gradient(145deg,#ffffff20,#ffffff0b);
+  box-shadow:0 18px 40px #00000035;
 }
 
-.character::after {
-  bottom: 18px;
-  right: 20px;
+.class-card:hover::before{
+  transform:scale(1.7);
 }
 
-.avatar {
-  font-size: 100px;
-  line-height: 1;
-  filter: drop-shadow(0 5px 5px #281139);
+.class-icon{
+  font-size:43px;
+  margin-bottom:18px;
+  position:relative;
 }
 
-.class-info {
-  padding: 18px 10px 20px;
+.class-card h2{
+  font-size:25px;
+  margin-bottom:9px;
+  position:relative;
 }
 
-.class-info h2 {
-  font-size: 23px;
-  color: #e0aaff;
-  margin-bottom: 9px;
+.class-card p{
+  color:#c9c2dc;
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:23px;
+  position:relative;
 }
 
-.class-info p {
-  color: #e5c8f8;
-  font-size: 13px;
+.choose-button{
+  margin-top:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:11px 17px;
+  border-radius:12px;
+  background:linear-gradient(100deg,#8954d8,#5969ce);
+  color:white;
+  font-size:14px;
+  font-weight:bold;
+  transition:transform .25s,filter .25s;
+  position:relative;
 }
 
-.change-note {
-  margin: 35px auto 0;
-  text-align: center;
-  max-width: 650px;
-  padding: 20px;
-  background: #241137;
-  border: 1px solid #793a9f;
-  border-radius: 15px;
-  color: #d8c6e7;
-  line-height: 1.7;
+.class-card:hover .choose-button{
+  transform:translateX(4px);
+  filter:brightness(1.15);
 }
 
-.home-link {
-  display: inline-block;
-  margin-top: 22px;
-  padding: 13px 23px;
-  border-radius: 30px;
-  border: 1px solid #c78aff;
-  color: white;
-  text-decoration: none;
-  background: #7025a8;
+/* Tanjiro-inspired welcome panel */
+.welcome{
+  margin-top:48px;
+  padding:27px;
+  border:1px solid #ffffff20;
+  border-radius:22px;
+  background:linear-gradient(110deg,#5b328c38,#283c8038);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  text-align:left;
+  animation:fadeUp 1s ease both;
 }
 
-.home-link:hover {
-  background: #933bc9;
+.welcome-icon{font-size:48px}
+
+.welcome h2{
+  color:#e1c9ff;
+  margin-bottom:8px;
+  font-size:21px;
 }
 
-footer {
-  text-align: center;
-  padding: 25px;
-  border-top: 1px solid #71349a;
-  color: #bda8ce;
-  line-height: 1.7;
+.welcome p{
+  color:#d1c9e2;
+  line-height:1.6;
+  font-size:14px;
 }
 
-@media(max-width: 850px) {
-  .classes {
-    grid-template-columns: repeat(3, 1fr);
-  }
+/* Footer */
+footer{
+  text-align:center;
+  padding:25px 15px;
+  color:#aaa1c1;
+  border-top:1px solid #ffffff15;
+  font-size:13px;
 }
 
-@media(max-width: 550px) {
-  nav {
-    justify-content: center;
-  }
-
-  .nav-links {
-    justify-content: center;
-    gap: 13px;
-  }
-
-  .classes {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 13px;
-  }
-
-  .character {
-    height: 145px;
-  }
-
-  .avatar {
-    font-size: 78px;
-  }
+/* Animations */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition: none !important;
-    scroll-behavior: auto !important;
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-9px)}
+}
+
+/* Mobile */
+@media(max-width:650px){
+  header{padding:17px 5%}
+  .logo{font-size:19px}
+  .nav-links{gap:12px}
+  .nav-links a{font-size:12px}
+  main{padding-top:48px}
+  .class-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .class-card{padding:19px 15px;min-height:235px}
+  .class-card h2{font-size:20px}
+  .class-card p{font-size:12px}
+  .class-icon{font-size:34px}
+  .choose-button{font-size:12px;padding:10px 12px}
+  .welcome{align-items:flex-start;padding:20px}
+}
+
+@media(max-width:380px){
+  .class-grid{grid-template-columns:1fr}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
   }
 }
 </style>
@@ -236,93 +306,87 @@ footer {
 
 <body>
 
-<nav>
-  <a class="logo" href="home.html">🎓 Mrinal Teaches</a>
-
-  <div class="nav-links">
-    <a href="home.html">Home</a>
-    <a href="ai-assistant.html">Mrinal AI Teacher</a>
-  </div>
-</nav>
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
 
 <header>
-  <h1>Welcome to Mrinal Teaches!</h1>
-  <h2>Choose Your Class</h2>
-  <p>
-    Pick your class and begin your online learning adventure.
-    Your next learning journey starts here!
-  </p>
+  <a class="logo" href="home.html">Mrinal Teaches</a>
+
+  <nav class="nav-links">
+    <a href="home.html">Home</a>
+    <a href="ai-assistant.html">AI Teacher</a>
+    <a class="nav-button" href="index.html">Choose Class</a>
+  </nav>
 </header>
 
-<main class="container">
+<main>
 
-  <div class="classes">
+  <section class="hero">
+    <div class="hero-icon">📚</div>
 
-    <a class="class-card" href="class1.html">
-      <div class="character">
-        <div class="avatar">🧒🏻</div>
-      </div>
-      <div class="class-info">
-        <h2>Class 1</h2>
-        <p>Start Learning →</p>
-      </div>
-    </a>
+    <h1>Choose Your Class</h1>
 
-    <a class="class-card" href="class2.html">
-      <div class="character">
-        <div class="avatar">👧🏻</div>
-      </div>
-      <div class="class-info">
-        <h2>Class 2</h2>
-        <p>Start Learning →</p>
-      </div>
-    </a>
-
-    <a class="class-card" href="class3.html">
-      <div class="character">
-        <div class="avatar">🧑🏻</div>
-      </div>
-      <div class="class-info">
-        <h2>Class 3</h2>
-        <p>Start Learning →</p>
-      </div>
-    </a>
-
-    <a class="class-card" href="class4.html">
-      <div class="character">
-        <div class="avatar">👩🏻</div>
-      </div>
-      <div class="class-info">
-        <h2>Class 4</h2>
-        <p>Start Learning →</p>
-      </div>
-    </a>
-
-    <a class="class-card" href="class5.html">
-      <div class="character">
-        <div class="avatar">🧑🏻‍🎓</div>
-      </div>
-      <div class="class-info">
-        <h2>Class 5</h2>
-        <p>Start Learning →</p>
-      </div>
-    </a>
-
-  </div>
-
-  <div class="change-note">
-    <strong>Want to explore something else?</strong>
     <p>
-      You can visit the AI Teacher directly or return to the
-      homepage whenever you want.
+      Welcome to <span class="highlight">Mrinal Teaches!</span>
+      Select your class to explore subject-wise study materials,
+      chapter explanations and interactive learning.
     </p>
-    <a class="home-link" href="home.html">← Back to Homepage</a>
-  </div>
+  </section>
+
+  <section class="class-grid">
+
+    <a class="class-card" href="subject.html?class=1">
+      <div class="class-icon">🌱</div>
+      <h2>Class 1</h2>
+      <p>Start your learning journey with simple lessons and fun discoveries.</p>
+      <span class="choose-button">Choose Class →</span>
+    </a>
+
+    <a class="class-card" href="subject.html?class=2">
+      <div class="class-icon">🌸</div>
+      <h2>Class 2</h2>
+      <p>Explore new ideas, stories, numbers and exciting lessons.</p>
+      <span class="choose-button">Choose Class →</span>
+    </a>
+
+    <a class="class-card" href="subject.html?class=3">
+      <div class="class-icon">⭐</div>
+      <h2>Class 3</h2>
+      <p>Build your knowledge with clear explanations and examples.</p>
+      <span class="choose-button">Choose Class →</span>
+    </a>
+
+    <a class="class-card" href="subject.html?class=4">
+      <div class="class-icon">🚀</div>
+      <h2>Class 4</h2>
+      <p>Discover interesting concepts and strengthen your understanding.</p>
+      <span class="choose-button">Choose Class →</span>
+    </a>
+
+    <a class="class-card" href="subject.html?class=5">
+      <div class="class-icon">🏆</div>
+      <h2>Class 5</h2>
+      <p>Take the next step with detailed notes and chapter learning.</p>
+      <span class="choose-button">Choose Class →</span>
+    </a>
+
+  </section>
+
+  <section class="welcome">
+    <div class="welcome-icon">⚔️</div>
+    <div>
+      <h2>Your learning adventure begins here!</h2>
+      <p>
+        Choose a class, select a subject and start learning.
+        Explore lessons at your own pace with Mrinal Teaches.
+      </p>
+    </div>
+  </section>
 
 </main>
 
 <footer>
-  © 2026 Mrinal Teaches | Learn Online, Grow Everywhere!
+  © 2026 Mrinal Teaches · Learn, Explore and Grow.
 </footer>
 
 </body>
