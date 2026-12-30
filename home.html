@@ -3,349 +3,267 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mrinal Teaches | Learn Smarter</title>
-
+<title>Mrinal Teaches | Online Learning</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#10051d;color:white}
+a{color:inherit;text-decoration:none}
+nav{
+ position:sticky;top:0;z-index:20;
+ display:flex;justify-content:space-between;align-items:center;
+ flex-wrap:wrap;gap:15px;padding:17px 5%;
+ background:#160821;border-bottom:2px solid #8d30c1
 }
-
-body {
-  font-family: Arial, sans-serif;
-  color: white;
-  background: #090014;
-  overflow-x: hidden;
+.logo{font-size:23px;font-weight:bold;color:#e0aaff}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+.links a{font-size:14px}
+.links a:hover{color:#dca0ff}
+.hero{
+ min-height:470px;padding:65px 6%;
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:25px;
+ background:radial-gradient(ellipse at 75% 40%,#542078,#1b0b2d 60%,#10051d)
 }
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background: linear-gradient(135deg, #090014, #210044, #10002b, #35005c);
-  background-size: 400% 400%;
-  animation: gradient 12s ease infinite;
+.hero h1{font-size:clamp(40px,6vw,68px);margin-bottom:20px}
+.hero h1 span{color:#d69aff}
+.hero p{color:#e0d0ec;line-height:1.7;font-size:17px}
+.hero-art{text-align:center}
+.hero-art img{width:min(100%,370px);max-height:360px;object-fit:contain}
+.buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:25px}
+.btn{
+ display:inline-block;padding:14px 22px;border-radius:30px;
+ background:linear-gradient(120deg,#a52eea,#6d20b2);
+ border:1px solid #d09aff;color:white;font-weight:bold;
+ transition:transform .2s
 }
-
-@keyframes gradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+.btn:hover{transform:translateY(-3px)}
+.outline{background:transparent}
+section{padding:60px 5%}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:33px;color:#dda5ff;margin-bottom:12px}
+.heading p{color:#d0bfdf;line-height:1.6}
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:20px;max-width:1050px;margin:auto
 }
-
-.orb {
-  position: fixed;
-  width: 230px;
-  height: 230px;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: .35;
-  z-index: -1;
-  animation: float 8s ease-in-out infinite alternate;
+.card{
+ display:block;padding:26px;border-radius:19px;
+ background:#251137;border:1px solid #8743b2;
+ transition:transform .2s
 }
-
-.orb.one {
-  background: #a100ff;
-  top: 15%;
-  left: -70px;
+.card:hover{transform:translateY(-5px)}
+.card .symbol{font-size:40px;margin-bottom:13px}
+.card h3{color:#dfaaff;margin-bottom:12px}
+.card p{color:#d6c6e3;line-height:1.6;font-size:14px}
+.card strong{display:block;color:#e2aaff;margin-top:17px}
+.about{
+ background:#1b0d29;border-block:1px solid #703297
 }
-
-.orb.two {
-  background: #6d28d9;
-  bottom: 5%;
-  right: -60px;
-  animation-delay: 2s;
+.about-inner{
+ max-width:1050px;margin:auto;
+ display:grid;grid-template-columns:1fr 1fr;gap:22px
 }
-
-@keyframes float {
-  from { transform: translateY(-30px); }
-  to { transform: translateY(50px); }
+.panel{
+ background:#27143a;border:1px solid #8244a8;
+ padding:28px;border-radius:18px
 }
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  padding: 17px 7%;
-  background: rgba(15, 0, 35, .85);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid #9d4edd55;
+.panel h2{color:#dfaaff;margin-bottom:15px}
+.panel p{color:#d6c6e3;line-height:1.8}
+.contact{
+ max-width:1050px;margin:auto;
+ display:grid;grid-template-columns:1fr 1.2fr;gap:25px
 }
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: #d8a7ff;
+.field{margin-bottom:14px}
+label{display:block;margin-bottom:7px;font-size:13px;color:#ead9f6}
+input,select,textarea{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #8244a8;background:#160a23;color:white;
+ font:inherit
 }
-
-.nav-links {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
+textarea{min-height:110px;resize:vertical}
+.submit{width:100%;cursor:pointer;font-size:15px}
+.note{font-size:12px;color:#bda8ce;line-height:1.5;margin-top:10px}
+footer{
+ padding:25px;text-align:center;color:#c5b3d3;
+ border-top:1px solid #71349a;line-height:1.8
 }
-
-.nav-links a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  transition: .3s;
+/* Mascot stays on screen while scrolling */
+.mascot{position:fixed;right:15px;bottom:12px;z-index:30;width:115px;text-align:center}
+.mascot button{border:0;background:none;color:white;cursor:pointer;width:100%}
+.mascot img{width:100%;max-height:150px;object-fit:contain}
+.bubble{
+ background:white;color:#281139;padding:11px;
+ border:2px solid #a94ae5;border-radius:14px;
+ font-size:12px;line-height:1.4;margin-bottom:8px;
+ box-shadow:0 4px 20px #0008
 }
-
-.nav-links a:hover {
-  color: #d8a7ff;
-  text-shadow: 0 0 12px #bd69ff;
+.bubble[hidden]{display:none}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;text-align:center}
+ .hero-art img{max-height:220px}
+ .buttons{justify-content:center}
+ .cards{grid-template-columns:1fr}
+ .about-inner,.contact{grid-template-columns:1fr}
+ nav{justify-content:center}
+ .links{justify-content:center;gap:12px}
+ .mascot{width:75px;right:6px;bottom:6px}
 }
-
-.hero {
-  min-height: 78vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 70px 20px;
-}
-
-.hero h1 {
-  font-size: clamp(38px, 7vw, 72px);
-  margin-bottom: 20px;
-  background: linear-gradient(90deg, #fff, #d58aff, #a855f7);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: glow 3s infinite alternate;
-}
-
-@keyframes glow {
-  from { filter: drop-shadow(0 0 5px #a855f7); }
-  to { filter: drop-shadow(0 0 22px #c084fc); }
-}
-
-.hero p {
-  max-width: 700px;
-  color: #ddd0ef;
-  font-size: 18px;
-  line-height: 1.7;
-  margin-bottom: 35px;
-}
-
-.buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 18px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 16px 27px;
-  border-radius: 35px;
-  text-decoration: none;
-  font-weight: bold;
-  color: white;
-  background: linear-gradient(135deg, #9333ea, #6d28d9);
-  box-shadow: 0 0 20px #9333ea66;
-  transition: .3s;
-}
-
-.btn:hover {
-  transform: translateY(-5px) scale(1.04);
-  box-shadow: 0 0 30px #c084fc;
-}
-
-.btn.secondary {
-  background: transparent;
-  border: 2px solid #b66bff;
-}
-
-section {
-  padding: 65px 8%;
-  text-align: center;
-}
-
-.section-title {
-  font-size: 35px;
-  color: #d8a7ff;
-  margin-bottom: 20px;
-}
-
-.section-text {
-  max-width: 750px;
-  margin: auto;
-  color: #d7c8e8;
-  line-height: 1.8;
-}
-
-.access-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 25px;
-  max-width: 850px;
-  margin: 35px auto 0;
-  text-align: left;
-}
-
-.access-card {
-  display: block;
-  text-decoration: none;
-  color: white;
-  padding: 30px;
-  border: 1px solid #a855f766;
-  border-radius: 20px;
-  background: rgba(255,255,255,.06);
-  backdrop-filter: blur(12px);
-  transition: .3s;
-}
-
-.access-card:hover {
-  transform: translateY(-8px);
-  background: rgba(147,51,234,.18);
-  box-shadow: 0 0 28px #9333ea55;
-}
-
-.access-card h3 {
-  color: #d8a7ff;
-  font-size: 23px;
-  margin-bottom: 14px;
-}
-
-.access-card p {
-  color: #ddd0ef;
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-.access-card strong {
-  color: #e5c4ff;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #bca9d1;
-  border-top: 1px solid #9d4edd44;
-  background: rgba(0,0,0,.2);
-}
-
-@media(max-width: 650px) {
-  nav {
-    justify-content: center;
-  }
-  .nav-links {
-    justify-content: center;
-    gap: 13px;
-  }
-  .nav-links a {
-    font-size: 13px;
-  }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-  }
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
 </style>
 </head>
-
 <body>
 
-<div class="orb one"></div>
-<div class="orb two"></div>
-
 <nav>
-  <div class="logo">Mrinal Teaches</div>
-
-  <div class="nav-links">
-    <a href="home.html">Home</a>
-    <a href="index.html">Subject Materials</a>
-    <a href="ai-assistant.html">Mrinal AI Teacher</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </div>
+ <a class="logo" href="home.html">🎓 Mrinal Teaches</a>
+ <div class="links">
+  <a href="home.html">Home</a>
+  <a href="index.html">Choose Class</a>
+  <a href="index.html">Study Materials</a>
+  <a href="ai-assistant.html">Mrinal AI Teacher</a>
+  <a href="#enquiry">Enquiry</a>
+  <a href="#about">About</a>
+ </div>
 </nav>
 
 <main>
-  <section class="hero">
-    <h1>Welcome to Mrinal Teaches</h1>
+<section class="hero">
+ <div>
+  <h1>Welcome to<br><span>Mrinal Teaches</span></h1>
+  <p>
+   Your online learning destination! Learn from anywhere,
+   explore study materials and get help from your interactive
+   AI teacher. Learn online, explore and grow!
+  </p>
+  <div class="buttons">
+   <a class="btn" href="ai-assistant.html">🤖 Mrinal AI Teacher →</a>
+   <a class="btn outline" href="index.html">📚 Study Materials →</a>
+  </div>
+ </div>
+ <div class="hero-art">
+  <div style="font-size:150px">📚</div>
+  <p>Learn online. Explore. Grow.</p>
+ </div>
+</section>
 
-    <p>
-      Your learning journey starts here! Explore educational
-      resources, understand new concepts and learn with your
-      very own AI-powered teacher.
-    </p>
+<section>
+ <div class="heading">
+  <h2>Your Online Learning Space</h2>
+  <p>Everything you need to make online learning engaging.</p>
+ </div>
+ <div class="cards">
+  <a class="card" href="index.html">
+   <div class="symbol">📚</div>
+   <h3>Study Materials</h3>
+   <p>Access notes, chapter explanations and learning resources for your class.</p>
+   <strong>Explore Now →</strong>
+  </a>
+  <a class="card" href="ai-assistant.html">
+   <div class="symbol">🤖</div>
+   <h3>Mrinal AI Teacher</h3>
+   <p>Ask questions and understand topics with your interactive AI teacher.</p>
+   <strong>Start Learning →</strong>
+  </a>
+  <a class="card" href="index.html">
+   <div class="symbol">🌐</div>
+   <h3>Learn Anytime</h3>
+   <p>Continue learning online from anywhere with internet access.</p>
+   <strong>Explore Learning →</strong>
+  </a>
+ </div>
+</section>
 
-    <div class="buttons">
-      <a class="btn" href="ai-assistant.html">
-        🎓 Open Mrinal AI Teacher
-      </a>
+<section class="about" id="about">
+ <div class="about-inner">
+  <div class="panel">
+   <h2>About Mrinal Teaches</h2>
+   <p>
+    Mrinal Teaches is an online educational platform designed
+    to make learning accessible, engaging and easier to understand.
+    Explore study materials and learn with an interactive AI teacher.
+   </p>
+  </div>
+  <div class="panel">
+   <h2>Created by Mrinal Bhardwaj</h2>
+   <p>
+    Bringing online learning resources and technology together
+    to help students learn with curiosity and confidence.
+   </p>
+  </div>
+ </div>
+</section>
 
-      <a class="btn secondary" href="index.html">
-        📚 Explore Study Materials
-      </a>
-    </div>
-  </section>
-
-  <section id="subjects">
-    <h2 class="section-title">Your Learning Starts Here</h2>
-    <p class="section-text">
-      Choose your learning destination below. Study with organised
-      materials or ask your AI teacher whenever you need help.
-    </p>
-
-    <div class="access-grid">
-
-      <a class="access-card" href="index.html">
-        <h3>📚 Study Materials</h3>
-        <p>
-          Choose your class and subject to explore notes,
-          chapter explanations and learning resources.
-        </p>
-        <strong>Explore Study Materials →</strong>
-      </a>
-
-      <a class="access-card" href="ai-assistant.html">
-        <h3>🎓 Mrinal AI Teacher</h3>
-        <p>
-          Ask questions, understand difficult topics and
-          learn through interactive AI conversations.
-        </p>
-        <strong>Start Learning →</strong>
-      </a>
-
-    </div>
-  </section>
-
-  <section id="about">
-    <h2 class="section-title">About Mrinal Teaches</h2>
-    <p class="section-text">
-      Mrinal Teaches is a learning platform designed to make
-      education engaging, accessible and easier to understand.
-      Explore study materials and learn with an interactive AI teacher.
-    </p>
-  </section>
-
-  <section id="contact">
-    <h2 class="section-title">Contact</h2>
-    <p class="section-text">
-      Have a question or suggestion? Get in touch with us.
-    </p>
-  </section>
+<section id="enquiry">
+ <div class="contact">
+  <div>
+   <h2 style="color:#dda5ff;font-size:32px;margin-bottom:16px">Contact Us / Enquiry</h2>
+   <p style="color:#d6c6e3;line-height:1.8">
+    Have a question or suggestion? Parents and guardians
+    can send an enquiry using this form.
+   </p>
+  </div>
+  <form class="panel" action="mailto:YOUR_EMAIL_ADDRESS"
+   method="post" enctype="text/plain">
+   <h2>Send an Enquiry</h2>
+   <div class="field">
+    <label for="name">Name</label>
+    <input id="name" name="Name" required placeholder="Your name">
+   </div>
+   <div class="field">
+    <label for="email">Email</label>
+    <input id="email" name="Email" type="email" required placeholder="Your email">
+   </div>
+   <div class="field">
+    <label for="class">Student's Class</label>
+    <select id="class" name="Class" required>
+     <option value="">Choose class</option>
+     <option>Class 1</option><option>Class 2</option>
+     <option>Class 3</option><option>Class 4</option><option>Class 5</option>
+    </select>
+   </div>
+   <div class="field">
+    <label for="topic">Enquiry About</label>
+    <select id="topic" name="Enquiry About" required>
+     <option value="">Choose topic</option>
+     <option>Study Materials</option>
+     <option>Mrinal AI Teacher</option>
+     <option>Online Learning</option>
+     <option>Other</option>
+    </select>
+   </div>
+   <div class="field">
+    <label for="message">Message</label>
+    <textarea id="message" name="Message" required placeholder="Write your message"></textarea>
+   </div>
+   <button class="btn submit" type="submit">Send Message ✉</button>
+   <p class="note">This form needs your receiving email address configured before it can send messages.</p>
+  </form>
+ </div>
+</section>
 </main>
 
 <footer>
-  © 2026 Mrinal Teaches. All rights reserved.
+ © 2026 Mrinal Teaches | Learn Online, Grow Everywhere!
 </footer>
 
+<div class="mascot">
+ <div class="bubble" id="bubble" hidden>
+  Hi! This website is created by Mrinal Bhardwaj. Welcome to Mrinal Teaches!
+ </div>
+ <button id="mascotButton" type="button" aria-label="Show welcome message">
+  <div style="font-size:76px">🧑🏻‍🎤</div>
+  <strong style="color:#dfaaff">Tap me!</strong>
+ </button>
+</div>
+
+<script>
+const mascotButton=document.getElementById("mascotButton");
+const bubble=document.getElementById("bubble");
+mascotButton.addEventListener("click",()=>{
+ bubble.hidden=!bubble.hidden;
+});
+</script>
 </body>
 </html>
