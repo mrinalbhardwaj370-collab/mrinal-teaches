@@ -6,7 +6,7 @@
 <title>Animated Study Materials | Mrinal Teaches</title>
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;scroll-behavior:smooth}
 
 :root{
  --cyan:#80ffdb;
@@ -49,7 +49,7 @@ body{
 .particle{
  position:absolute;
  bottom:-30px;
- color:#80ffdb;
+ color:var(--cyan);
  opacity:0;
  animation:floatUp linear infinite;
  text-shadow:0 0 15px #00e5ff;
@@ -98,6 +98,7 @@ h1{
  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
  position:relative;
  overflow:hidden;
+ scroll-margin-top:20px;
 }
 
 .panel::before{
@@ -131,7 +132,7 @@ h2{
  to{text-shadow:0 0 12px #00e5ff}
 }
 
-h3{color:#80ffdb}
+h3{color:var(--cyan)}
 
 p,li{line-height:1.8}
 
@@ -207,6 +208,61 @@ ul li{margin:9px 0}
  transition:width 1.5s ease;
 }
 
+/* Chapter navigation */
+
+.chapter-navigation{
+ background:rgba(255,255,255,.06);
+ border:1px solid var(--cyan);
+ border-radius:20px;
+ padding:20px;
+ margin:25px 0;
+ box-shadow:0 0 20px #00d9ff20;
+}
+
+.chapter-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:14px;
+}
+
+.chapter-card{
+ display:block;
+ padding:18px 12px;
+ text-align:center;
+ text-decoration:none;
+ color:white;
+ background:linear-gradient(135deg,#482078,#7137a0);
+ border:1px solid #b45cff;
+ border-radius:15px;
+ transition:transform .3s,box-shadow .3s;
+ animation:cardFloat 3s ease-in-out infinite alternate;
+}
+
+.chapter-card:nth-child(even){animation-delay:.5s}
+.chapter-card:nth-child(3n){animation-delay:1s}
+
+.chapter-card:hover{
+ transform:translateY(-8px) scale(1.04);
+ box-shadow:0 0 22px var(--cyan);
+}
+
+.chapter-card span{
+ display:block;
+ font-size:28px;
+ margin-bottom:8px;
+}
+
+.chapter-card strong{
+ display:block;
+ color:var(--cyan);
+ margin-bottom:5px;
+}
+
+@keyframes cardFloat{
+ from{transform:translateY(0)}
+ to{transform:translateY(-5px)}
+}
+
 .reveal{
  opacity:0;
  transform:translateY(35px) scale(.97);
@@ -240,8 +296,13 @@ footer{
 }
 
 .small{color:#ddd;font-size:13px}
+a{color:var(--cyan)}
 
-a{color:#80ffdb}
+@media(max-width:500px){
+ body{padding:12px}
+ .panel{padding:17px}
+ .chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{
@@ -292,7 +353,6 @@ a{color:#80ffdb}
 
 <script>
 const params = new URLSearchParams(location.search);
-
 const classLevel = params.get("class") || "1";
 const subject = params.get("subject") || "English";
 
@@ -332,7 +392,48 @@ the amazing parts of our body.
 </div>
 </div>
 
-<div class="panel reveal">
+<div class="chapter-navigation reveal">
+<h2>🗺️ Explore This Chapter</h2>
+<p>Choose a learning section to jump straight to it!</p>
+
+<div class="chapter-grid">
+
+<a class="chapter-card" href="#summary">
+<span>📖</span><strong>Section 1</strong>Summary
+</a>
+
+<a class="chapter-card" href="#body-parts">
+<span>🧠</span><strong>Section 2</strong>Body Parts
+</a>
+
+<a class="chapter-card" href="#words">
+<span>✨</span><strong>Section 3</strong>New Words
+</a>
+
+<a class="chapter-card" href="#sight-words">
+<span>🔤</span><strong>Section 4</strong>Sight Words
+</a>
+
+<a class="chapter-card" href="#examples">
+<span>💡</span><strong>Section 5</strong>Examples
+</a>
+
+<a class="chapter-card" href="#questions">
+<span>✏️</span><strong>Section 6</strong>Questions
+</a>
+
+<a class="chapter-card" href="#revision">
+<span>🔁</span><strong>Section 7</strong>Revision
+</a>
+
+<a class="chapter-card" href="#resources">
+<span>🌐</span><strong>Section 8</strong>Resources
+</a>
+
+</div>
+</div>
+
+<div class="panel reveal" id="summary">
 <h2>📖 1. Chapter Summary</h2>
 <p>
 Our body has many important parts. We use our hands to clap,
@@ -347,7 +448,7 @@ and our head can move from side to side.
 </div>
 </div>
 
-<div class="panel reveal">
+<div class="panel reveal" id="body-parts">
 <h2>🧠 2. Important Body Parts</h2>
 <div class="word">Hands – Clap</div>
 <div class="word">Legs – Walk</div>
@@ -358,7 +459,7 @@ and our head can move from side to side.
 <div class="word">Head – Move</div>
 </div>
 
-<div class="panel reveal">
+<div class="panel reveal" id="words">
 <h2>✨ 3. New Words and Meanings</h2>
 <p><strong>Hand:</strong> The part of our body used for holding things.</p>
 <p><strong>Leg:</strong> The part of our body used for walking.</p>
@@ -369,7 +470,7 @@ and our head can move from side to side.
 <p><strong>Mouth:</strong> The part used for eating and talking.</p>
 </div>
 
-<div class="panel reveal">
+<div class="panel reveal" id="sight-words">
 <h2>🔤 4. Important Sight Words</h2>
 <p>Practise reading these words:</p>
 <div class="word">One</div>
@@ -378,7 +479,7 @@ and our head can move from side to side.
 <p class="small">Read each word slowly and use it in a sentence.</p>
 </div>
 
-<div class="panel reveal">
+<div class="panel reveal" id="examples">
 <h2>💡 5. Learn with Examples</h2>
 <div class="note">👏 I clap with my hands.</div>
 <div class="note">🚶 I walk with my legs.</div>
@@ -387,7 +488,7 @@ and our head can move from side to side.
 <div class="note">👃 I smell with my nose.</div>
 </div>
 
-<div class="panel reveal">
+<div class="panel reveal" id="questions">
 <h2>✏️ 6. Short Answer Questions</h2>
 <p><strong>Q1. How many hands do we have?</strong></p>
 <p>Answer: We have two hands.</p>
@@ -405,7 +506,7 @@ and our head can move from side to side.
 <p>Answer: We walk with our legs.</p>
 </div>
 
-<div class="panel reveal">
+<div class="panel reveal" id="revision">
 <h2>🔁 7. Quick Revision</h2>
 <ul>
 <li>We clap with our hands.</li>
@@ -420,14 +521,16 @@ and our head can move from side to side.
 </div>
 </div>
 
-<div class="panel reveal">
+<div class="panel reveal" id="resources">
 <h2>🌐 8. Official NCERT Learning Resources</h2>
 <p>Read the official textbook and explore chapter audio.</p>
+
 <a class="button"
 href="https://ncert.nic.in/textbook/pdf/aemr1ps.pdf"
 target="_blank" rel="noopener">
 📘 Open NCERT Mridang Book
 </a>
+
 <a class="button"
 href="https://ciet.ncert.gov.in/audio-book/115?lang=en"
 target="_blank" rel="noopener">
@@ -487,23 +590,30 @@ for(let i=0;i<28;i++){
 
 /* Reveal cards when scrolling */
 
-const observer = new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   entry.target.classList.add("visible");
-   observer.unobserve(entry.target);
-  }
- });
-},{threshold:0.12});
+if("IntersectionObserver" in window){
+ const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("visible");
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:0.12});
 
-document.querySelectorAll(".reveal").forEach(element=>{
- observer.observe(element);
-});
+ document.querySelectorAll(".reveal").forEach(element=>{
+  observer.observe(element);
+ });
+}else{
+ document.querySelectorAll(".reveal").forEach(element=>{
+  element.classList.add("visible");
+ });
+}
 
 /* Animate progress bar */
 
 setTimeout(()=>{
- document.getElementById("progress").style.width = "100%";
+ const progress = document.getElementById("progress");
+ if(progress) progress.style.width = "100%";
 },500);
 
 </script>
