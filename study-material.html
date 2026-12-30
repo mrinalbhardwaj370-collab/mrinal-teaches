@@ -622,7 +622,62 @@ setTimeout(()=>{
  if(progress) progress.style.width = "100%";
 },500);
 
-</script>
+/* 🔊 Read Aloud Feature */
 
+function readChapter(){
+
+ if(!("speechSynthesis" in window)){
+  alert("Sorry! Speech is not supported in this browser.");
+  return;
+ }
+
+ window.speechSynthesis.cancel();
+
+ const sectionIds = [
+  "summary",
+  "body-parts",
+  "words",
+  "sight-words",
+  "examples",
+  "questions",
+  "revision"
+ ];
+
+ let text = "Chapter One. Two Little Hands. ";
+
+ sectionIds.forEach(id=>{
+  const section = document.getElementById(id);
+  if(section) text += section.innerText + ". ";
+ });
+
+ const speech = new SpeechSynthesisUtterance(text);
+
+ speech.lang = "en-IN";
+ speech.rate = 0.85;
+ speech.pitch = 1.05;
+ speech.volume = 1;
+
+ window.speechSynthesis.speak(speech);
+}
+
+function pauseChapter(){
+ const speech = window.speechSynthesis;
+
+ if(speech.speaking){
+  if(speech.paused){
+   speech.resume();
+  }else{
+   speech.pause();
+  }
+ }else{
+  readChapter();
+ }
+}
+
+function stopChapter(){
+ window.speechSynthesis.cancel();
+}
+
+</script>
 </body>
 </html>
