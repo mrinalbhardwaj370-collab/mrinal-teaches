@@ -2,100 +2,100 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subject - Mrinal Teaches</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose Subject | Mrinal Teaches</title>
 <style>
-body {
-  margin: 0;
-  padding: 30px 20px;
-  background: #101114;
-  color: #f4f1e9;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Arial,sans-serif;color:#fff;
+ background:linear-gradient(135deg,#100b24,#211044,#10152f);
 }
-.container {
-  max-width: 850px;
-  margin: auto;
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 7%;border-bottom:1px solid #ffffff20;
 }
-h1 { color: #c9f36b; }
-.card {
-  display: block;
-  background: #191b20;
-  border: 1px solid #303239;
-  border-radius: 16px;
-  padding: 24px;
-  margin-top: 22px;
-  color: #f4f1e9;
-  text-decoration: none;
-  transition: 0.2s;
+.logo{font-size:22px;font-weight:bold;color:#c9a7ff}
+a{color:inherit;text-decoration:none}
+.back{
+ padding:10px 16px;border:1px solid #ffffff40;
+ border-radius:12px;
 }
-.card:hover {
-  border-color: #c9f36b;
-  transform: translateY(-3px);
+main{max-width:1100px;margin:55px auto;padding:20px;text-align:center}
+h1{font-size:clamp(30px,5vw,48px);margin-bottom:10px}
+.subtitle{color:#c9c2dc}
+#className{color:#d2a8ff}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:22px;margin-top:38px;
 }
-.card h2 {
-  color: #c9f36b;
-  margin-top: 0;
+.subject{
+ display:block;text-align:left;padding:26px;
+ min-height:160px;border-radius:20px;
+ background:#ffffff10;border:1px solid #ffffff20;
+ transition:transform .25s,background .25s,border-color .25s;
+ animation:appear .65s both;
 }
-.card p {
-  color: #c5c5c5;
+.subject:hover{
+ transform:translateY(-8px);
+ background:#ffffff1c;border-color:#c9a7ff;
 }
-.back {
-  display: inline-block;
-  background: #c9f36b;
-  color: #101114;
-  padding: 12px 18px;
-  border-radius: 25px;
-  text-decoration: none;
-  font-weight: bold;
+.subject .emoji{font-size:35px}
+.subject h2{margin:14px 0 7px}
+.subject p{color:#c9c2dc;margin:0;line-height:1.5}
+.notice{margin-top:35px;color:#c9c2dc}
+@keyframes appear{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
-
 <body>
-<div class="container">
+<header>
+ <a class="logo" href="home.html">Mrinal Teaches</a>
+ <a class="back" href="index.html">← Change Class</a>
+</header>
 
-<a class="back" id="back" href="home.html">← Back to website</a>
-
-<h1 id="heading">Subject</h1>
-<p id="classInfo"></p>
-
-<a class="card" id="studyLink" href="study-material.html">
-  <h2>📚 Study Materials</h2>
-  <p>Open chapter notes, explanations and learning materials.</p>
-  <strong>Explore Study Materials →</strong>
-</a>
-
-<a class="card" id="aiTeacherLink" href="ai-assistant.html">
-  <h2>🎓 Mrinal AI Teacher</h2>
-  <p>Ask questions, understand topics and learn with your AI teacher.</p>
-  <strong>Start Learning →</strong>
-</a>
-</div>
+<main>
+ <h1>Choose Your <span id="className">Subject</span></h1>
+ <p class="subtitle">Select a subject to explore your study materials.</p>
+ <section class="grid" id="subjects"></section>
+ <p class="notice">Choose a subject to open its learning materials.</p>
+</main>
 
 <script>
-const params = new URLSearchParams(window.location.search);
-const grade = params.get("class") || "1";
-const subject = params.get("subject") || "English";
+const params=new URLSearchParams(location.search);
+const classLevel=params.get("class")||"1";
 
-const query =
-  "?class=" + encodeURIComponent(grade) +
-  "&subject=" + encodeURIComponent(subject);
+document.getElementById("className").textContent="Class "+classLevel;
 
-document.getElementById("heading").textContent =
-  subject;
+const subjects=[
+ {name:"English",emoji:"📖",description:"Stories, chapters, explanations and notes."},
+ {name:"Mathematics",emoji:"➗",description:"Concepts, examples and solved exercises."},
+ {name:"Science",emoji:"🔬",description:"Learn about the world with clear explanations."},
+ {name:"Hindi",emoji:"🪷",description:"पाठ, शब्दार्थ और सरल व्याख्या।"},
+ {name:"Social Studies",emoji:"🌍",description:"History, geography and civics."},
+ {name:"Computer",emoji:"💻",description:"Computer basics and digital learning."}
+];
 
-document.getElementById("classInfo").textContent =
-  "Class " + grade + " | " + subject;
+const container=document.getElementById("subjects");
 
-document.getElementById("back").href =
-  "home.html?class=" + encodeURIComponent(grade);
-
-document.getElementById("studyLink").href =
-  "study-material.html" + query;
-
-
+subjects.forEach((subject,index)=>{
+ const link=document.createElement("a");
+ link.className="subject";
+ link.style.animationDelay=(index*.08)+"s";
+ link.href="study-material.html?class="+encodeURIComponent(classLevel)
+          +"&subject="+encodeURIComponent(subject.name);
+ link.innerHTML=`
+  <div class="emoji">${subject.emoji}</div>
+  <h2>${subject.name}</h2>
+  <p>${subject.description}</p>
+ `;
+ container.appendChild(link);
+});
 </script>
-
 </body>
 </html>
