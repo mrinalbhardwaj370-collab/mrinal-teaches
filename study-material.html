@@ -3,313 +3,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Subjects | Mrinal Teaches</title>
+<meta name="theme-color" content="#100b24">
+<title>Study Materials | Mrinal Teaches</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  color:#fff;
+  background:
+    radial-gradient(circle at 10% 10%,#63329b45,transparent 35%),
+    linear-gradient(135deg,#10091f,#211039,#10152e);
 }
-
-body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  min-height: 100vh;
-  color: #24304a;
-  background: linear-gradient(-45deg, #d9f3ff, #f2e5ff, #fff0dc, #ddfff0);
-  background-size: 400% 400%;
-  animation: backgroundMove 14s ease infinite;
-  overflow-x: hidden;
+a{text-decoration:none;color:inherit}
+header{
+  padding:20px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  border-bottom:1px solid #ffffff20;
+  background:#10091fcc;
 }
-
-@keyframes backgroundMove {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+.logo{font-size:21px;font-weight:bold;color:#d8b0ff}
+.nav{
+  display:flex;gap:10px;flex-wrap:wrap;
 }
-
-header {
-  text-align: center;
-  padding: 30px 15px 18px;
+.nav a{
+  padding:10px 14px;
+  border:1px solid #ffffff35;
+  border-radius:12px;
+  font-size:13px;
 }
-
-header h1 {
-  font-size: clamp(2rem, 6vw, 3.2rem);
-  color: #5533a5;
-  animation: titleFloat 3s ease-in-out infinite;
+.nav a:hover{background:#ffffff18}
+main{max-width:1050px;margin:45px auto;padding:20px}
+.hero{text-align:center;margin-bottom:35px}
+.hero .icon{font-size:48px;margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,45px);color:#e3c1ff}
+.subtitle{color:#c9bddb;margin-top:12px;line-height:1.6}
+.class-pill{
+  display:inline-block;
+  margin-top:16px;
+  padding:9px 18px;
+  border-radius:30px;
+  background:#8b48c833;
+  border:1px solid #c38aff;
+  color:#f0d9ff;
 }
-
-@keyframes titleFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
+.lesson-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
 }
-
-header p {
-  margin-top: 10px;
-  color: #536078;
-  font-size: 1.05rem;
+.lesson{
+  padding:23px;
+  border-radius:19px;
+  background:#ffffff0d;
+  border:1px solid #ffffff24;
+  animation:appear .5s both;
+  transition:transform .25s,border-color .25s;
 }
-
-.class-label {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 9px 20px;
-  background: #ffffffc9;
-  border-radius: 30px;
-  font-weight: bold;
-  color: #5533a5;
-  box-shadow: 0 5px 18px #5d4a8b20;
+.lesson:hover{
+  transform:translateY(-5px);
+  border-color:#c38aff;
 }
-
-.container {
-  width: min(1100px, 92%);
-  margin: 20px auto 45px;
+.lesson .number{
+  color:#d49cff;
+  font-weight:bold;
+  font-size:13px;
+  margin-bottom:12px;
 }
-
-.section-title {
-  text-align: center;
-  font-size: 1.6rem;
-  margin: 25px 0 20px;
-  color: #44318c;
+.lesson h2{font-size:20px;margin-bottom:12px}
+.lesson p{
+  color:#d0c6df;
+  line-height:1.7;
+  font-size:14px;
 }
-
-.subject-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
+.example{
+  margin-top:15px;
+  padding:13px;
+  border-radius:12px;
+  background:#9b5bce20;
+  border-left:3px solid #c58aff;
+  color:#f1e4ff;
+  font-size:14px;
+  line-height:1.6;
 }
-
-.subject-card {
-  position: relative;
-  overflow: hidden;
-  min-height: 185px;
-  padding: 24px 18px;
-  border-radius: 22px;
-  background: #ffffffd9;
-  border: 2px solid #ffffff;
-  box-shadow: 0 9px 25px #39476b18;
-  cursor: pointer;
-  transition: transform .3s, box-shadow .3s, border-color .3s;
-  animation: cardAppear .65s both;
+.note{
+  margin-top:28px;
+  padding:20px;
+  border-radius:17px;
+  background:#ffffff0b;
+  border:1px solid #ffffff20;
+  color:#d2c6e0;
+  line-height:1.7;
 }
-
-@keyframes cardAppear {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.actions{
+  display:flex;
+  justify-content:center;
+  gap:13px;
+  flex-wrap:wrap;
+  margin-top:30px;
 }
-
-.subject-card:hover {
-  transform: translateY(-9px) scale(1.02);
-  box-shadow: 0 16px 32px #39476b25;
+.action{
+  padding:13px 19px;
+  border-radius:13px;
+  background:linear-gradient(100deg,#8136cf,#a64bd4);
+  font-weight:bold;
+  font-size:14px;
 }
-
-.subject-card.selected {
-  border-color: #7451d3;
-  background: #ffffff;
-  box-shadow: 0 0 0 4px #7451d326, 0 12px 28px #39476b20;
+.action.secondary{
+  background:#ffffff10;
+  border:1px solid #ffffff40;
 }
-
-.subject-icon {
-  font-size: 2.8rem;
-  margin-bottom: 12px;
+footer{
+  text-align:center;
+  padding:25px;
+  color:#b8a9ca;
+  border-top:1px solid #ffffff18;
+  font-size:13px;
 }
-
-.subject-card h3 {
-  color: #49318d;
-  font-size: 1.25rem;
-  margin-bottom: 8px;
+@keyframes appear{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
 }
-
-.subject-card p {
-  color: #647087;
-  line-height: 1.5;
-  font-size: .94rem;
+@media(max-width:600px){
+  header{align-items:flex-start;flex-direction:column}
+  main{margin-top:25px}
 }
-
-.book-name {
-  display: inline-block;
-  margin-top: 13px;
-  padding: 6px 11px;
-  border-radius: 20px;
-  background: #eee8ff;
-  color: #5738a2;
-  font-size: .83rem;
-  font-weight: 700;
-}
-
-.selected-label {
-  display: none;
-  margin-top: 12px;
-  color: #26834e;
-  font-weight: bold;
-  font-size: .9rem;
-}
-
-.subject-card.selected .selected-label {
-  display: block;
-}
-
-.learning-panel {
-  margin-top: 35px;
-  padding: 25px;
-  background: #ffffffd9;
-  border: 1px solid #ffffff;
-  border-radius: 24px;
-  box-shadow: 0 10px 28px #39476b18;
-  text-align: center;
-}
-
-.learning-panel h2 {
-  color: #49318d;
-  margin-bottom: 9px;
-}
-
-.learning-panel p {
-  color: #647087;
-  line-height: 1.6;
-}
-
-.action-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 17px;
-  margin-top: 22px;
-}
-
-.action-card {
-  display: block;
-  text-decoration: none;
-  padding: 22px 16px;
-  border-radius: 18px;
-  color: white;
-  transition: transform .25s, filter .25s;
-}
-
-.action-card:hover {
-  transform: translateY(-6px);
-  filter: brightness(1.06);
-}
-
-.study {
-  background: linear-gradient(135deg, #6950d8, #9675ed);
-}
-
-.teacher {
-  background: linear-gradient(135deg, #087e9e, #28b8b2);
-}
-
-.action-card .action-icon {
-  font-size: 2.2rem;
-  margin-bottom: 9px;
-}
-
-.action-card h3 {
-  margin-bottom: 7px;
-  font-size: 1.2rem;
-}
-
-.action-card p {
-  color: #ffffffed;
-  font-size: .92rem;
-  line-height: 1.5;
-}
-
-.button-row {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.nav-button {
-  display: inline-block;
-  padding: 12px 20px;
-  border: none;
-  border-radius: 30px;
-  background: #ffffff;
-  color: #5533a5;
-  text-decoration: none;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 5px 15px #39476b18;
-  transition: transform .2s;
-}
-
-.nav-button:hover {
-  transform: translateY(-3px);
-}
-
-.ncert-note {
-  margin: 28px auto 0;
-  max-width: 760px;
-  text-align: center;
-  color: #59657a;
-  font-size: .9rem;
-  line-height: 1.6;
-}
-
-.ncert-note a {
-  color: #5533a5;
-  font-weight: bold;
-}
-
-footer {
-  text-align: center;
-  padding: 22px 12px;
-  color: #657087;
-  font-size: .9rem;
-}
-
-@media (max-width: 600px) {
-  header {
-    padding-top: 23px;
-  }
-
-  .subject-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .subject-card {
-    min-height: 180px;
-    padding: 17px 13px;
-  }
-
-  .subject-icon {
-    font-size: 2.3rem;
-  }
-
-  .subject-card h3 {
-    font-size: 1.05rem;
-  }
-
-  .subject-card p {
-    font-size: .84rem;
-  }
-
-  .learning-panel {
-    padding: 20px 14px;
-  }
-}
-
-@media (max-width: 360px) {
-  .subject-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
   }
 }
 </style>
@@ -318,230 +144,347 @@ footer {
 <body>
 
 <header>
-  <h1>📚 Mrinal Teaches</h1>
-  <p>Choose a subject and start your learning adventure!</p>
-  <div class="class-label" id="classLabel">Class 1</div>
+  <a href="home.html" class="logo">🎓 Mrinal Teaches</a>
+  <nav class="nav">
+    <a href="home.html">Home</a>
+    <a id="changeSubject" href="subject.html?class=1">Change Subject</a>
+    <a id="teacherLink" href="ai-assistant.html">AI Teacher</a>
+  </nav>
 </header>
 
-<main class="container">
-
-  <h2 class="section-title">🌟 Choose Your Subject</h2>
-
-  <div class="subject-grid" id="subjectGrid"></div>
-
-  <section class="learning-panel">
-    <h2 id="selectedTitle">Select a subject</h2>
-    <p id="selectedDescription">
-      Choose one of the subject cards above to continue.
+<main>
+  <section class="hero">
+    <div class="icon" id="subjectIcon">📚</div>
+    <h1 id="pageTitle">Study Materials</h1>
+    <p class="subtitle" id="pageSubtitle">
+      Read your lessons and explore new ideas.
     </p>
-
-    <div class="action-grid">
-      <a class="action-card study" id="studyLink"
-         href="study-material.html">
-        <div class="action-icon">📚</div>
-        <h3>Study Materials</h3>
-        <p>Explore chapter notes, explanations, examples and revision materials.</p>
-      </a>
-
-      <a class="action-card teacher" id="aiTeacherLink"
-         href="ai-assistant.html">
-        <div class="action-icon">🎓</div>
-        <h3>Mrinal AI Teacher</h3>
-        <p>Ask questions and learn topics with your interactive AI teacher.</p>
-      </a>
-    </div>
-
-    <div class="button-row">
-      <a class="nav-button" id="backButton" href="home.html">← Back to Home</a>
-    </div>
+    <span class="class-pill" id="classLabel">Class 1</span>
   </section>
 
-  <div class="ncert-note">
-    Textbook names and subject groups are based on the NCERT textbook
-    information available for the relevant grades. Study notes on this
-    website are supplementary learning material, not a replacement for
-    your official textbook.
-    <br><br>
-    <a href="https://ncert.nic.in/textbook.php" target="_blank"
-       rel="noopener noreferrer">Visit the official NCERT textbook portal ↗</a>
-  </div>
+  <section class="lesson-list" id="lessonList"></section>
 
+  <section class="note">
+    <strong>📌 Learning tip</strong>
+    <p>
+      Read each explanation carefully, study the examples
+      and write the important points in your notebook.
+      These are supplementary starter notes. Check your
+      prescribed textbook for the complete chapter and syllabus.
+    </p>
+  </section>
+
+  <div class="actions">
+    <a class="action secondary" id="backLink"
+       href="subject.html?class=1">← Change Subject</a>
+    <a class="action" id="aiLink" href="ai-assistant.html">
+      🤖 Ask Mrinal AI Teacher
+    </a>
+  </div>
 </main>
 
 <footer>
-  © 2026 Mrinal Teaches | Learn • Explore • Grow 🌈
+  © 2026 Mrinal Teaches | Learn • Explore • Grow
 </footer>
 
 <script>
 const params = new URLSearchParams(window.location.search);
 
 let classLevel = Number(params.get("class")) || 1;
-
-if (!Number.isInteger(classLevel) || classLevel < 1 || classLevel > 5) {
+if(!Number.isInteger(classLevel) || classLevel < 1 || classLevel > 5){
   classLevel = 1;
 }
+
+const subject = params.get("subject") || "English";
 
 document.getElementById("classLabel").textContent =
   "Class " + classLevel;
 
-document.getElementById("backButton").href =
-  "home.html?class=" + classLevel;
+document.getElementById("pageTitle").textContent =
+  subject + " Study Materials";
 
-/*
-  NCERT subject groups for Classes 1–5.
+document.getElementById("pageSubtitle").textContent =
+  "Class " + classLevel + " • " + subject +
+  " • Understand concepts with simple explanations and examples.";
 
-  Classes 1–2:
-  English, Hindi and Mathematics.
+const query =
+  "?class=" + encodeURIComponent(classLevel) +
+  "&subject=" + encodeURIComponent(subject);
 
-  Classes 3–5:
-  English, Hindi, Mathematics, The World Around Us,
-  Arts Education and Physical Education and Well-being.
-*/
+document.getElementById("changeSubject").href =
+  "subject.html?class=" + classLevel;
 
-const juniorSubjects = [
-  {
-    name: "English",
-    icon: "📖",
-    book: "Mridang",
-    description: "English reading, stories, poems and language learning."
+document.getElementById("backLink").href =
+  "subject.html?class=" + classLevel;
+
+document.getElementById("teacherLink").href =
+  "ai-assistant.html" + query;
+
+document.getElementById("aiLink").href =
+  "ai-assistant.html" + query;
+
+/* Starter lesson notes for the available subjects. */
+const lessons = {
+
+  "English":{
+    icon:"📖",
+    topics:[
+      {
+        title:"Nouns",
+        text:"A noun is a naming word. It names a person, place, animal or thing. Nouns help us identify what we are talking about.",
+        example:"Examples: teacher, Lucknow, dog, school and book."
+      },
+      {
+        title:"Verbs",
+        text:"A verb is an action word or a word that tells us about a state of being. Every complete sentence needs a suitable verb.",
+        example:"Examples: Riya reads. Birds fly. The baby sleeps."
+      },
+      {
+        title:"Adjectives",
+        text:"An adjective describes a noun. It can tell us about colour, size, shape, number or quality.",
+        example:"Examples: a red flower, a tall tree, three pencils."
+      },
+      {
+        title:"Sentence Building",
+        text:"A sentence is a group of words that expresses a complete thought. Begin a sentence with a capital letter and use suitable punctuation.",
+        example:"Example: The children are playing in the park."
+      },
+      {
+        title:"Reading Comprehension",
+        text:"Read a passage carefully. Identify the main idea, important details, characters and events before answering questions.",
+        example:"Tip: Read the question, find the related information in the passage and answer in your own words."
+      }
+    ]
   },
-  {
-    name: "Hindi",
-    icon: "🪷",
-    book: "Sarangi",
-    description: "हिंदी भाषा, कहानियाँ, कविताएँ और भाषा अभ्यास।"
+
+  "Hindi":{
+    icon:"🪷",
+    topics:[
+      {
+        title:"संज्ञा",
+        text:"किसी व्यक्ति, स्थान, वस्तु या भाव के नाम को संज्ञा कहते हैं।",
+        example:"उदाहरण: राम, विद्यालय, पुस्तक, खुशी।"
+      },
+      {
+        title:"सर्वनाम",
+        text:"संज्ञा के स्थान पर प्रयोग किए जाने वाले शब्द सर्वनाम कहलाते हैं।",
+        example:"उदाहरण: मैं, तुम, वह, हम, वे।"
+      },
+      {
+        title:"क्रिया",
+        text:"जिस शब्द से किसी काम के करने या होने का पता चलता है, उसे क्रिया कहते हैं।",
+        example:"उदाहरण: पढ़ना, लिखना, खेलना, दौड़ना।"
+      },
+      {
+        title:"विशेषण",
+        text:"जो शब्द संज्ञा या सर्वनाम की विशेषता बताते हैं, वे विशेषण कहलाते हैं।",
+        example:"उदाहरण: सुंदर फूल, मीठा आम, लंबा पेड़।"
+      }
+    ]
   },
-  {
-    name: "Mathematics",
-    icon: "➗",
-    book: "Joyful Mathematics",
-    description: "Numbers, patterns, shapes and mathematical thinking."
+
+  "Mathematics":{
+    icon:"➗",
+    topics:[
+      {
+        title:"Place Value",
+        text:"Place value tells us the value of a digit according to its position in a number. The same digit can have different values in different positions.",
+        example:"In 352, 3 means 300, 5 means 50 and 2 means 2."
+      },
+      {
+        title:"Addition",
+        text:"Addition combines two or more numbers to find their total. Arrange digits according to their place values when adding larger numbers.",
+        example:"Example: 125 + 34 = 159."
+      },
+      {
+        title:"Subtraction",
+        text:"Subtraction finds the difference between numbers or tells us how much remains after taking away a quantity.",
+        example:"Example: 85 − 23 = 62."
+      },
+      {
+        title:"Multiplication",
+        text:"Multiplication is repeated addition of equal groups. Learning multiplication tables helps us calculate efficiently.",
+        example:"Example: 4 × 3 = 4 + 4 + 4 = 12."
+      },
+      {
+        title:"Fractions",
+        text:"A fraction represents an equal part of a whole. The top number is the numerator and the bottom number is the denominator.",
+        example:"Example: 1/2 means one of two equal parts."
+      }
+    ]
+  },
+
+  "TWAU (The World Around Us)":{
+    icon:"🌍",
+    topics:[
+      {
+        title:"Our Environment",
+        text:"Our environment includes living and non-living things around us, such as people, plants, animals, air, water and soil.",
+        example:"Activity: Observe five living and five non-living things around your home."
+      },
+      {
+        title:"Plants and Animals",
+        text:"Plants and animals are living things. They need suitable conditions to grow and survive. Different living things live in different habitats.",
+        example:"Examples: Fish live in water. Cactus plants grow in dry regions."
+      },
+      {
+        title:"Water Around Us",
+        text:"Water is essential for people, plants and animals. We should avoid wasting clean water and keep water sources clean.",
+        example:"Activity: Write three ways to save water at home."
+      },
+      {
+        title:"Our Community",
+        text:"A community is a group of people living or working together. Community helpers provide important services.",
+        example:"Examples: teachers, doctors, farmers and sanitation workers."
+      }
+    ]
+  },
+
+  "Arts":{
+    icon:"🎨",
+    topics:[
+      {
+        title:"Lines and Shapes",
+        text:"Lines and shapes are basic elements of art. Artists combine them to create pictures, patterns and designs.",
+        example:"Activity: Draw a house using rectangles, squares and triangles."
+      },
+      {
+        title:"Colours",
+        text:"Colours help us express ideas and feelings. Red, yellow and blue are traditionally taught as primary colours in basic art lessons.",
+        example:"Activity: Create a picture using warm and cool colours."
+      },
+      {
+        title:"Patterns",
+        text:"A pattern is a design made by repeating shapes, colours or lines in an organised way.",
+        example:"Example: Circle, square, circle, square."
+      }
+    ]
+  },
+
+  "Physical Education":{
+    icon:"🤸",
+    topics:[
+      {
+        title:"Healthy Habits",
+        text:"Healthy habits include regular sleep, balanced meals, personal hygiene and everyday movement suitable for your age.",
+        example:"Activity: Make a list of healthy habits you practise each day."
+      },
+      {
+        title:"Teamwork",
+        text:"Teamwork means cooperating with others, listening carefully, sharing responsibilities and treating everyone respectfully.",
+        example:"Example: Players communicate and support one another during a team game."
+      },
+      {
+        title:"Yoga and Well-being",
+        text:"Gentle yoga and breathing activities can help develop balance, concentration and body awareness. Practise comfortably and stop if something hurts.",
+        example:"Activity: Try a simple comfortable seated breathing exercise."
+      }
+    ]
+  },
+
+  "Science":{
+    icon:"🔬",
+    topics:[
+      {
+        title:"Living and Non-living Things",
+        text:"Living things grow, need resources and carry out life processes. Non-living things do not carry out these life processes.",
+        example:"Examples: A tree is living. A chair is non-living."
+      },
+      {
+        title:"Plants",
+        text:"Plants need sunlight, water, air and suitable conditions to grow. Roots, stems and leaves perform different functions.",
+        example:"Activity: Observe a plant and identify its roots, stem and leaves."
+      },
+      {
+        title:"Our Senses",
+        text:"Our sense organs help us learn about the world around us. Eyes help us see, ears help us hear and the nose helps us smell.",
+        example:"Activity: Name the five sense organs and their functions."
+      }
+    ]
+  },
+
+  "Social Studies":{
+    icon:"🌏",
+    topics:[
+      {
+        title:"Maps and Directions",
+        text:"A map is a drawing of an area viewed from above. Directions help us describe where places are located.",
+        example:"The four main directions are North, South, East and West."
+      },
+      {
+        title:"Our Community",
+        text:"People in a community have different roles. They work together and help meet everyone's needs.",
+        example:"Examples: teachers, doctors, shopkeepers and farmers."
+      },
+      {
+        title:"Our Country",
+        text:"India is a country with many languages, traditions, landscapes and cultures.",
+        example:"Activity: Find your state on a map of India."
+      }
+    ]
+  },
+
+  "Computer":{
+    icon:"💻",
+    topics:[
+      {
+        title:"What Is a Computer?",
+        text:"A computer is an electronic device that accepts information, processes it and produces useful results.",
+        example:"Examples: desktop computers, laptops and tablets."
+      },
+      {
+        title:"Input and Output Devices",
+        text:"Input devices help us enter information. Output devices show or produce the results of computer processing.",
+        example:"Examples: keyboard and mouse are input devices; monitor and printer are output devices."
+      },
+      {
+        title:"Using Computers Responsibly",
+        text:"Use digital devices responsibly. Protect private information, use strong passwords with adult guidance and ask a trusted adult before opening unfamiliar links.",
+        example:"Remember: Never share your password or personal details with strangers online."
+      }
+    ]
   }
-];
+};
 
-const preparatorySubjects = [
-  {
-    name: "English",
-    icon: "📖",
-    book: "Santoor",
-    description: "English stories, poems, reading and language skills."
-  },
-  {
-    name: "Hindi",
-    icon: "🪷",
-    book: "Veena",
-    description: "हिंदी कहानियाँ, कविताएँ, पठन और भाषा अभ्यास।"
-  },
-  {
-    name: "Mathematics",
-    icon: "➗",
-    book: "Maths Mela",
-    description: "Explore numbers, shapes, measurement and patterns."
-  },
-  {
-    name: "TWAU (The World Around Us)",
-    icon: "🌍",
-    book: "Our Wondrous World",
-    description: "Explore people, places, plants, animals and our surroundings."
-  },
-  {
-    name: "Arts",
-    icon: "🎨",
-    book: "Bansuri",
-    description: "Explore creative expression and arts education."
-  },
-  {
-    name: "Physical Education",
-    icon: "🤸",
-    book: "Khel Yoga",
-    description: "Games, movement, yoga and well-being activities."
-  }
-];
+const data = lessons[subject];
+const lessonList = document.getElementById("lessonList");
 
-const subjects = classLevel <= 2
-  ? juniorSubjects
-  : preparatorySubjects;
+if(data){
+  document.getElementById("subjectIcon").textContent = data.icon;
 
-const subjectGrid = document.getElementById("subjectGrid");
-const selectedTitle = document.getElementById("selectedTitle");
-const selectedDescription = document.getElementById("selectedDescription");
-const studyLink = document.getElementById("studyLink");
-const aiTeacherLink = document.getElementById("aiTeacherLink");
+  data.topics.forEach((topic,index)=>{
+    const card = document.createElement("article");
+    card.className = "lesson";
+    card.style.animationDelay = (index * 0.08) + "s";
 
-let selectedSubject = null;
+    const number = document.createElement("div");
+    number.className = "number";
+    number.textContent = "LESSON " + (index + 1);
 
-function makeSubjectCard(subject, index) {
+    const title = document.createElement("h2");
+    title.textContent = topic.title;
+
+    const explanation = document.createElement("p");
+    explanation.textContent = topic.text;
+
+    const example = document.createElement("div");
+    example.className = "example";
+    example.textContent = topic.example;
+
+    card.append(number,title,explanation,example);
+    lessonList.appendChild(card);
+  });
+}else{
+  document.getElementById("subjectIcon").textContent = "📚";
   const card = document.createElement("article");
-  card.className = "subject-card";
-  card.style.animationDelay = (index * 0.08) + "s";
-  card.tabIndex = 0;
-  card.setAttribute("role", "button");
-  card.setAttribute("aria-label", "Select " + subject.name);
-
-  card.innerHTML = `
-    <div class="subject-icon">${subject.icon}</div>
-    <h3>${subject.name}</h3>
-    <p>${subject.description}</p>
-    <span class="book-name">${subject.book}</span>
-    <div class="selected-label">✓ Selected</div>
-  `;
-
-  card.addEventListener("click", () => {
-    selectSubject(subject, card);
-  });
-
-  card.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      selectSubject(subject, card);
-    }
-  });
-
-  subjectGrid.appendChild(card);
-}
-
-function selectSubject(subject, selectedCard) {
-  selectedSubject = subject;
-
-  document.querySelectorAll(".subject-card").forEach(card => {
-    card.classList.remove("selected");
-  });
-
-  selectedCard.classList.add("selected");
-
-  selectedTitle.textContent = subject.icon + " " + subject.name;
-  selectedDescription.textContent =
-    "Class " + classLevel + " • NCERT textbook: " + subject.book +
-    ". Choose Study Materials or Mrinal AI Teacher to continue.";
-
-  const query =
-    "?class=" + encodeURIComponent(classLevel) +
-    "&subject=" + encodeURIComponent(subject.name);
-
-  studyLink.href = "study-material.html" + query;
-  aiTeacherLink.href = "ai-assistant.html" + query;
-
-  document.querySelector(".learning-panel").scrollIntoView({
-    behavior: "smooth",
-    block: "nearest"
-  });
-}
-
-subjects.forEach(makeSubjectCard);
-
-/* If a subject was passed from the previous page, select it. */
-const requestedSubject = params.get("subject");
-
-if (requestedSubject) {
-  const match = subjects.find(subject =>
-    subject.name.toLowerCase() === requestedSubject.toLowerCase()
-  );
-
-  if (match) {
-    const cards = document.querySelectorAll(".subject-card");
-    const index = subjects.indexOf(match);
-    selectSubject(match, cards[index]);
-  }
+  card.className = "lesson";
+  const title = document.createElement("h2");
+  title.textContent = "Materials being prepared";
+  const text = document.createElement("p");
+  text.textContent =
+    "Starter notes for this subject are not available yet. Please check your textbook while the learning materials are prepared.";
+  card.append(title,text);
+  lessonList.appendChild(card);
 }
 </script>
 
