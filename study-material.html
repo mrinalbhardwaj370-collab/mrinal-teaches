@@ -2,82 +2,511 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Study Materials - Mrinal Teaches</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Study Materials | Mrinal Teaches</title>
+
 <style>
-body {
-  margin: 0;
-  padding: 25px 18px;
-  background: #101114;
-  color: #f4f1e9;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+
+:root{
+ --cyan:#80ffdb;
+ --purple:#9d4edd;
+ --pink:#ff70c5;
 }
-.container { max-width: 850px; margin: auto; }
-h1, h2 { color: #c9f36b; }
-.card {
-  background: #191b20;
-  border: 1px solid #303239;
-  border-radius: 15px;
-  padding: 20px;
-  margin: 18px 0;
+
+body{
+ margin:0;
+ padding:20px;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:linear-gradient(-45deg,#10002b,#240046,#3c096c,#10002b);
+ background-size:400% 400%;
+ animation:bgMove 14s ease infinite;
+ overflow-x:hidden;
 }
-.back {
-  display: inline-block;
-  background: #c9f36b;
-  color: #101114;
-  padding: 12px 18px;
-  border-radius: 25px;
-  text-decoration: none;
-  font-weight: bold;
+
+@keyframes bgMove{
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
 }
-p { color: #c5c5c5; line-height: 1.6; }
+
+.container{
+ max-width:950px;
+ margin:auto;
+ position:relative;
+ z-index:2;
+}
+
+.particles{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:0;
+}
+
+.particle{
+ position:absolute;
+ bottom:-30px;
+ color:#80ffdb;
+ opacity:0;
+ animation:floatUp linear infinite;
+ text-shadow:0 0 15px #00e5ff;
+}
+
+@keyframes floatUp{
+ 0%{transform:translateY(0) rotate(0deg);opacity:0}
+ 15%{opacity:.7}
+ 85%{opacity:.7}
+ 100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+header{
+ text-align:center;
+ padding:35px 10px;
+ animation:headerEnter 1.2s ease both;
+}
+
+@keyframes headerEnter{
+ from{opacity:0;transform:translateY(-40px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+h1{
+ font-size:clamp(30px,6vw,48px);
+ color:var(--cyan);
+ text-shadow:0 0 10px #00e5ff,0 0 30px #00e5ff;
+ animation:titleGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow{
+ from{text-shadow:0 0 8px #00e5ff}
+ to{text-shadow:0 0 15px #00e5ff,0 0 40px #9d4edd}
+}
+
+.subtitle{color:#ddd}
+
+.panel{
+ background:rgba(255,255,255,.075);
+ border:1px solid #b45cff80;
+ border-radius:20px;
+ padding:22px;
+ margin:22px 0;
+ box-shadow:0 0 20px #9d4edd25;
+ backdrop-filter:blur(12px);
+ transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+ position:relative;
+ overflow:hidden;
+}
+
+.panel::before{
+ content:"";
+ position:absolute;
+ top:0;
+ left:-120%;
+ width:60%;
+ height:100%;
+ background:linear-gradient(110deg,transparent,#ffffff15,transparent);
+ transform:skewX(-20deg);
+ transition:left .8s ease;
+ pointer-events:none;
+}
+
+.panel:hover::before{left:150%}
+
+.panel:hover{
+ transform:translateY(-6px);
+ box-shadow:0 12px 35px #9d4edd55;
+ border-color:var(--cyan);
+}
+
+h2{
+ color:var(--cyan);
+ animation:headingPulse 3s infinite alternate;
+}
+
+@keyframes headingPulse{
+ from{text-shadow:0 0 2px #00e5ff}
+ to{text-shadow:0 0 12px #00e5ff}
+}
+
+h3{color:#80ffdb}
+
+p,li{line-height:1.8}
+
+.word{
+ display:inline-block;
+ background:linear-gradient(135deg,#482078,#7137a0);
+ padding:11px 15px;
+ margin:6px;
+ border-radius:12px;
+ border:1px solid #b45cff;
+ animation:wordFloat 3s ease-in-out infinite alternate;
+ transition:transform .3s,background .3s;
+}
+
+.word:nth-child(even){animation-delay:.5s}
+.word:nth-child(3n){animation-delay:1s}
+
+.word:hover{
+ transform:scale(1.12) rotate(-2deg);
+ background:linear-gradient(135deg,#0077b6,#6930c3);
+}
+
+@keyframes wordFloat{
+ from{transform:translateY(0)}
+ to{transform:translateY(-5px)}
+}
+
+.button{
+ display:inline-block;
+ padding:13px 18px;
+ margin:7px 5px 7px 0;
+ background:linear-gradient(135deg,#00d9ff,#80ffdb);
+ color:#16002c;
+ text-decoration:none;
+ border-radius:12px;
+ font-weight:bold;
+ box-shadow:0 0 12px #00d9ff55;
+ transition:transform .3s,box-shadow .3s;
+}
+
+.button:hover{
+ transform:translateY(-4px) scale(1.04);
+ box-shadow:0 0 25px #00d9ff;
+}
+
+.note{
+ background:rgba(20,6,37,.8);
+ border-left:4px solid var(--cyan);
+ padding:16px;
+ border-radius:12px;
+ margin:14px 0;
+ transition:transform .3s;
+}
+
+.note:hover{transform:translateX(7px)}
+
+ul li{margin:9px 0}
+
+.progress-wrap{
+ background:#140625;
+ height:12px;
+ border-radius:20px;
+ overflow:hidden;
+ margin:15px 0;
+}
+
+.progress{
+ height:100%;
+ width:0;
+ border-radius:20px;
+ background:linear-gradient(90deg,#00d9ff,#80ffdb,#ff70c5);
+ box-shadow:0 0 15px #00d9ff;
+ transition:width 1.5s ease;
+}
+
+.reveal{
+ opacity:0;
+ transform:translateY(35px) scale(.97);
+ transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0) scale(1);
+}
+
+.emoji{
+ display:inline-block;
+ animation:bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-9px)}
+}
+
+footer{
+ text-align:center;
+ margin:35px 0;
+ animation:footerGlow 3s infinite alternate;
+}
+
+@keyframes footerGlow{
+ from{opacity:.7}
+ to{opacity:1}
+}
+
+.small{color:#ddd;font-size:13px}
+
+a{color:#80ffdb}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+ }
+ .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
+
 <body>
+
+<div class="particles" id="particles"></div>
+
 <div class="container">
-<a class="back" id="back" href="home.html">← Back</a>
-<h1 id="heading">Study Materials</h1>
-<p id="classInfo"></p>
 
-<div class="card">
-<h2>📚 Chapter Notes</h2>
-<p>Chapter-wise notes and important concepts will be available here.</p>
+<header>
+<h1><span class="emoji">📚</span> Study Materials</h1>
+<p class="subtitle">✨ Explore • Discover • Learn • Shine ✨</p>
+<p id="pageSubtitle"></p>
+</header>
+
+<div class="panel reveal">
+<h2 id="classHeading">Your Learning Materials</h2>
+<p id="subjectHeading"></p>
+
+<div class="progress-wrap">
+<div class="progress" id="progress"></div>
 </div>
 
-<div class="card">
-<h2>📖 Chapter Explanations</h2>
-<p>Simple explanations to help you understand every topic clearly.</p>
+<a class="button" id="backLink" href="home.html">← Back</a>
+<a class="button" id="teacherLink" href="ai-assistant.html">
+🎓 Ask Mrinal AI Teacher
+</a>
 </div>
 
-<div class="card">
-<h2>✏️ Examples</h2>
-<p>Learn concepts through clear, step-by-step examples.</p>
-</div>
+<div id="materials"></div>
 
-<div class="card">
-<h2>🎓 Need help?</h2>
-<p>Ask Mrinal AI Teacher whenever you need help understanding a topic.</p>
-<a id="teacherLink" href="ai-assistant.html" style="color:#c9f36b;">Open Mrinal AI Teacher →</a>
-</div>
+<footer>
+<h2>🌟 Keep Learning, Keep Growing! 🌟</h2>
+<a href="home.html">← Back to Mrinal Teaches</a>
+<p class="small">Made for curious young minds.</p>
+</footer>
+
 </div>
 
 <script>
-const params = new URLSearchParams(window.location.search);
-const grade = params.get("class") || "1";
+const params = new URLSearchParams(location.search);
+
+const classLevel = params.get("class") || "1";
 const subject = params.get("subject") || "English";
 
-document.getElementById("heading").textContent =
-  subject + " Study Materials";
+document.getElementById("classHeading").textContent =
+ "🎓 Class " + classLevel + " Study Materials";
 
-document.getElementById("classInfo").textContent =
-  "Class " + grade + " | " + subject;
+document.getElementById("subjectHeading").textContent =
+ "Subject: " + subject;
 
-document.getElementById("back").href =
-  "subject.html?class=" + encodeURIComponent(grade) +
-  "&subject=" + encodeURIComponent(subject);
+document.getElementById("pageSubtitle").textContent =
+ "Your animated learning adventure starts here!";
+
+document.getElementById("backLink").href =
+ "subject.html?class=" + encodeURIComponent(classLevel) +
+ "&subject=" + encodeURIComponent(subject);
 
 document.getElementById("teacherLink").href =
-  "ai-assistant.html?class=" + encodeURIComponent(grade);
+ "ai-assistant.html?class=" + encodeURIComponent(classLevel);
+
+const materials = document.getElementById("materials");
+
+if(
+ classLevel === "1" &&
+ subject.trim().toLowerCase() === "english"
+){
+
+materials.innerHTML = `
+
+<div class="panel reveal">
+<h2>🌈 Chapter 1: Two Little Hands</h2>
+<p><strong>Book:</strong> Mridang – English Textbook</p>
+<p><strong>Unit:</strong> My Family and Me</p>
+<p><strong>Class:</strong> 1</p>
+<div class="note">
+Welcome to our first learning adventure! Let's discover
+the amazing parts of our body.
+</div>
+</div>
+
+<div class="panel reveal">
+<h2>📖 1. Chapter Summary</h2>
+<p>
+Our body has many important parts. We use our hands to clap,
+our legs to walk, our eyes to see, and our ears to hear.
+</p>
+<p>
+Our nose helps us smell, our mouth helps us eat and talk,
+and our head can move from side to side.
+</p>
+<div class="note">
+⭐ Remember: Every part of our body has an important job.
+</div>
+</div>
+
+<div class="panel reveal">
+<h2>🧠 2. Important Body Parts</h2>
+<div class="word">Hands – Clap</div>
+<div class="word">Legs – Walk</div>
+<div class="word">Eyes – See</div>
+<div class="word">Ears – Hear</div>
+<div class="word">Nose – Smell</div>
+<div class="word">Mouth – Eat and Talk</div>
+<div class="word">Head – Move</div>
+</div>
+
+<div class="panel reveal">
+<h2>✨ 3. New Words and Meanings</h2>
+<p><strong>Hand:</strong> The part of our body used for holding things.</p>
+<p><strong>Leg:</strong> The part of our body used for walking.</p>
+<p><strong>Head:</strong> The upper part of our body.</p>
+<p><strong>Eye:</strong> The part used for seeing.</p>
+<p><strong>Ear:</strong> The part used for hearing.</p>
+<p><strong>Nose:</strong> The part used for smelling.</p>
+<p><strong>Mouth:</strong> The part used for eating and talking.</p>
+</div>
+
+<div class="panel reveal">
+<h2>🔤 4. Important Sight Words</h2>
+<p>Practise reading these words:</p>
+<div class="word">One</div>
+<div class="word">Two</div>
+<div class="word">To</div>
+<p class="small">Read each word slowly and use it in a sentence.</p>
+</div>
+
+<div class="panel reveal">
+<h2>💡 5. Learn with Examples</h2>
+<div class="note">👏 I clap with my hands.</div>
+<div class="note">🚶 I walk with my legs.</div>
+<div class="note">👀 I see with my eyes.</div>
+<div class="note">👂 I hear with my ears.</div>
+<div class="note">👃 I smell with my nose.</div>
+</div>
+
+<div class="panel reveal">
+<h2>✏️ 6. Short Answer Questions</h2>
+<p><strong>Q1. How many hands do we have?</strong></p>
+<p>Answer: We have two hands.</p>
+
+<p><strong>Q2. Which body part helps us to see?</strong></p>
+<p>Answer: Our eyes help us to see.</p>
+
+<p><strong>Q3. Which body part helps us to hear?</strong></p>
+<p>Answer: Our ears help us to hear.</p>
+
+<p><strong>Q4. Which body part helps us to smell?</strong></p>
+<p>Answer: Our nose helps us to smell.</p>
+
+<p><strong>Q5. What do we do with our legs?</strong></p>
+<p>Answer: We walk with our legs.</p>
+</div>
+
+<div class="panel reveal">
+<h2>🔁 7. Quick Revision</h2>
+<ul>
+<li>We clap with our hands.</li>
+<li>We walk with our legs.</li>
+<li>We see with our eyes.</li>
+<li>We hear with our ears.</li>
+<li>We smell with our nose.</li>
+<li>We eat and talk with our mouth.</li>
+</ul>
+<div class="note">
+🌟 Learning tip: Touch each body part as you read its name aloud.
+</div>
+</div>
+
+<div class="panel reveal">
+<h2>🌐 8. Official NCERT Learning Resources</h2>
+<p>Read the official textbook and explore chapter audio.</p>
+<a class="button"
+href="https://ncert.nic.in/textbook/pdf/aemr1ps.pdf"
+target="_blank" rel="noopener">
+📘 Open NCERT Mridang Book
+</a>
+<a class="button"
+href="https://ciet.ncert.gov.in/audio-book/115?lang=en"
+target="_blank" rel="noopener">
+🎧 Listen to Chapter Audio
+</a>
+</div>
+
+<div class="panel reveal">
+<h2>🎓 Need More Help?</h2>
+<p>
+Ask Mrinal AI Teacher to explain any body part,
+word meaning or example from this chapter.
+</p>
+<a class="button" href="ai-assistant.html?class=1">
+🚀 Learn with Mrinal AI Teacher
+</a>
+</div>
+
+`;
+
+}else{
+
+materials.innerHTML = `
+<div class="panel reveal">
+<h2>🚧 More Learning Adventures Coming Soon!</h2>
+<p>
+We are preparing chapter-wise notes, explanations,
+word meanings and examples for this class and subject.
+</p>
+<a class="button"
+href="ai-assistant.html?class=${encodeURIComponent(classLevel)}">
+🎓 Ask Mrinal AI Teacher
+</a>
+</div>
+`;
+
+}
+
+/* Floating background particles */
+
+const particleArea = document.getElementById("particles");
+const symbols = ["✦","★","✧","●","✳"];
+
+for(let i=0;i<28;i++){
+ const particle = document.createElement("span");
+ particle.className = "particle";
+ particle.textContent =
+  symbols[Math.floor(Math.random()*symbols.length)];
+
+ particle.style.left = Math.random()*100 + "%";
+ particle.style.animationDuration = (8+Math.random()*14) + "s";
+ particle.style.animationDelay = (-Math.random()*18) + "s";
+ particle.style.fontSize = (10+Math.random()*15) + "px";
+
+ particleArea.appendChild(particle);
+}
+
+/* Reveal cards when scrolling */
+
+const observer = new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element=>{
+ observer.observe(element);
+});
+
+/* Animate progress bar */
+
+setTimeout(()=>{
+ document.getElementById("progress").style.width = "100%";
+},500);
+
 </script>
+
 </body>
 </html>
