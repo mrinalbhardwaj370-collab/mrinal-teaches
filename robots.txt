@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mrinalbhardwaj370-collab.github.io/mrinal-teaches/sitemap.xml
