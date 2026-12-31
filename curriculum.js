@@ -1,209 +1,372 @@
+// MrinalVerse
+// NCERT / CBSE textbook chapter structure
+// Academic session: 2025–26
+
+// Each chapter keeps the format:
+// [Chapter title, Explanation, Learning activity]
+
+function makeChapters(titles, subject, book) {
+    return titles.map(function(title) {
+        return [
+            title,
+            "Study the concepts and learning objectives covered in this chapter of " +
+                book + " (" + subject + ").",
+            "Read the chapter carefully, note important ideas, discuss examples, " +
+                "and complete the activities and exercises from your textbook."
+        ];
+    });
+}
+
 window.CURRICULUM = {
-  "1": {
-    "English": [
-      ["Alphabet and sounds", "Recognise letters, their sounds and familiar words.", "Practise letter recognition, beginning sounds and simple word reading."],
-      ["My first words", "Learn everyday vocabulary about family, school, animals and objects.", "Read picture words, match words with objects and use them in sentences."],
-      ["Reading little stories", "Listen to and read short stories with pictures.", "Identify characters, events and the main idea."],
-      ["Simple sentences", "Build short sentences using familiar words.", "Use capital letters, spaces and full stops."],
-      ["Early writing", "Write letters, words and simple descriptions.", "Describe a familiar person, object or picture."]
-    ],
-    "Mathematics": [
-      ["Numbers around us", "Recognise, read and write numbers appropriate to the grade.", "Count objects, compare quantities and arrange numbers."],
-      ["Addition", "Understand addition as putting groups together.", "Use objects, drawings and number sentences."],
-      ["Subtraction", "Understand subtraction as taking away or finding the difference.", "Solve simple everyday problems."],
-      ["Shapes and patterns", "Recognise basic shapes and repeating patterns.", "Sort objects by shape, size and pattern."],
-      ["Measurement and time", "Explore length, weight, capacity and daily routines.", "Compare objects and discuss familiar time concepts."]
-    ],
-    "Hindi": [
-      ["वर्ण परिचय", "स्वर और व्यंजनों को पहचानना और उनका अभ्यास करना।", "चित्रों और ध्वनियों की सहायता से अक्षर सीखें।"],
-      ["शब्द परिचय", "सरल और परिचित शब्द पढ़ना और लिखना।", "चित्र देखकर शब्द बोलें और लिखें।"],
-      ["सरल वाक्य", "छोटे और सरल वाक्य बनाना।", "शब्दों को सही क्रम में लगाकर वाक्य लिखें।"],
-      ["कविता और कहानी", "छोटी कविताएँ और कहानियाँ सुनना और समझना।", "पात्रों और घटनाओं के बारे में बताएं।"],
-      ["लेखन अभ्यास", "अक्षर, शब्द और छोटे वाक्य लिखना।", "चित्र देखकर दो-तीन वाक्य लिखें।"]
-    ],
-    "Environmental Studies": [
-      ["Myself and my family", "Recognise personal identity, family relationships and similarities and differences.", "Draw a family or support network and describe it."],
-      ["My school", "Explore classrooms, school spaces and helpful people.", "Describe ways to keep school spaces safe and clean."],
-      ["Plants and animals", "Observe familiar plants and animals and their basic needs.", "Record observations using drawings and words."],
-      ["Food, water and homes", "Explore everyday food, water and different kinds of homes.", "Discuss how people and animals meet their needs."],
-      ["Keeping healthy", "Learn basic hygiene, rest, movement and safety habits.", "Describe healthy daily routines."]
-    ],
-    "Art and Creative Expression": [
-      ["Lines and colours", "Explore lines, shapes and colours.", "Create a picture using different shapes and colours."],
-      ["Paper and craft", "Explore simple paper-based creative work.", "Make a paper creation with safe materials."],
-      ["Music and movement", "Explore rhythm, songs and movement.", "Join in simple rhythm and movement activities."]
-    ],
-    "Physical Education": [
-      ["Movement and balance", "Explore safe movement and balance.", "Practise walking, hopping and balancing in a safe space."],
-      ["Play and cooperation", "Learn turn-taking and fair play.", "Take part in cooperative games."],
-      ["Healthy habits", "Understand hygiene, rest and hydration.", "Describe habits that support well-being."]
-    ]
-  },
 
-  "2": {
-    "English": [
-      ["Reading fluency", "Read short familiar texts with growing confidence.", "Read aloud and retell a story in sequence."],
-      ["Vocabulary building", "Develop vocabulary about daily life and the environment.", "Group words and use new words in sentences."],
-      ["Grammar foundations", "Explore nouns, pronouns, verbs and describing words.", "Identify these words in simple sentences."],
-      ["Comprehension", "Find information and meaning in short passages.", "Answer who, what, where and why questions."],
-      ["Creative writing", "Write short descriptions and connected sentences.", "Write about a familiar event or picture."]
-    ],
-    "Mathematics": [
-      ["Numbers and place value", "Understand tens and ones and extend number knowledge.", "Represent numbers using objects and drawings."],
-      ["Addition and subtraction", "Use strategies for adding and subtracting.", "Solve practical word problems."],
-      ["Multiplication beginnings", "Understand equal groups and repeated addition.", "Draw equal groups and describe them."],
-      ["Shapes and measurement", "Explore shapes, length, mass and capacity.", "Compare and measure familiar objects."],
-      ["Time, money and data", "Explore clocks, money and simple data.", "Read simple tables and picture graphs."]
-    ],
-    "Hindi": [
-      ["पठन कौशल", "सरल अनुच्छेद और कहानियाँ पढ़ना।", "पढ़ी हुई सामग्री का अर्थ बताएं।"],
-      ["शब्द भंडार", "नए शब्द सीखना और उनका सही प्रयोग करना।", "शब्दों से वाक्य बनाएं।"],
-      ["व्याकरण परिचय", "संज्ञा, सर्वनाम और क्रिया का परिचय।", "सरल वाक्यों में शब्द पहचानें।"],
-      ["कविता और कहानी", "कविताओं और कहानियों को समझना।", "घटनाओं को सही क्रम में बताएं।"],
-      ["रचनात्मक लेखन", "छोटे अनुच्छेद और चित्र-वर्णन लिखना।", "अपने अनुभव पर कुछ वाक्य लिखें।"]
-    ],
-    "Environmental Studies": [
-      ["People and neighbourhood", "Explore neighbourhoods and community helpers.", "Describe how people help one another."],
-      ["Plants and animals", "Explore habitats, food and care of living things.", "Compare the needs of different living things."],
-      ["Food and water", "Understand food sources and the importance of clean water.", "Describe ways to avoid wasting water."],
-      ["Travel and communication", "Explore ways people travel and communicate.", "Compare different means of transport."],
-      ["Weather and seasons", "Observe weather and seasonal changes.", "Keep a simple weather record."]
-    ],
-    "Art and Creative Expression": [
-      ["Drawing and observation", "Draw familiar objects and scenes.", "Observe shapes and details before drawing."],
-      ["Craft and design", "Explore safe and simple craft materials.", "Make a useful or decorative object."],
-      ["Music and storytelling", "Explore rhythm, songs and dramatic expression.", "Tell a story using voice and movement."]
-    ],
-    "Physical Education": [
-      ["Coordination", "Develop coordination through age-appropriate movement.", "Practise safe movement activities."],
-      ["Team games", "Understand teamwork and fair play.", "Participate and follow simple rules."],
-      ["Well-being", "Explore hygiene, rest and emotions.", "Identify healthy habits and trusted adults."]
-    ]
-  },
+    // ==========================================
+    // CLASS 1
+    // ==========================================
 
-  "3": {
-    "English": [
-      ["Stories and comprehension", "Read stories and identify main ideas and details.", "Retell events and describe characters."],
-      ["Vocabulary and spelling", "Expand vocabulary and recognise spelling patterns.", "Use new words in original sentences."],
-      ["Parts of speech", "Explore nouns, pronouns, verbs and adjectives.", "Identify word types in sentences."],
-      ["Sentence construction", "Write clear sentences using punctuation.", "Join ideas using suitable connecting words."],
-      ["Paragraph writing", "Organise related ideas into short paragraphs.", "Write a paragraph with a beginning and ending."]
-    ],
-    "Mathematics": [
-      ["Numbers and operations", "Understand place value and number operations.", "Solve addition and subtraction problems."],
-      ["Multiplication and division", "Understand equal groups, sharing and grouping.", "Use drawings and number sentences."],
-      ["Fractions", "Explore equal parts and simple fractions.", "Represent halves and quarters visually."],
-      ["Shapes and measurement", "Explore geometric shapes and standard measurements.", "Measure and compare everyday objects."],
-      ["Time, money and data", "Solve problems involving time, money and simple data.", "Read tables and represent information."]
-    ],
-    "Hindi": [
-      ["गद्य और पद्य", "गद्य और कविता पढ़कर उनका अर्थ समझना।", "मुख्य विचार और भाव पहचानें।"],
-      ["शब्द और वाक्य", "शब्दों के अर्थ और वाक्य रचना का अभ्यास।", "सही शब्द चुनकर वाक्य लिखें।"],
-      ["व्याकरण", "संज्ञा, सर्वनाम, क्रिया और विशेषण का अभ्यास।", "उदाहरणों से शब्द पहचानें।"],
-      ["पठन समझ", "पाठ पढ़कर प्रश्नों के उत्तर देना।", "मुख्य जानकारी अपने शब्दों में लिखें।"],
-      ["लेखन", "अनुच्छेद, पत्र और कहानी लेखन का परिचय।", "किसी अनुभव पर छोटा अनुच्छेद लिखें।"]
-    ],
-    "Environmental Studies": [
-      ["Family and community", "Understand different families and community roles.", "Explain cooperation and shared responsibilities."],
-      ["Living world", "Explore plant parts, animal needs and habitats.", "Compare living things and their surroundings."],
-      ["Food and health", "Explore food sources, nutrition and hygiene.", "Describe balanced everyday food choices."],
-      ["Water and shelter", "Understand water sources and different shelters.", "Discuss conservation and suitable shelter."],
-      ["Travel and surroundings", "Explore transport, maps and local environments.", "Describe routes and familiar places."]
-    ],
-    "Art and Creative Expression": [
-      ["Visual art", "Explore drawing, colour and composition.", "Create a picture based on observation."],
-      ["Craft and materials", "Explore different materials and creative techniques.", "Create a simple model or craft."],
-      ["Music and performance", "Explore rhythm, drama and storytelling.", "Present a short creative performance."]
-    ],
-    "Physical Education": [
-      ["Movement skills", "Develop balance, coordination and movement control.", "Practise safe movement sequences."],
-      ["Games and teamwork", "Understand rules, cooperation and fair play.", "Participate in inclusive team activities."],
-      ["Health and safety", "Understand hygiene and personal safety.", "Identify safe choices and trusted support."]
-    ]
-  },
+    "1": {
 
-  "4": {
-    "English": [
-      ["Reading comprehension", "Interpret stories, descriptions and informational texts.", "Identify themes, details and implied meaning."],
-      ["Vocabulary development", "Explore word meanings, synonyms and antonyms.", "Use context to understand unfamiliar words."],
-      ["Grammar and usage", "Develop understanding of parts of speech and tenses.", "Edit sentences for grammar and punctuation."],
-      ["Writing forms", "Write descriptions, letters and organised paragraphs.", "Plan and revise written work."],
-      ["Speaking and listening", "Communicate ideas clearly and listen respectfully.", "Present a short explanation or story."]
-    ],
-    "Mathematics": [
-      ["Large numbers and operations", "Develop number sense and calculation strategies.", "Solve multi-step problems."],
-      ["Multiplication and division", "Use multiplication and division in practical situations.", "Explain methods and check answers."],
-      ["Fractions and patterns", "Explore fractions and number patterns.", "Compare simple fractions using models."],
-      ["Geometry and measurement", "Explore angles, shapes, perimeter and measurement.", "Describe properties and measure accurately."],
-      ["Data and time", "Interpret information and solve time-related problems.", "Organise information in tables and graphs."]
-    ],
-    "Hindi": [
-      ["पाठ और समझ", "विभिन्न प्रकार के पाठ पढ़कर समझना।", "मुख्य विचार, पात्र और घटनाएँ पहचानें।"],
-      ["शब्द ज्ञान", "समानार्थी, विलोम और नए शब्दों का अभ्यास।", "शब्दों का संदर्भ के अनुसार प्रयोग करें।"],
-      ["व्याकरण", "संज्ञा, सर्वनाम, विशेषण, क्रिया और काल का अभ्यास।", "वाक्यों में व्याकरणिक रूप पहचानें।"],
-      ["रचनात्मक लेखन", "पत्र, अनुच्छेद और कहानी लिखना।", "विचारों को क्रम में व्यवस्थित करें।"],
-      ["मौखिक अभिव्यक्ति", "स्पष्ट बोलना और ध्यान से सुनना।", "किसी विषय पर संक्षिप्त प्रस्तुति दें।"]
-    ],
-    "Environmental Studies": [
-      ["Our environment", "Understand natural and human-made surroundings.", "Observe and record local environmental features."],
-      ["Plants, animals and habitats", "Explore relationships between living things and habitats.", "Describe adaptations using simple examples."],
-      ["Resources and conservation", "Understand water, soil and other resources.", "Suggest ways to conserve resources."],
-      ["Community and livelihoods", "Explore occupations, services and community interdependence.", "Explain how different roles support communities."],
-      ["Earth, weather and travel", "Explore directions, maps, weather and transport.", "Read simple maps and describe routes."]
-    ],
-    "Art and Creative Expression": [
-      ["Drawing and design", "Use visual elements to communicate ideas.", "Plan a composition and create artwork."],
-      ["Craft and construction", "Explore materials, structure and design.", "Make a model from reusable materials."],
-      ["Music, drama and dance", "Explore creative expression through performance.", "Work together on a short performance."]
-    ],
-    "Physical Education": [
-      ["Fitness and movement", "Develop coordination, flexibility and movement skills.", "Take part in safe physical activities."],
-      ["Sportsmanship", "Understand rules, teamwork and respect.", "Reflect on fair play."],
-      ["Health and well-being", "Understand hygiene, rest and emotional well-being.", "Describe healthy routines."]
-    ]
-  },
+        "English": makeChapters([
+            "Two Little Hands",
+            "Greetings",
+            "Picture Time",
+            "The Cap-seller and the Monkeys",
+            "A Farm",
+            "Fun with Pictures",
+            "The Food We Eat",
+            "The Four Seasons",
+            "Anandi's Rainbow"
+        ], "English", "Mridang"),
 
-  "5": {
-    "English": [
-      ["Reading and interpretation", "Read literary and informational texts and interpret their meaning.", "Summarise passages, identify themes and support ideas with details."],
-      ["Vocabulary and language", "Develop vocabulary and understand word relationships.", "Use context, synonyms and antonyms to strengthen expression."],
-      ["Grammar and sentence structure", "Use parts of speech, tenses and punctuation appropriately.", "Edit sentences and combine ideas clearly."],
-      ["Writing and composition", "Write organised paragraphs, letters, descriptions and stories.", "Plan, draft, revise and proofread writing."],
-      ["Communication", "Develop listening, speaking and presentation skills.", "Explain an idea clearly and respond thoughtfully."]
-    ],
-    "Mathematics": [
-      ["Numbers and place value", "Understand larger numbers and place-value relationships.", "Read, compare, order and represent numbers."],
-      ["Four operations", "Apply addition, subtraction, multiplication and division.", "Solve multi-step real-life problems and check solutions."],
-      ["Fractions and decimals", "Explore fractions and introductory decimal ideas.", "Represent, compare and use suitable fractional quantities."],
-      ["Geometry and measurement", "Explore shapes, angles, perimeter, area and measurement.", "Solve practical measurement problems."],
-      ["Data, patterns and time", "Interpret data and recognise numerical patterns.", "Read tables and graphs and explain findings."]
-    ],
-    "Hindi": [
-      ["गद्य और पद्य अध्ययन", "विभिन्न पाठों और कविताओं का अर्थ समझना।", "मुख्य विचार, भाव और भाषा की विशेषताएँ पहचानें।"],
-      ["शब्द भंडार", "समानार्थी, विलोम और मुहावरों का परिचय।", "नए शब्दों का सही संदर्भ में प्रयोग करें।"],
-      ["व्याकरण और भाषा", "संज्ञा, सर्वनाम, विशेषण, क्रिया, काल और वाक्य रचना का अभ्यास।", "वाक्यों में व्याकरणिक त्रुटियाँ पहचानें।"],
-      ["पठन कौशल", "अपठित गद्यांश पढ़कर जानकारी समझना।", "गद्यांश पर आधारित प्रश्नों के उत्तर दें।"],
-      ["लेखन कौशल", "पत्र, अनुच्छेद, कहानी और वर्णन लिखना।", "विचारों को क्रमबद्ध और स्पष्ट रूप से लिखें।"]
-    ],
-    "Environmental Studies": [
-      ["People, places and communities", "Explore community life, culture, diversity and shared responsibilities.", "Compare ways people live and work in different places."],
-      ["Plants, animals and ecosystems", "Understand habitats, food relationships and biodiversity.", "Explain why living things depend on their surroundings."],
-      ["Water, air and resources", "Explore natural resources and environmental conservation.", "Suggest practical ways to reduce waste and conserve resources."],
-      ["Health, food and well-being", "Understand nutrition, hygiene and healthy daily habits.", "Explain how everyday choices support well-being."],
-      ["Earth, maps and transport", "Explore directions, maps, travel and changes in surroundings.", "Read a simple map and describe a journey."]
-    ],
-    "Art and Creative Expression": [
-      ["Visual communication", "Use drawing, colour, shape and composition to communicate ideas.", "Create artwork around a chosen theme."],
-      ["Craft and design", "Explore materials, reuse and design thinking.", "Plan and make a simple useful object."],
-      ["Performing arts", "Explore music, movement, theatre and storytelling.", "Prepare a short group presentation."]
-    ],
-    "Physical Education": [
-      ["Movement and coordination", "Develop movement skills, balance and coordination.", "Practise age-appropriate physical activities safely."],
-      ["Games and teamwork", "Understand rules, strategy, inclusion and sportsmanship.", "Participate respectfully in team activities."],
-      ["Health and well-being", "Understand rest, hygiene, hydration and emotional well-being.", "Create a balanced routine that supports learning and health."]
-    ]
-  }
+        "Hindi": makeChapters([
+            "मीना का परिवार | चंदा मामा दूर के",
+            "दादा-दादी",
+            "रीना का दिन",
+            "रानी भी | मुर्गा बोला कुकड़ू-कू",
+            "मिठाई",
+            "तीन साथी",
+            "वाह, मेरे घोड़े!",
+            "खतरे में साँप | कबरी झबरी बकरी",
+            "आलू की सड़क",
+            "झूलम-झूली",
+            "भुट्टे",
+            "फूली रोटी",
+            "मेला",
+            "बरखा और मेघा",
+            "होली",
+            "जन्मदिवस पर पेड़ लगाओ",
+            "हवा",
+            "कितनी प्यारी है दुनिया",
+            "चाँद का बच्चा"
+        ], "Hindi", "सारंगी"),
+
+        "Mathematics": makeChapters([
+            "Finding the Furry Cat!",
+            "What is Long?",
+            "Mango Treat",
+            "Making 10",
+            "How Many?",
+            "Vegetable Farm",
+            "Lina's Family",
+            "Fun with Numbers",
+            "Utsav",
+            "How do I Spend my Day?",
+            "How Many Times?",
+            "How Much Can We Spend?",
+            "So Many Toys"
+        ], "Mathematics", "Joyful Mathematics")
+    },
+
+
+    // ==========================================
+    // CLASS 2
+    // ==========================================
+
+    "2": {
+
+        "English": makeChapters([
+            "My Bicycle",
+            "Picture Reading",
+            "It is Fun",
+            "Seeing without Seeing",
+            "Come Back Soon",
+            "Between Home and School",
+            "This is My Town",
+            "A Show of Clouds",
+            "My Name",
+            "The Crow",
+            "The Smart Monkey",
+            "Little Drops of Water",
+            "We are all Indians"
+        ], "English", "Mridang"),
+
+        "Hindi": makeChapters([
+            "नीमा की दादी",
+            "घर",
+            "माला की चाँदी की पायल",
+            "माँ",
+            "थाथू और मैं",
+            "चींटा",
+            "टिल्लू जी | नटखट दिवाकर",
+            "तीन दोस्त",
+            "दुनिया रंग-बिरंगी",
+            "कौन",
+            "बैंगनी जोजो",
+            "तोसिया का सपना",
+            "तालाब",
+            "बीज",
+            "किसान",
+            "मूली",
+            "बरसात और मेंढक | उठो उठो",
+            "शेर और चूहे की दोस्ती",
+            "आउट | खेल संध्या",
+            "छुपन-छुपाई",
+            "हाथी साइकिल चला रहा था | डरो मत!",
+            "चार दिशाएँ",
+            "चंदा मामा",
+            "गिरे ताल में चंदा मामा",
+            "सबसे बड़ा छाता",
+            "बादल | फिर फुर्र!"
+        ], "Hindi", "सारंगी"),
+
+        "Mathematics": makeChapters([
+            "A Day at the Beach",
+            "Shapes Around Us",
+            "Fun with Numbers",
+            "Shadow Story (Togalu)",
+            "Playing with Lines",
+            "Decoration for Festival",
+            "Rani's Gift",
+            "Grouping and Sharing",
+            "Which Season is it?",
+            "Fun at the Fair",
+            "Data Handling"
+        ], "Mathematics", "Joyful Mathematics")
+    },
+
+
+    // ==========================================
+    // CLASS 3
+    // ==========================================
+
+    "3": {
+
+        "English": makeChapters([
+            "Colours",
+            "Badal and Moti",
+            "Best Friends",
+            "Out in the Garden",
+            "Talking Toys",
+            "Paper Boats",
+            "The Big Laddoo",
+            "Thank God",
+            "Madhu's Wish",
+            "Night",
+            "Chanda Mama Counts the Stars",
+            "Chandrayaan"
+        ], "English", "Santoor"),
+
+        "Hindi": makeChapters([
+            "सीखो",
+            "चींटी",
+            "कितने पैर?",
+            "बया हमारी चिड़िया रानी!",
+            "आम का पेड़",
+            "बीरबल की खिचड़ी",
+            "मित्र को पत्र",
+            "चतुर गीदड़",
+            "प्रकृति पर्व - फूलदेई",
+            "रस्साकशी",
+            "एक जादुई पिटारा",
+            "अपना-अपना काम",
+            "पेड़ों की अम्मा ‘थिमक्का’",
+            "किसान की होशियारी",
+            "भारत",
+            "चंद्रयान (संवाद)",
+            "बोलने वाली माँद",
+            "हम अनेक किंतु एक"
+        ], "Hindi", "वीणा"),
+
+        "Mathematics": makeChapters([
+            "What's in a Name?",
+            "Toy Joy",
+            "Double Century",
+            "Vacation with My Nani Maa",
+            "Fun with Shapes",
+            "House of Hundreds - I",
+            "Raksha Bandhan",
+            "Fair Share",
+            "House of Hundreds - II",
+            "Fun at Class Party!",
+            "Filling and Lifting",
+            "Give and Take",
+            "Time Goes On",
+            "The Surajkund Fair"
+        ], "Mathematics", "Maths Mela"),
+
+        "The World Around Us": makeChapters([
+            "Family and Friends",
+            "Going to the Mela",
+            "Celebrating Festivals",
+            "Getting to Know Plants",
+            "Plants and Animals Live Together",
+            "Living in Harmony",
+            "Water - A Precious Gift",
+            "Food We Eat",
+            "Staying Healthy and Happy",
+            "This World of Things",
+            "Making Things",
+            "Taking Charge of Waste"
+        ], "The World Around Us", "Our Wondrous World")
+    },
+
+
+    // ==========================================
+    // CLASS 4
+    // ==========================================
+
+    "4": {
+
+        "English": makeChapters([
+            "Together We Can",
+            "The Tinkling Bells",
+            "Be Smart, Be Safe",
+            "One Thing at a Time",
+            "The Old Stag",
+            "Braille",
+            "Fit Body, Fit Mind, Fit Nation",
+            "The Lagori Champions",
+            "Hekko",
+            "The Swing",
+            "A Journey to the Magical Mountains",
+            "Maheshwar"
+        ], "English", "Santoor"),
+
+        "Hindi": makeChapters([
+            "चिड़िया का गीत",
+            "बगीचे का घोंघा",
+            "नीम",
+            "हमारा आहार",
+            "आसमान गिरा",
+            "जयपुर से पत्र",
+            "नकली हीरे",
+            "ओणम के रंग",
+            "मिठाइयों का सम्मेलन",
+            "कैमरा",
+            "कविता का कमाल",
+            "शतरंज में मात",
+            "हमारा आदित्य"
+        ], "Hindi", "वीणा"),
+
+        "Mathematics": makeChapters([
+            "Shapes Around Us",
+            "Hide and Seek",
+            "Pattern Around Us",
+            "Thousands Around Us",
+            "Sharing and Measuring",
+            "Measuring Length",
+            "The Cleanest Village",
+            "Weigh it, Pour it",
+            "Equal Groups",
+            "Elephants, Tigers, and Leopards",
+            "Fun with Symmetry",
+            "Ticking Clocks and Turning Calendar",
+            "The Transport Museum",
+            "Data Handling"
+        ], "Mathematics", "Maths Mela"),
+
+        "The World Around Us": makeChapters([
+            "Living Together",
+            "Exploring Our Neighbourhood",
+            "Nature Trail",
+            "Growing up with Nature",
+            "Food for Health",
+            "Happy and Healthy Living",
+            "How Things Work",
+            "How Things are Made",
+            "Different Lands, Different Lives",
+            "Our Sky"
+        ], "The World Around Us", "Our Wondrous World")
+    },
+
+
+    // ==========================================
+    // CLASS 5
+    // ==========================================
+
+    "5": {
+
+        "English": makeChapters([
+            "Papa's Spectacles",
+            "Gone with the Scooter",
+            "The Rainbow",
+            "The Wise Parrot",
+            "The Frog",
+            "What a Tank!",
+            "Gilli Danda",
+            "The Decision of the Panchayat",
+            "Vocation",
+            "Glass Bangles"
+        ], "English", "Santoor"),
+
+        "Hindi": makeChapters([
+            "किरन",
+            "न्याय की कुर्सी",
+            "चाँद का कुरता",
+            "साङ्केन",
+            "सुंदरिया",
+            "चतुर चित्रकार",
+            "मेरा बचपन",
+            "काजीरंगा राष्ट्रीय उद्यान की यात्रा",
+            "न्याय",
+            "तीन मछलियाँ",
+            "हमारे ये कलामंदिर",
+            "गंगा की कहानी"
+        ], "Hindi", "वीणा"),
+
+        "Mathematics": makeChapters([
+            "We the Travellers - I",
+            "Fractions",
+            "Angles as Turns",
+            "We the Travellers - II",
+            "Far and Near",
+            "The Dairy Farm",
+            "Shapes and Patterns",
+            "Weight and Capacity",
+            "Coconut Farm",
+            "Symmetrical Designs",
+            "Grandmother's Quilt",
+            "Racing Seconds",
+            "Animal Jumps",
+            "Maps and Locations",
+            "Data Through Pictures"
+        ], "Mathematics", "Maths Mela"),
+
+        "The World Around Us": makeChapters([
+            "Water - The Essence of Life",
+            "Journey of a River",
+            "The Mystery of Food",
+            "Our School - A Happy Place",
+            "Our Vibrant Country",
+            "Some Unique Places",
+            "Energy - How Things Work",
+            "Clothes - How Things are Made",
+            "Rhythms of Nature",
+            "Earth - Our Shared Home"
+        ], "The World Around Us", "Our Wondrous World")
+    }
+
 };
 
+
+// ==========================================
+// CURRICULUM INFORMATION
+// ==========================================
+
 window.CURRICULUM_NOTICE =
-"These are original learning units and summaries designed around broad NCERT/CBSE primary learning areas. They are not copied textbook chapters or a verified official chapter list. Check the latest NCERT textbooks and your school's prescribed syllabus for exact chapter names and sequence.";
+    "MrinalVerse uses NCERT textbook chapter titles for the 2025–26 " +
+    "academic session. Chapter explanations and learning activities " +
+    "are original study guidance written for this website. " +
+    "Schools may have additional subjects or different term-wise " +
+    "teaching schedules. Check your school's prescribed syllabus.";
+
+window.CURRICULUM_SESSION = "2025-26";
