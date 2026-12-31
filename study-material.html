@@ -4,10 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100b24">
-<title>Study Materials | Mrinal Teaches</title>
+<meta name="description" content="Explore class-wise study materials and learning units at MrinalVerse.">
+<title>Study Materials | MrinalVerse</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
   min-height:100vh;
   font-family:Arial,sans-serif;
@@ -16,7 +18,9 @@ body{
     radial-gradient(circle at 10% 10%,#63329b45,transparent 35%),
     linear-gradient(135deg,#10091f,#211039,#10152e);
 }
+
 a{text-decoration:none;color:inherit}
+
 header{
   padding:20px 6%;
   display:flex;
@@ -26,22 +30,55 @@ header{
   border-bottom:1px solid #ffffff20;
   background:#10091fcc;
 }
-.logo{font-size:21px;font-weight:bold;color:#d8b0ff}
-.nav{
-  display:flex;gap:10px;flex-wrap:wrap;
+
+.logo{
+  font-size:21px;
+  font-weight:bold;
+  color:#d8b0ff;
 }
+
+.nav{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
 .nav a{
   padding:10px 14px;
   border:1px solid #ffffff35;
   border-radius:12px;
   font-size:13px;
 }
+
 .nav a:hover{background:#ffffff18}
-main{max-width:1050px;margin:45px auto;padding:20px}
-.hero{text-align:center;margin-bottom:35px}
-.hero .icon{font-size:48px;margin-bottom:12px}
-h1{font-size:clamp(30px,5vw,45px);color:#e3c1ff}
-.subtitle{color:#c9bddb;margin-top:12px;line-height:1.6}
+
+main{
+  max-width:1050px;
+  margin:45px auto;
+  padding:20px;
+}
+
+.hero{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.hero .icon{
+  font-size:48px;
+  margin-bottom:12px;
+}
+
+h1{
+  font-size:clamp(30px,5vw,45px);
+  color:#e3c1ff;
+}
+
+.subtitle{
+  color:#c9bddb;
+  margin-top:12px;
+  line-height:1.6;
+}
+
 .class-pill{
   display:inline-block;
   margin-top:16px;
@@ -51,11 +88,41 @@ h1{font-size:clamp(30px,5vw,45px);color:#e3c1ff}
   border:1px solid #c38aff;
   color:#f0d9ff;
 }
+
+.language-bar{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:28px;
+}
+
+.language-bar span{
+  color:#d0c6df;
+  font-size:14px;
+}
+
+.language-button{
+  border:1px solid #c38aff;
+  border-radius:12px;
+  padding:10px 17px;
+  background:#8b48c833;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.language-button.active{
+  background:linear-gradient(100deg,#8136cf,#a64bd4);
+}
+
 .lesson-list{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
   gap:18px;
 }
+
 .lesson{
   padding:23px;
   border-radius:19px;
@@ -64,22 +131,30 @@ h1{font-size:clamp(30px,5vw,45px);color:#e3c1ff}
   animation:appear .5s both;
   transition:transform .25s,border-color .25s;
 }
+
 .lesson:hover{
   transform:translateY(-5px);
   border-color:#c38aff;
 }
+
 .lesson .number{
   color:#d49cff;
   font-weight:bold;
   font-size:13px;
   margin-bottom:12px;
 }
-.lesson h2{font-size:20px;margin-bottom:12px}
+
+.lesson h2{
+  font-size:20px;
+  margin-bottom:12px;
+}
+
 .lesson p{
   color:#d0c6df;
   line-height:1.7;
   font-size:14px;
 }
+
 .example{
   margin-top:15px;
   padding:13px;
@@ -90,6 +165,7 @@ h1{font-size:clamp(30px,5vw,45px);color:#e3c1ff}
   font-size:14px;
   line-height:1.6;
 }
+
 .note{
   margin-top:28px;
   padding:20px;
@@ -99,6 +175,7 @@ h1{font-size:clamp(30px,5vw,45px);color:#e3c1ff}
   color:#d2c6e0;
   line-height:1.7;
 }
+
 .actions{
   display:flex;
   justify-content:center;
@@ -106,6 +183,7 @@ h1{font-size:clamp(30px,5vw,45px);color:#e3c1ff}
   flex-wrap:wrap;
   margin-top:30px;
 }
+
 .action{
   padding:13px 19px;
   border-radius:13px;
@@ -113,10 +191,12 @@ h1{font-size:clamp(30px,5vw,45px);color:#e3c1ff}
   font-weight:bold;
   font-size:14px;
 }
+
 .action.secondary{
   background:#ffffff10;
   border:1px solid #ffffff40;
 }
+
 footer{
   text-align:center;
   padding:25px;
@@ -124,14 +204,21 @@ footer{
   border-top:1px solid #ffffff18;
   font-size:13px;
 }
+
 @keyframes appear{
   from{opacity:0;transform:translateY(15px)}
   to{opacity:1;transform:translateY(0)}
 }
+
 @media(max-width:600px){
-  header{align-items:flex-start;flex-direction:column}
+  header{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
   main{margin-top:25px}
 }
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{
     animation:none!important;
@@ -144,23 +231,36 @@ footer{
 <body>
 
 <header>
-  <a href="home.html" class="logo">🎓 Mrinal Teaches</a>
+  <a href="index.html" class="logo">✦ MrinalVerse</a>
+
   <nav class="nav">
-    <a href="home.html">Home</a>
+    <a href="index.html">Home</a>
     <a id="changeSubject" href="subject.html?class=1">Change Subject</a>
     <a id="teacherLink" href="ai-assistant.html">AI Teacher</a>
   </nav>
 </header>
 
 <main>
+
   <section class="hero">
     <div class="icon" id="subjectIcon">📚</div>
+
     <h1 id="pageTitle">Study Materials</h1>
+
     <p class="subtitle" id="pageSubtitle">
       Read your lessons and explore new ideas.
     </p>
+
     <span class="class-pill" id="classLabel">Class 1</span>
   </section>
+
+  <div class="language-bar">
+    <span>Lesson language:</span>
+    <button class="language-button active" id="englishButton"
+      type="button">English</button>
+    <button class="language-button" id="hindiButton"
+      type="button">हिन्दी</button>
+  </div>
 
   <section class="lesson-list" id="lessonList"></section>
 
@@ -168,8 +268,8 @@ footer{
     <strong>📌 Learning tip</strong>
     <p>
       Read each explanation carefully, study the examples
-      and write the important points in your notebook.
-      These are supplementary starter notes. Check your
+      and write important points in your notebook.
+      These are supplementary learning units. Check your
       prescribed textbook for the complete chapter and syllabus.
     </p>
   </section>
@@ -177,26 +277,50 @@ footer{
   <div class="actions">
     <a class="action secondary" id="backLink"
        href="subject.html?class=1">← Change Subject</a>
+
     <a class="action" id="aiLink" href="ai-assistant.html">
       🤖 Ask Mrinal AI Teacher
     </a>
   </div>
+
 </main>
 
 <footer>
-  © 2026 Mrinal Teaches | Learn • Explore • Grow
+  © 2026 MrinalVerse by Mrinal | Learn • Explore • Achieve
 </footer>
+
+<!-- Load curriculum data before the page script -->
+<script src="curriculum.js"></script>
 
 <script>
 const params = new URLSearchParams(window.location.search);
 
 let classLevel = Number(params.get("class")) || 1;
+
 if(!Number.isInteger(classLevel) || classLevel < 1 || classLevel > 5){
   classLevel = 1;
 }
 
 const subject = params.get("subject") || "English";
 
+let currentLanguage = "English";
+
+const lessonList = document.getElementById("lessonList");
+
+const icons = {
+  "English":"📖",
+  "Hindi":"🪷",
+  "Mathematics":"➗",
+  "Environmental Learning":"🌱",
+  "The World Around Us":"🌍",
+  "Art":"🎨",
+  "Physical Education":"🤸",
+  "Science":"🔬",
+  "Social Studies":"🌏",
+  "Computer":"💻"
+};
+
+/* Set up navigation */
 document.getElementById("classLabel").textContent =
   "Class " + classLevel;
 
@@ -205,7 +329,7 @@ document.getElementById("pageTitle").textContent =
 
 document.getElementById("pageSubtitle").textContent =
   "Class " + classLevel + " • " + subject +
-  " • Understand concepts with simple explanations and examples.";
+  " • Explore your learning units.";
 
 const query =
   "?class=" + encodeURIComponent(classLevel) +
@@ -223,268 +347,144 @@ document.getElementById("teacherLink").href =
 document.getElementById("aiLink").href =
   "ai-assistant.html" + query;
 
-/* Starter lesson notes for the available subjects. */
-const lessons = {
+document.getElementById("subjectIcon").textContent =
+  icons[subject] || "📚";
 
-  "English":{
-    icon:"📖",
-    topics:[
-      {
-        title:"Nouns",
-        text:"A noun is a naming word. It names a person, place, animal or thing. Nouns help us identify what we are talking about.",
-        example:"Examples: teacher, Lucknow, dog, school and book."
-      },
-      {
-        title:"Verbs",
-        text:"A verb is an action word or a word that tells us about a state of being. Every complete sentence needs a suitable verb.",
-        example:"Examples: Riya reads. Birds fly. The baby sleeps."
-      },
-      {
-        title:"Adjectives",
-        text:"An adjective describes a noun. It can tell us about colour, size, shape, number or quality.",
-        example:"Examples: a red flower, a tall tree, three pencils."
-      },
-      {
-        title:"Sentence Building",
-        text:"A sentence is a group of words that expresses a complete thought. Begin a sentence with a capital letter and use suitable punctuation.",
-        example:"Example: The children are playing in the park."
-      },
-      {
-        title:"Reading Comprehension",
-        text:"Read a passage carefully. Identify the main idea, important details, characters and events before answering questions.",
-        example:"Tip: Read the question, find the related information in the passage and answer in your own words."
-      }
-    ]
-  },
+/* Find the correct subject in curriculum.js */
+function findSubjectData(){
 
-  "Hindi":{
-    icon:"🪷",
-    topics:[
-      {
-        title:"संज्ञा",
-        text:"किसी व्यक्ति, स्थान, वस्तु या भाव के नाम को संज्ञा कहते हैं।",
-        example:"उदाहरण: राम, विद्यालय, पुस्तक, खुशी।"
-      },
-      {
-        title:"सर्वनाम",
-        text:"संज्ञा के स्थान पर प्रयोग किए जाने वाले शब्द सर्वनाम कहलाते हैं।",
-        example:"उदाहरण: मैं, तुम, वह, हम, वे।"
-      },
-      {
-        title:"क्रिया",
-        text:"जिस शब्द से किसी काम के करने या होने का पता चलता है, उसे क्रिया कहते हैं।",
-        example:"उदाहरण: पढ़ना, लिखना, खेलना, दौड़ना।"
-      },
-      {
-        title:"विशेषण",
-        text:"जो शब्द संज्ञा या सर्वनाम की विशेषता बताते हैं, वे विशेषण कहलाते हैं।",
-        example:"उदाहरण: सुंदर फूल, मीठा आम, लंबा पेड़।"
-      }
-    ]
-  },
+  const classData = window.CURRICULUM &&
+    window.CURRICULUM[String(classLevel)];
 
-  "Mathematics":{
-    icon:"➗",
-    topics:[
-      {
-        title:"Place Value",
-        text:"Place value tells us the value of a digit according to its position in a number. The same digit can have different values in different positions.",
-        example:"In 352, 3 means 300, 5 means 50 and 2 means 2."
-      },
-      {
-        title:"Addition",
-        text:"Addition combines two or more numbers to find their total. Arrange digits according to their place values when adding larger numbers.",
-        example:"Example: 125 + 34 = 159."
-      },
-      {
-        title:"Subtraction",
-        text:"Subtraction finds the difference between numbers or tells us how much remains after taking away a quantity.",
-        example:"Example: 85 − 23 = 62."
-      },
-      {
-        title:"Multiplication",
-        text:"Multiplication is repeated addition of equal groups. Learning multiplication tables helps us calculate efficiently.",
-        example:"Example: 4 × 3 = 4 + 4 + 4 = 12."
-      },
-      {
-        title:"Fractions",
-        text:"A fraction represents an equal part of a whole. The top number is the numerator and the bottom number is the denominator.",
-        example:"Example: 1/2 means one of two equal parts."
-      }
-    ]
-  },
+  if(!classData) return null;
 
-  "TWAU (The World Around Us)":{
-    icon:"🌍",
-    topics:[
-      {
-        title:"Our Environment",
-        text:"Our environment includes living and non-living things around us, such as people, plants, animals, air, water and soil.",
-        example:"Activity: Observe five living and five non-living things around your home."
-      },
-      {
-        title:"Plants and Animals",
-        text:"Plants and animals are living things. They need suitable conditions to grow and survive. Different living things live in different habitats.",
-        example:"Examples: Fish live in water. Cactus plants grow in dry regions."
-      },
-      {
-        title:"Water Around Us",
-        text:"Water is essential for people, plants and animals. We should avoid wasting clean water and keep water sources clean.",
-        example:"Activity: Write three ways to save water at home."
-      },
-      {
-        title:"Our Community",
-        text:"A community is a group of people living or working together. Community helpers provide important services.",
-        example:"Examples: teachers, doctors, farmers and sanitation workers."
-      }
-    ]
-  },
+  if(classData[subject]) return classData[subject];
 
-  "Arts":{
-    icon:"🎨",
-    topics:[
-      {
-        title:"Lines and Shapes",
-        text:"Lines and shapes are basic elements of art. Artists combine them to create pictures, patterns and designs.",
-        example:"Activity: Draw a house using rectangles, squares and triangles."
-      },
-      {
-        title:"Colours",
-        text:"Colours help us express ideas and feelings. Red, yellow and blue are traditionally taught as primary colours in basic art lessons.",
-        example:"Activity: Create a picture using warm and cool colours."
-      },
-      {
-        title:"Patterns",
-        text:"A pattern is a design made by repeating shapes, colours or lines in an organised way.",
-        example:"Example: Circle, square, circle, square."
-      }
-    ]
-  },
+  const aliases = {
+    "TWAU":"The World Around Us",
+    "Arts":"Art",
+    "Environmental Studies":"Environmental Learning",
+    "EVS":"Environmental Learning"
+  };
 
-  "Physical Education":{
-    icon:"🤸",
-    topics:[
-      {
-        title:"Healthy Habits",
-        text:"Healthy habits include regular sleep, balanced meals, personal hygiene and everyday movement suitable for your age.",
-        example:"Activity: Make a list of healthy habits you practise each day."
-      },
-      {
-        title:"Teamwork",
-        text:"Teamwork means cooperating with others, listening carefully, sharing responsibilities and treating everyone respectfully.",
-        example:"Example: Players communicate and support one another during a team game."
-      },
-      {
-        title:"Yoga and Well-being",
-        text:"Gentle yoga and breathing activities can help develop balance, concentration and body awareness. Practise comfortably and stop if something hurts.",
-        example:"Activity: Try a simple comfortable seated breathing exercise."
-      }
-    ]
-  },
+  const actualSubject = aliases[subject];
 
-  "Science":{
-    icon:"🔬",
-    topics:[
-      {
-        title:"Living and Non-living Things",
-        text:"Living things grow, need resources and carry out life processes. Non-living things do not carry out these life processes.",
-        example:"Examples: A tree is living. A chair is non-living."
-      },
-      {
-        title:"Plants",
-        text:"Plants need sunlight, water, air and suitable conditions to grow. Roots, stems and leaves perform different functions.",
-        example:"Activity: Observe a plant and identify its roots, stem and leaves."
-      },
-      {
-        title:"Our Senses",
-        text:"Our sense organs help us learn about the world around us. Eyes help us see, ears help us hear and the nose helps us smell.",
-        example:"Activity: Name the five sense organs and their functions."
-      }
-    ]
-  },
-
-  "Social Studies":{
-    icon:"🌏",
-    topics:[
-      {
-        title:"Maps and Directions",
-        text:"A map is a drawing of an area viewed from above. Directions help us describe where places are located.",
-        example:"The four main directions are North, South, East and West."
-      },
-      {
-        title:"Our Community",
-        text:"People in a community have different roles. They work together and help meet everyone's needs.",
-        example:"Examples: teachers, doctors, shopkeepers and farmers."
-      },
-      {
-        title:"Our Country",
-        text:"India is a country with many languages, traditions, landscapes and cultures.",
-        example:"Activity: Find your state on a map of India."
-      }
-    ]
-  },
-
-  "Computer":{
-    icon:"💻",
-    topics:[
-      {
-        title:"What Is a Computer?",
-        text:"A computer is an electronic device that accepts information, processes it and produces useful results.",
-        example:"Examples: desktop computers, laptops and tablets."
-      },
-      {
-        title:"Input and Output Devices",
-        text:"Input devices help us enter information. Output devices show or produce the results of computer processing.",
-        example:"Examples: keyboard and mouse are input devices; monitor and printer are output devices."
-      },
-      {
-        title:"Using Computers Responsibly",
-        text:"Use digital devices responsibly. Protect private information, use strong passwords with adult guidance and ask a trusted adult before opening unfamiliar links.",
-        example:"Remember: Never share your password or personal details with strangers online."
-      }
-    ]
+  if(actualSubject && classData[actualSubject]){
+    return classData[actualSubject];
   }
-};
 
-const data = lessons[subject];
-const lessonList = document.getElementById("lessonList");
+  return null;
+}
 
-if(data){
-  document.getElementById("subjectIcon").textContent = data.icon;
+/* Display learning units */
+function renderLessons(){
 
-  data.topics.forEach((topic,index)=>{
+  lessonList.innerHTML = "";
+
+  const data = findSubjectData();
+
+  if(!data || data.length === 0){
+
+    const card = document.createElement("article");
+    card.className = "lesson";
+
+    const title = document.createElement("h2");
+    title.textContent = "Materials being prepared";
+
+    const text = document.createElement("p");
+    text.textContent =
+      "Learning materials for this subject are being prepared. Please check your prescribed textbook in the meantime.";
+
+    card.append(title,text);
+    lessonList.appendChild(card);
+
+    return;
+  }
+
+  data.forEach((unit,index)=>{
+
+    const titleText = unit[0] || "Learning Unit";
+    const descriptionText = unit[1] || "";
+    const activityText = unit[2] || "";
+
     const card = document.createElement("article");
     card.className = "lesson";
     card.style.animationDelay = (index * 0.08) + "s";
 
     const number = document.createElement("div");
     number.className = "number";
-    number.textContent = "LESSON " + (index + 1);
+    number.textContent =
+      "LEARNING UNIT " + (index + 1);
 
     const title = document.createElement("h2");
-    title.textContent = topic.title;
+    title.textContent = titleText;
 
     const explanation = document.createElement("p");
-    explanation.textContent = topic.text;
+    explanation.textContent = descriptionText;
 
     const example = document.createElement("div");
     example.className = "example";
-    example.textContent = topic.example;
+
+    if(currentLanguage === "Hindi"){
+      example.textContent =
+        "गतिविधि: " + activityText;
+    }else{
+      example.textContent =
+        "Activity: " + activityText;
+    }
 
     card.append(number,title,explanation,example);
+
     lessonList.appendChild(card);
   });
-}else{
-  document.getElementById("subjectIcon").textContent = "📚";
-  const card = document.createElement("article");
-  card.className = "lesson";
+}
+
+/* Language selection */
+const englishButton =
+  document.getElementById("englishButton");
+
+const hindiButton =
+  document.getElementById("hindiButton");
+
+englishButton.addEventListener("click",()=>{
+
+  currentLanguage = "English";
+
+  englishButton.classList.add("active");
+  hindiButton.classList.remove("active");
+
+  renderLessons();
+});
+
+hindiButton.addEventListener("click",()=>{
+
+  currentLanguage = "Hindi";
+
+  hindiButton.classList.add("active");
+  englishButton.classList.remove("active");
+
+  renderLessons();
+});
+
+/* Initial display */
+renderLessons();
+
+/* Show a clear message if curriculum.js did not load */
+if(!window.CURRICULUM){
+  lessonList.innerHTML = "";
+
+  const message = document.createElement("article");
+  message.className = "lesson";
+
   const title = document.createElement("h2");
-  title.textContent = "Materials being prepared";
+  title.textContent = "Curriculum file not found";
+
   const text = document.createElement("p");
   text.textContent =
-    "Starter notes for this subject are not available yet. Please check your textbook while the learning materials are prepared.";
-  card.append(title,text);
-  lessonList.appendChild(card);
+    "Please check that curriculum.js is saved in the same folder as study-material.html.";
+
+  message.append(title,text);
+  lessonList.appendChild(message);
 }
 </script>
 
