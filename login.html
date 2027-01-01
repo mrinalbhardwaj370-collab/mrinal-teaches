@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | MrinalVerse</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #10051f, #32105b, #10051f);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 440px;
+  padding: 35px 28px;
+  border: 1px solid #a77bff55;
+  border-radius: 22px;
+  background: #1c1030ee;
+  box-shadow: 0 0 35px #8b45ff33;
+  text-align: center;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+  color: #c69aff;
+  margin-bottom: 10px;
+}
+
+.tagline {
+  color: #c8b8dc;
+  margin-bottom: 28px;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: 1px solid #75549b;
+  border-radius: 10px;
+  background: #281a3b;
+  color: white;
+  font-size: 15px;
+}
+
+input::placeholder {
+  color: #c1b1d3;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #8b45ed, #c06cff);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.guest {
+  background: linear-gradient(90deg, #087c83, #20a6a0);
+}
+
+.switch {
+  background: transparent;
+  border: 1px solid #a77bff;
+  margin-top: 10px;
+}
+
+.message {
+  margin-top: 15px;
+  color: #e3d2ff;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  margin-top: 25px;
+  color: #a99ab9;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">MrinalVerse</div>
+  <p class="tagline">Learn. Explore. Achieve.</p>
+
+  <section id="loginSection">
+    <h2>Welcome Back!</h2>
+
+    <form id="loginForm">
+      <input
+        type="email"
+        id="loginEmail"
+        placeholder="Email address"
+        autocomplete="email"
+        required
+      >
+
+      <input
+        type="password"
+        id="loginPassword"
+        placeholder="Password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit" id="loginButton">Login</button>
+    </form>
+
+    <button class="switch" type="button" id="showSignup">
+      Create a Student Account
+    </button>
+  </section>
+
+  <section id="signupSection" class="hidden">
+    <h2>Create Account</h2>
+
+    <form id="signupForm">
+      <input
+        type="text"
+        id="studentName"
+        placeholder="Your name"
+        autocomplete="name"
+        required
+      >
+
+      <select id="studentClass" required>
+        <option value="">Select your class</option>
+        <option value="1">Class 1</option>
+        <option value="2">Class 2</option>
+        <option value="3">Class 3</option>
+        <option value="4">Class 4</option>
+        <option value="5">Class 5</option>
+      </select>
+
+      <input
+        type="email"
+        id="signupEmail"
+        placeholder="Email address"
+        autocomplete="email"
+        required
+      >
+
+      <input
+        type="password"
+        id="signupPassword"
+        placeholder="Create password (at least 8 characters)"
+        minlength="8"
+        autocomplete="new-password"
+        required
+      >
+
+      <button type="submit" id="signupButton">
+        Create Account
+      </button>
+    </form>
+
+    <button class="switch" type="button" id="showLogin">
+      Already have an account? Login
+    </button>
+  </section>
+
+  <hr style="border-color:#60447d;margin:25px 0;">
+
+  <button class="guest" type="button" id="guestButton">
+    Continue as Guest →
+  </button>
+
+  <p class="message" id="message" role="status" aria-live="polite"></p>
+
+  <p class="footer">
+    Welcome to MrinalVerse — your learning journey starts here.
+  </p>
+
+</div>
+
+<script>
+const SUPABASE_URL = "https://fapjevsuqqxugpiupfpm.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ujX_ZRfNObEmF-swRsX43g";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const signupSection = document.getElementById("signupSection");
+const message = document.getElementById("message");
+
+function showMessage(text) {
+  message.textContent = text;
+}
+
+function setLoading(button, loading, text) {
+  button.disabled = loading;
+  button.textContent = loading ? "Please wait..." : text;
+}
+
+document.getElementById("showSignup").addEventListener("click", () => {
+  loginSection.classList.add("hidden");
+  signupSection.classList.remove("hidden");
+  showMessage("");
+});
+
+document.getElementById("showLogin").addEventListener("click", () => {
+  signupSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  showMessage("");
+});
+
+document.getElementById("guestButton").addEventListener("click", () => {
+  window.location.href = "index.html";
+});
+
+document.getElementById("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  setLoading(button, true, "Login");
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  setLoading(button, false, "Login");
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  showMessage("Login successful! Opening MrinalVerse...");
+
+  window.location.href = "index.html";
+});
+
+document.getElementById("signupForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("signupButton");
+  setLoading(button, true, "Create Account");
+
+  const name = document.getElementById("studentName").value.trim();
+  const classLevel = Number(document.getElementById("studentClass").value);
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: "https://mrinalbhardwaj370-collab.github.io/mrinal-teaches/",
+      data: {
+        display_name: name,
+        class_level: classLevel
+      }
+    }
+  });
+
+  setLoading(button, false, "Create Account");
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  if (data.session) {
+    showMessage("Account created! Opening MrinalVerse...");
+    window.location.href = "index.html";
+  } else {
+    showMessage(
+      "Account created! Please check your email for a confirmation link. Confirm your email before logging in."
+    );
+  }
+});
+
+// Check whether a student is already signed in.
+async function checkSession() {
+  const { data } = await supabaseClient.auth.getSession();
+
+  if (data.session) {
+    showMessage("You're already logged in. Opening MrinalVerse...");
+    window.location.href = "index.html";
+  }
+}
+
+checkSession();
+</script>
+
+</body>
+</html>
