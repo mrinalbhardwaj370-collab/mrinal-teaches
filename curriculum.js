@@ -1,633 +1,760 @@
-/* =========================================================
-   MRINALVERSE — COMPLETE CURRICULUM ENGINE
-   Classes 1–5 | English + Hindi
-   All listed subjects | Original supplementary lessons
-   Compatible with study-material.html
-========================================================= */
+/*
+  MRINALVERSE - COMPLETE CURRICULUM
+  Classes 1 to 5
+  18 subject books | 243 chapter entries
 
-window.CURRICULUM_DETAILS = {
-  academicYear: "2025-26",
-  board: "NCERT / CBSE aligned",
-  languages: ["English", "Hindi"]
-};
+  Replace the complete contents of curriculum.js with this file.
+*/
 
-const BOOKS = {
-  "1": [
-    { subject: "English", book: "Mridang", code: "aemr1", count: 9 },
-    { subject: "Mathematics", book: "Joyful Mathematics", code: "aejm1", count: 13 },
-    { subject: "Hindi", book: "Sarangi", code: "ahsr1", count: 19 }
-  ],
-  "2": [
-    { subject: "Mathematics", book: "Joyful Mathematics", code: "bejm1", count: 11 },
-    { subject: "Hindi", book: "Sarangi", code: "bhsr1", count: 26 },
-    { subject: "English", book: "Mridang", code: "bemr1", count: 13 }
-  ],
-  "3": [
-    { subject: "Mathematics", book: "Maths Mela", code: "cemm1", count: 14 },
-    { subject: "English", book: "Santoor", code: "cesa1", count: 12 },
-    { subject: "Hindi", book: "Veena", code: "chve1", count: 18 },
-    { subject: "Environmental Studies", book: "Our Wondrous World", code: "ceev1", count: 12 }
-  ],
-  "4": [
-    { subject: "Mathematics", book: "Maths Mela", code: "demm1", count: 14 },
-    { subject: "Hindi", book: "Veena", code: "dhve1", count: 13 },
-    { subject: "English", book: "Santoor", code: "desa1", count: 12 },
-    { subject: "Environmental Studies", book: "Our Wondrous World", code: "deev1", count: 10 }
-  ],
-  "5": [
-    { subject: "Mathematics", book: "Maths Mela", code: "eemm1", count: 15 },
-    { subject: "Hindi", book: "Veena", code: "ehve1", count: 12 },
-    { subject: "English", book: "Santoor", code: "eesa1", count: 10 },
-    { subject: "Environmental Studies", book: "Our Wondrous World", code: "eeev1", count: 10 }
-  ]
-};
+(function () {
+  "use strict";
 
-window.CURRICULUM_BOOKS = BOOKS;
+  const BOOKS = [
+    { class: 1, subject: "English", title: "Mridang", code: "aemr1", count: 9 },
+    { class: 1, subject: "Mathematics", title: "Joyful Mathematics", code: "aejm1", count: 13 },
+    { class: 1, subject: "Hindi", title: "Sarangi", code: "ahsr1", count: 19 },
 
-/* ---------------------------------------------------------
-   CHAPTER TOPICS
-   Original topic names, not copied textbook chapters.
---------------------------------------------------------- */
+    { class: 2, subject: "Mathematics", title: "Joyful Mathematics", code: "bejm1", count: 11 },
+    { class: 2, subject: "Hindi", title: "Sarangi", code: "bhsr1", count: 26 },
+    { class: 2, subject: "English", title: "Mridang", code: "bemr1", count: 13 },
 
-const TOPICS = {
-  "1": {
+    { class: 3, subject: "Mathematics", title: "Maths Mela", code: "cemm1", count: 14 },
+    { class: 3, subject: "English", title: "Santoor", code: "cesa1", count: 12 },
+    { class: 3, subject: "Hindi", title: "Veena", code: "chve1", count: 18 },
+    { class: 3, subject: "Environmental Studies", title: "Our Wondrous World", code: "ceev1", count: 12 },
+
+    { class: 4, subject: "Mathematics", title: "Maths Mela", code: "demm1", count: 14 },
+    { class: 4, subject: "Hindi", title: "Veena", code: "dhve1", count: 13 },
+    { class: 4, subject: "English", title: "Santoor", code: "desa1", count: 12 },
+    { class: 4, subject: "Environmental Studies", title: "Our Wondrous World", code: "deev1", count: 10 },
+
+    { class: 5, subject: "Mathematics", title: "Maths Mela", code: "eemm1", count: 15 },
+    { class: 5, subject: "Hindi", title: "Veena", code: "ehve1", count: 12 },
+    { class: 5, subject: "English", title: "Santoor", code: "eesa1", count: 10 },
+    { class: 5, subject: "Environmental Studies", title: "Our Wondrous World", code: "eeev1", count: 10 }
+  ];
+
+  const TOPICS = {
     English: [
-      "My Body and My Hands", "Greetings and Good Manners",
-      "Pictures Around Us", "People Who Help Us",
-      "A Day on the Farm", "Naming Words",
-      "Food We Eat", "Weather and Seasons", "Colours Around Us"
+      "Words and Their Meanings",
+      "Reading and Understanding",
+      "People Around Us",
+      "Nature and Our Environment",
+      "Stories and Imagination",
+      "Poems and Rhymes",
+      "Everyday Conversations",
+      "Describing Things",
+      "Learning Through Pictures",
+      "Good Habits and Values",
+      "Writing Simple Sentences",
+      "Language and Communication",
+      "Thinking and Expressing Ideas"
     ],
-    Mathematics: [
-      "Numbers Around Us", "Counting Objects", "Numbers 1 to 10",
-      "Numbers 11 to 20", "Before, After and Between",
-      "Comparing Numbers", "Addition", "Subtraction",
-      "Shapes Around Us", "Patterns", "Sorting Objects",
-      "Length and Height", "Time and Daily Activities"
-    ],
-    Hindi: [
-      "स्वर", "व्यंजन", "वर्ण पहचान", "दो अक्षर वाले शब्द",
-      "तीन अक्षर वाले शब्द", "मात्राओं का परिचय", "आ की मात्रा",
-      "इ की मात्रा", "ई की मात्रा", "उ की मात्रा", "ऊ की मात्रा",
-      "ए की मात्रा", "ऐ की मात्रा", "ओ की मात्रा", "औ की मात्रा",
-      "शब्द बनाना", "सरल वाक्य", "चित्र देखकर बोलना", "छोटी कहानी"
-    ]
-  },
 
-  "2": {
-    English: [
-      "My Family", "My School", "Naming Words", "Action Words",
-      "Describing Words", "One and Many", "Pronouns",
-      "Making Sentences", "Reading a Story", "Writing Sentences",
-      "Opposite Words", "Position Words", "Picture Description"
-    ],
-    Mathematics: [
-      "Numbers up to 100", "Place Value", "Comparing Numbers",
-      "Addition", "Subtraction", "Multiplication as Groups",
-      "Division as Sharing", "Shapes", "Patterns",
-      "Measurement", "Time", "Money"
-    ],
     Hindi: [
-      "वर्णमाला", "स्वर और व्यंजन", "मात्राओं की पहचान",
-      "आ की मात्रा", "इ और ई की मात्रा", "उ और ऊ की मात्रा",
-      "ए और ऐ की मात्रा", "ओ और औ की मात्रा", "अनुस्वार",
-      "अनुनासिक", "संयुक्त अक्षर", "शब्द निर्माण",
-      "संज्ञा का परिचय", "सर्वनाम का परिचय", "क्रिया शब्द",
-      "विशेषण शब्द", "वचन", "लिंग", "विलोम शब्द",
-      "समान अर्थ वाले शब्द", "वाक्य रचना", "चित्र वर्णन",
-      "कहानी पढ़ना", "कविता पढ़ना", "अनुच्छेद लेखन", "पुनरावृत्ति"
-    ]
-  },
+      "भाषा और शब्द",
+      "आओ पढ़ना सीखें",
+      "हमारा परिवार",
+      "प्रकृति की सुंदरता",
+      "कहानी की दुनिया",
+      "कविता और लय",
+      "अच्छी आदतें",
+      "मित्रता और सहयोग",
+      "रंग और चित्र",
+      "जीवन के अनुभव",
+      "वाक्य बनाना",
+      "आस-पास की दुनिया",
+      "कल्पना और रचनात्मकता"
+    ],
 
-  "3": {
-    English: [
-      "People and Relationships", "Our Wonderful World",
-      "Naming and Describing Words", "Action Words",
-      "Pronouns and Sentences", "Reading for Meaning",
-      "Stories and Characters", "Poems and Rhymes",
-      "Punctuation", "Word Building", "Picture Composition",
-      "Creative Writing"
-    ],
     Mathematics: [
-      "Numbers and Place Value", "Addition Strategies",
-      "Subtraction Strategies", "Multiplication",
-      "Division and Equal Sharing", "Fractions",
-      "Shapes and Patterns", "Lines and Designs",
-      "Length and Measurement", "Weight and Capacity",
-      "Time and Calendar", "Money", "Data Handling",
-      "Mathematics in Daily Life"
+      "Numbers Around Us",
+      "Counting and Number Names",
+      "Addition in Daily Life",
+      "Subtraction and Comparison",
+      "Shapes Around Us",
+      "Patterns and Sequences",
+      "Measurement and Length",
+      "Time and Daily Activities",
+      "Money and Shopping",
+      "Multiplication Basics",
+      "Division and Sharing",
+      "Fractions and Equal Parts",
+      "Data and Information",
+      "Mathematical Thinking",
+      "Problem Solving"
     ],
-    Hindi: [
-      "वर्ण और मात्राएँ", "शब्द और वाक्य", "संज्ञा",
-      "सर्वनाम", "क्रिया", "विशेषण", "लिंग",
-      "वचन", "पर्यायवाची शब्द", "विलोम शब्द",
-      "अनेक शब्दों के लिए एक शब्द", "मुहावरों का परिचय",
-      "विराम चिह्न", "कहानी लेखन", "चित्र वर्णन",
-      "पत्र लेखन", "कविता की समझ", "अनुच्छेद लेखन"
-    ],
+
     "Environmental Studies": [
-      "My Family and Community", "Food and Nutrition",
-      "Water in Our Lives", "Plants Around Us",
-      "Animals and Their Homes", "Our Body and Health",
-      "Houses and Shelter", "Travel and Transport",
-      "Work Around Us", "Air and Weather",
-      "Keeping Our Surroundings Clean", "Caring for Nature"
+      "My Family and Community",
+      "Plants Around Us",
+      "Animals and Their Homes",
+      "Food and Nutrition",
+      "Water and Its Importance",
+      "Air and Weather",
+      "Our Body and Health",
+      "Homes and Shelter",
+      "Travel and Transport",
+      "People Who Help Us",
+      "Our Earth and Environment",
+      "Care for Nature"
     ]
-  },
-
-  "4": {
-    English: [
-      "Understanding Stories", "People and Places",
-      "Nouns and Pronouns", "Verbs and Tenses",
-      "Adjectives and Adverbs", "Sentence Building",
-      "Reading Comprehension", "Poetry and Imagination",
-      "Punctuation and Grammar", "Paragraph Writing",
-      "Letter Writing", "Creative Expression"
-    ],
-    Mathematics: [
-      "Large Numbers", "Place Value and Comparison",
-      "Addition and Subtraction", "Multiplication",
-      "Division", "Fractions", "Patterns",
-      "Geometry and Shapes", "Angles and Lines",
-      "Measurement", "Perimeter", "Time",
-      "Money and Data", "Mathematical Reasoning"
-    ],
-    Hindi: [
-      "भाषा और व्याकरण", "संज्ञा और उसके भेद",
-      "सर्वनाम", "विशेषण", "क्रिया और काल",
-      "लिंग और वचन", "पर्यायवाची शब्द", "विलोम शब्द",
-      "मुहावरे", "विराम चिह्न", "अनुच्छेद लेखन",
-      "पत्र लेखन", "कहानी लेखन"
-    ],
-    "Environmental Studies": [
-      "Living and Non-living Things", "Food and Farming",
-      "Water and Its Uses", "Plants and Their Parts",
-      "Animals and Habitats", "Human Body and Health",
-      "Homes and Materials", "Transport and Communication",
-      "Our Environment", "Community and Cooperation"
-    ]
-  },
-
-  "5": {
-    English: [
-      "Reading and Understanding", "Stories and Messages",
-      "Parts of Speech", "Tenses",
-      "Sentence Structure", "Vocabulary Development",
-      "Poetry and Appreciation", "Paragraph Writing",
-      "Letter and Message Writing", "Creative Composition"
-    ],
-    Mathematics: [
-      "Numbers and Numeration", "Operations with Large Numbers",
-      "Factors and Multiples", "Fractions",
-      "Decimals", "Patterns and Sequences",
-      "Shapes and Geometry", "Angles",
-      "Measurement and Conversion", "Perimeter and Area",
-      "Time and Distance", "Money and Bills",
-      "Data Handling", "Logical Reasoning", "Mathematics in Life"
-    ],
-    Hindi: [
-      "भाषा और व्याकरण", "संज्ञा", "सर्वनाम", "विशेषण",
-      "क्रिया और काल", "लिंग और वचन", "कारक का परिचय",
-      "पर्यायवाची और विलोम", "मुहावरे और लोकोक्तियाँ",
-      "पत्र और अनुच्छेद लेखन", "कहानी लेखन", "अपठित गद्यांश"
-    ],
-    "Environmental Studies": [
-      "Our Natural Environment", "Plants and Their Importance",
-      "Animals and Adaptations", "Food and Health",
-      "Water Resources", "Air and Weather",
-      "Our Earth and Its Resources", "People and Communities",
-      "Travel and Communication", "Environmental Protection"
-    ]
-  }
-};
-
-/* ---------------------------------------------------------
-   BILINGUAL CONTENT BUILDER
---------------------------------------------------------- */
-
-const SUBJECT_INTRO = {
-  English: {
-    en: "English helps us communicate, read, write and understand ideas. In this lesson, we explore the topic through examples and activities.",
-    hi: "अंग्रेज़ी हमें बातचीत करने, पढ़ने, लिखने और विचार समझने में मदद करती है। इस पाठ में हम उदाहरणों और गतिविधियों के माध्यम से विषय सीखेंगे।"
-  },
-  Hindi: {
-    en: "Hindi helps us communicate through words, sentences, stories and poems. We practise reading, writing and expressing ideas.",
-    hi: "हिंदी शब्दों, वाक्यों, कहानियों और कविताओं के माध्यम से संवाद करना सिखाती है। हम पढ़ने, लिखने और विचार व्यक्त करने का अभ्यास करते हैं।"
-  },
-  Mathematics: {
-    en: "Mathematics helps us understand numbers, patterns, shapes and measurements. We use mathematical thinking to solve everyday problems.",
-    hi: "गणित हमें संख्याएँ, पैटर्न, आकृतियाँ और माप समझने में मदद करता है। हम रोज़मर्रा की समस्याएँ हल करने के लिए गणितीय सोच का उपयोग करते हैं।"
-  },
-  "Environmental Studies": {
-    en: "Environmental Studies helps us understand people, plants, animals and the world around us. Observation and questions help us learn.",
-    hi: "पर्यावरण अध्ययन हमें लोगों, पौधों, जानवरों और अपने आसपास की दुनिया को समझने में मदद करता है। अवलोकन और प्रश्न पूछने से हम सीखते हैं।"
-  }
-};
-
-function makeLesson(classNumber, subject, topic, index) {
-  const grade = Number(classNumber);
-  const intro = SUBJECT_INTRO[subject];
-
-  const gradeDescription = [
-    "",
-    "simple ideas and familiar examples",
-    "simple explanations and everyday examples",
-    "clear concepts and practical examples",
-    "connected ideas and problem-solving",
-    "deeper understanding and independent thinking"
-  ][grade];
-
-  let explanationEnglish = "";
-  let explanationHindi = "";
-  let examples = [];
-  let examplesHindi = [];
-  let activities = [];
-  let activitiesHindi = [];
-  let questions = [];
-  let questionsHindi = [];
-  let answers = [];
-  let answersHindi = [];
-  let revision = [];
-  let revisionHindi = [];
-
-  if (subject === "Mathematics") {
-    explanationEnglish =
-      topic + " is an important part of mathematics. We can understand it by observing objects, identifying patterns and solving problems. Start with small examples, explain each step and check whether the answer makes sense. As you practise, try to solve similar problems independently.";
-
-    explanationHindi =
-      topic + " गणित का एक महत्वपूर्ण भाग है। वस्तुओं का अवलोकन करके, पैटर्न पहचानकर और प्रश्न हल करके इसे समझा जा सकता है। छोटे उदाहरणों से शुरुआत करें, हर चरण को समझें और उत्तर की जाँच करें। अभ्यास से आप इसी प्रकार के प्रश्न स्वयं हल कर पाएँगे।";
-
-    examples = [
-      "Observe and identify an example of " + topic + " around you.",
-      "Draw a picture to explain " + topic + ".",
-      "Create your own small problem based on " + topic + ".",
-      "Explain the steps used to find your answer."
-    ];
-
-    examplesHindi = [
-      "अपने आसपास " + topic + " का एक उदाहरण खोजिए।",
-      topic + " को समझाने के लिए चित्र बनाइए।",
-      topic + " पर अपना एक छोटा प्रश्न बनाइए।",
-      "उत्तर निकालने के चरण समझाइए।"
-    ];
-
-    activities = [
-      "Use household objects to explore " + topic + ".",
-      "Draw or write two examples.",
-      "Make a small practice question and solve it.",
-      "Explain your method to a classmate."
-    ];
-
-    activitiesHindi = [
-      "घर की वस्तुओं से " + topic + " को समझिए।",
-      "दो उदाहरण बनाइए या लिखिए।",
-      "एक छोटा अभ्यास प्रश्न बनाकर हल कीजिए।",
-      "अपना तरीका किसी सहपाठी को समझाइए।"
-    ];
-
-    questions = [
-      "What does " + topic + " mean?",
-      "Where can you use " + topic + " in daily life?",
-      "Create one example related to " + topic + ".",
-      "How can you check your answer?"
-    ];
-
-    questionsHindi = [
-      topic + " का क्या अर्थ है?",
-      दैनिक जीवन में " + topic + " का उपयोग कहाँ हो सकता है?",
-      topic + " से जुड़ा एक उदाहरण बनाइए।",
-      आप अपने उत्तर की जाँच कैसे करेंगे?"
-    ];
-
-    answers = [
-      "It is a mathematical idea that can be explored using examples.",
-      "It can be used when counting, comparing or solving everyday problems.",
-      "Answers will vary. Students should show their own example.",
-      "Repeat the steps or use another method to check."
-    ];
-
-    answersHindi = [
-      "यह गणितीय विचार है जिसे उदाहरणों से समझा जा सकता है।",
-      "इसका उपयोग गिनने, तुलना करने या दैनिक समस्याएँ हल करने में हो सकता है।",
-      "उत्तर अलग-अलग हो सकते हैं। विद्यार्थी अपना उदाहरण दें।",
-      "चरण दोहराकर या दूसरी विधि से उत्तर जाँच सकते हैं।"
-    ];
-
-    revision = [
-      topic + " is the main idea of this lesson.",
-      "Use examples and diagrams to understand the concept.",
-      "Practise questions and check each answer."
-    ];
-
-    revisionHindi = [
-      topic + " इस पाठ का मुख्य विचार है।",
-      "विषय समझने के लिए उदाहरण और चित्र उपयोग करें।",
-      "प्रश्नों का अभ्यास करें और हर उत्तर जाँचें।"
-    ];
-  }
-
-  else if (subject === "Environmental Studies") {
-    explanationEnglish =
-      topic + " is connected to the world around us. We can learn about it by observing our surroundings, asking questions and discussing what we notice. People, plants, animals and natural resources are connected in many ways. We should understand these connections and act responsibly.";
-
-    explanationHindi =
-      topic + " का संबंध हमारे आसपास की दुनिया से है। हम अपने परिवेश का अवलोकन करके, प्रश्न पूछकर और अपने अनुभवों पर चर्चा करके इसके बारे में सीख सकते हैं। मनुष्य, पौधे, जानवर और प्राकृतिक संसाधन अनेक तरीकों से एक-दूसरे से जुड़े हैं। हमें इन संबंधों को समझकर जिम्मेदारी से काम करना चाहिए।";
-
-    examples = [
-      "Observe an example of " + topic + " in your neighbourhood.",
-      "Describe how it affects people or nature.",
-      "Draw a picture related to " + topic + ".",
-      "Suggest one way to care for your surroundings."
-    ];
-
-    examplesHindi = [
-      "अपने आसपास " + topic + " का एक उदाहरण देखिए।",
-      "बताइए कि इसका लोगों या प्रकृति पर क्या प्रभाव पड़ता है।",
-      topic + " से जुड़ा चित्र बनाइए।",
-      "अपने परिवेश की देखभाल का एक तरीका बताइए।"
-    ];
-
-    activities = [
-      "Observe something related to " + topic + ".",
-      "Write three things you notice.",
-      "Discuss your observations with your family.",
-      "Make a drawing or simple information chart."
-    ];
-
-    activitiesHindi = [
-      topic + " से जुड़ी किसी चीज़ का अवलोकन कीजिए।",
-      "अपनी तीन टिप्पणियाँ लिखिए।",
-      "अपने अवलोकन पर परिवार के साथ चर्चा कीजिए।",
-      "चित्र या सरल जानकारी चार्ट बनाइए।"
-    ];
-
-    questions = [
-      "What do you understand by " + topic + "?",
-      "Give one example related to this topic.",
-      "How is this topic connected to our daily lives?",
-      "How can we behave responsibly?"
-    ];
-
-    questionsHindi = [
-      topic + " से आप क्या समझते हैं?",
-      "इस विषय से जुड़ा एक उदाहरण दीजिए।",
-      "इस विषय का हमारे दैनिक जीवन से क्या संबंध है?",
-      "हम जिम्मेदारी से कैसे व्यवहार कर सकते हैं?"
-    ];
-
-    answers = [
-      "It is a part of the world and environment around us.",
-      "Answers may vary according to the student's observations.",
-      "It can affect the way people, plants and animals live.",
-      "We can observe carefully, avoid waste and care for living things."
-    ];
-
-    answersHindi = [
-      "यह हमारे आसपास की दुनिया और पर्यावरण का एक हिस्सा है।",
-      "विद्यार्थी के अवलोकन के अनुसार उत्तर अलग-अलग हो सकते हैं।",
-      "यह लोगों, पौधों और जानवरों के जीवन को प्रभावित कर सकता है।",
-      "हम ध्यान से अवलोकन करके, बर्बादी रोककर और जीवों की देखभाल करके जिम्मेदार बन सकते हैं।"
-    ];
-
-    revision = [
-      topic + " is connected to our surroundings.",
-      "Observation helps us understand our environment.",
-      "Responsible actions help protect our world."
-    ];
-
-    revisionHindi = [
-      topic + " का संबंध हमारे परिवेश से है।",
-      "अवलोकन से पर्यावरण को समझने में मदद मिलती है।",
-      "जिम्मेदार कार्य हमारी दुनिया की रक्षा करते हैं।"
-    ];
-  }
-
-  else if (subject === "Hindi") {
-    explanationEnglish =
-      "In this lesson, we explore " + topic + ". Read each word carefully, notice how language is used and practise speaking and writing. Make your own sentences and use familiar examples to understand the idea.";
-
-    explanationHindi =
-      "इस पाठ में हम " + topic + " सीखेंगे। प्रत्येक शब्द को ध्यान से पढ़िए, भाषा के प्रयोग को समझिए और बोलने तथा लिखने का अभ्यास कीजिए। अपने वाक्य बनाइए और परिचित उदाहरणों से विषय को समझिए।";
-
-    examples = [
-      "Read the topic name aloud.",
-      "Use a word related to " + topic + " in a sentence.",
-      "Find an example in a story or conversation.",
-      "Write a short sentence using your new learning."
-    ];
-
-    examplesHindi = [
-      "विषय का नाम ज़ोर से पढ़िए।",
-      topic + " से जुड़ा शब्द लेकर वाक्य बनाइए।",
-      "कहानी या बातचीत में इसका उदाहरण खोजिए।",
-      "सीखी हुई बात का उपयोग करके छोटा वाक्य लिखिए।"
-    ];
-
-    activities = [
-      "Write five words connected to " + topic + ".",
-      "Read your sentences aloud.",
-      "Make a small word collection.",
-      "Tell a short story using some of your words."
-    ];
-
-    activitiesHindi = [
-      topic + " से जुड़े पाँच शब्द लिखिए।",
-      "अपने वाक्यों को ज़ोर से पढ़िए।",
-      "शब्दों का छोटा संग्रह बनाइए।",
-      "कुछ शब्दों का उपयोग करके छोटी कहानी सुनाइए।"
-    ];
-
-    questions = [
-      topic + " से आप क्या समझते हैं?",
-      "इस विषय से जुड़े दो शब्द लिखिए।",
-      "इस विषय का उपयोग करके एक वाक्य बनाइए।"
-    ];
-
-    questionsHindi = questions.slice();
-
-    answers = [
-      "उत्तर विषय की समझ और विद्यार्थी के उदाहरण पर निर्भर करेगा।",
-      "विद्यार्थी विषय से जुड़े दो सही शब्द लिखें।",
-      "विद्यार्थी विषय के अनुसार अर्थपूर्ण वाक्य बनाएँ।"
-    ];
-
-    answersHindi = answers.slice();
-
-    revision = [
-      topic + " इस पाठ का मुख्य विषय है।",
-      "नए शब्दों को पढ़ने और लिखने का अभ्यास करें।",
-      "अपने शब्दों से अर्थपूर्ण वाक्य बनाएँ।"
-    ];
-
-    revisionHindi = revision.slice();
-  }
-
-  else {
-    explanationEnglish =
-      "In this lesson, we explore " + topic + ". Read carefully and notice how words, sentences and ideas work together. Use examples from your home, school and surroundings. Practise reading, speaking and writing to develop confidence.";
-
-    explanationHindi =
-      "इस पाठ में हम " + topic + " के बारे में सीखेंगे। ध्यान से पढ़िए और समझिए कि शब्द, वाक्य और विचार किस प्रकार एक-दूसरे से जुड़े हैं। घर, विद्यालय और आसपास के उदाहरणों का उपयोग कीजिए। आत्मविश्वास बढ़ाने के लिए पढ़ने, बोलने और लिखने का अभ्यास कीजिए।";
-
-    examples = [
-      "Find an example of " + topic + " in everyday life.",
-      "Make a simple sentence about the topic.",
-      "Describe what you observe.",
-      "Write one new thing you learned."
-    ];
-
-    examplesHindi = [
-      "दैनिक जीवन में " + topic + " का उदाहरण खोजिए।",
-      "विषय पर एक सरल वाक्य बनाइए।",
-      "आप जो देखते हैं उसका वर्णन कीजिए।",
-      "सीखी हुई एक नई बात लिखिए।"
-    ];
-
-    activities = [
-      "Read a short passage about " + topic + ".",
-      "Write three important words.",
-      "Draw a picture connected to the topic.",
-      "Explain the topic to a family member."
-    ];
-
-    activitiesHindi = [
-      topic + " के बारे में छोटा अनुच्छेद पढ़िए।",
-      "तीन महत्वपूर्ण शब्द लिखिए।",
-      "विषय से जुड़ा चित्र बनाइए।",
-      "परिवार के किसी सदस्य को विषय समझाइए।"
-    ];
-
-    questions = [
-      "What is the main idea of " + topic + "?",
-      "Write two words connected to the topic.",
-      "Make one sentence about what you learned."
-    ];
-
-    questionsHindi = [
-      topic + " का मुख्य विचार क्या है?",
-      "विषय से जुड़े दो शब्द लिखिए।",
-      "सीखी हुई बात पर एक वाक्य बनाइए।"
-    ];
-
-    answers = [
-      "Answers should explain the main idea in the student's own words.",
-      "Answers may vary.",
-      "Answers may vary."
-    ];
-
-    answersHindi = [
-      "उत्तर में विद्यार्थी अपने शब्दों में मुख्य विचार समझाएँ।",
-      "उत्तर अलग-अलग हो सकते हैं।",
-      "उत्तर अलग-अलग हो सकते हैं।"
-    ];
-
-    revision = [
-      topic + " is the main focus of this lesson.",
-      "Use examples to explain what you have learned.",
-      "Practise and review important ideas."
-    ];
-
-    revisionHindi = [
-      topic + " इस पाठ का मुख्य विषय है।",
-      "सीखी हुई बात समझाने के लिए उदाहरण दें।",
-      "महत्वपूर्ण विचारों का अभ्यास और पुनरावलोकन करें।"
-    ];
-  }
-
-  const storyEnglish =
-    "Imagine a learner exploring " + topic +
-    ". The learner observes examples, asks questions, discusses ideas and tries a small activity. By practising step by step, the learner understands the topic and discovers how it can be useful in everyday life.";
-
-  const storyHindi =
-    topic + " को सीखते हुए एक विद्यार्थी की कल्पना कीजिए। वह उदाहरण देखता है, प्रश्न पूछता है, विचारों पर चर्चा करता है और एक छोटी गतिविधि करता है। धीरे-धीरे अभ्यास करके वह विषय को समझता है और जानता है कि इसका उपयोग दैनिक जीवन में कैसे हो सकता है।";
-
-  return {
-    number: index + 1,
-    title: "Chapter " + (index + 1) + ": " + topic,
-
-    introduction: intro.en,
-    introductionHindi: intro.hi,
-
-    story: storyEnglish,
-    storyHindi: storyHindi,
-
-    explanationEnglish,
-    explanationHindi,
-
-    examples,
-    examplesHindi,
-
-    activities,
-    activitiesHindi,
-
-    practiceQuestions: questions,
-    practiceQuestionsHindi: questionsHindi,
-
-    answers,
-    answersHindi,
-
-    revisionNotes: revision,
-    revisionNotesHindi: revisionHindi
   };
-}
 
-/* ---------------------------------------------------------
-   CREATE ALL CHAPTERS
---------------------------------------------------------- */
+  const HINDI_SUBJECT_NAMES = {
+    English: "अंग्रेज़ी",
+    Hindi: "हिंदी",
+    Mathematics: "गणित",
+    "Environmental Studies": "पर्यावरण अध्ययन"
+  };
 
-window.CURRICULUM = {};
+  const INTRODUCTIONS = {
+    English: "Language helps us share our thoughts, understand other people and discover the world through reading, speaking and writing.",
+    Hindi: "भाषा हमें अपने विचार व्यक्त करने, दूसरों को समझने तथा पढ़ने और लिखने के माध्यम से नई बातें सीखने में सहायता करती है।",
+    Mathematics: "Mathematics helps us understand numbers, shapes, patterns and measurements. We use mathematical thinking in many everyday situations.",
+    "Environmental Studies": "Environmental Studies helps us understand ourselves, our families, our surroundings, nature and the responsibilities we share."
+  };
 
-Object.keys(BOOKS).forEach(classNumber => {
-  window.CURRICULUM[classNumber] = {};
+  function escapeText(value) {
+    return String(value);
+  }
 
-  BOOKS[classNumber].forEach(book => {
-    const topicList = TOPICS[classNumber][book.subject] || [];
+  function makeLesson(classNumber, subject, topic, index) {
+    const chapterNumber = index + 1;
+    const level = classNumber;
+    const isEnglish = subject === "English";
+    const isHindi = subject === "Hindi";
+    const isMath = subject === "Mathematics";
+    const isEVS = subject === "Environmental Studies";
 
-    window.CURRICULUM[classNumber][book.subject] = [];
+    const title = "Chapter " + chapterNumber + ": " + topic;
+
+    let introduction = "";
+    let introductionHindi = "";
+    let story = "";
+    let storyHindi = "";
+    let explanationEnglish = "";
+    let explanationHindi = "";
+    let examples = [];
+    let examplesHindi = [];
+    let activities = [];
+    let activitiesHindi = [];
+    let practiceQuestions = [];
+    let practiceQuestionsHindi = [];
+    let answers = [];
+    let answersHindi = [];
+    let revisionNotes = [];
+    let revisionNotesHindi = [];
+    let learningObjectives = [];
+    let learningObjectivesHindi = [];
+    let keyPoints = [];
+    let keyPointsHindi = [];
+    let challengeQuestions = [];
+    let challengeQuestionsHindi = [];
+    let homework = [];
+    let homeworkHindi = [];
+
+    if (isEnglish) {
+      introduction =
+        "Welcome to this chapter about " + topic + ". " +
+        "In Class " + level + ", we will develop our English language skills " +
+        "through observation, listening, speaking, reading and writing. " +
+        "We will connect the topic with familiar situations so that learning " +
+        "becomes meaningful and enjoyable.";
+
+      introductionHindi =
+        "इस अध्याय में हम " + topic + " के बारे में सीखेंगे। " +
+        "हम नए शब्दों को समझेंगे, वाक्य पढ़ेंगे और अपने विचारों को " +
+        "सरल भाषा में व्यक्त करने का अभ्यास करेंगे।";
+
+      story =
+        "One day, a child named Aarav discovered something interesting " +
+        "while exploring the world around him. He noticed different people, " +
+        "objects and activities. Instead of simply looking at them, he began " +
+        "to describe what he saw using new English words. His teacher helped " +
+        "him form clear sentences and explain his observations. Soon, Aarav " +
+        "realised that language could help him share ideas and learn from others. " +
+        "This story reminds us that everyday experiences can become opportunities " +
+        "to improve our communication skills.";
+
+      storyHindi =
+        "एक दिन आरव ने अपने आसपास की दुनिया को ध्यान से देखा। उसने " +
+        "अलग-अलग वस्तुओं और लोगों के बारे में नए शब्द सीखने शुरू किए। " +
+        "उसकी शिक्षिका ने उसे पूरे वाक्य बोलना और लिखना सिखाया। " +
+        "धीरे-धीरे आरव अपने विचार अधिक स्पष्ट रूप से व्यक्त करने लगा।";
+
+      explanationEnglish =
+        "The topic '" + topic + "' gives us an opportunity to improve our " +
+        "understanding of English. First, read the words carefully. Try to " +
+        "understand their meanings from the sentence in which they appear. " +
+        "Next, observe how words are arranged to make meaningful sentences. " +
+        "A sentence usually communicates a complete thought. Reading aloud " +
+        "can improve pronunciation and confidence. Writing your own sentences " +
+        "helps you remember new vocabulary. At this level, focus on understanding " +
+        "meaning rather than memorising without understanding. Read a short " +
+        "passage, identify its main idea and explain it in your own words.";
+
+      explanationHindi =
+        "इस विषय को समझने के लिए सबसे पहले शब्दों को ध्यान से पढ़ें। " +
+        "उनके अर्थ को वाक्य के संदर्भ में समझने का प्रयास करें। " +
+        "इसके बाद देखें कि शब्द मिलकर अर्थपूर्ण वाक्य कैसे बनाते हैं। " +
+        "किसी छोटे अनुच्छेद को पढ़कर उसका मुख्य विचार अपने शब्दों में बताएं। " +
+        "नियमित अभ्यास से पढ़ने, बोलने और लिखने की क्षमता विकसित होती है।";
+
+      examples = [
+        "Read a sentence and identify the person, place or thing it describes.",
+        "Choose three new words and use each one in an original sentence.",
+        "Describe an object around you using two or three meaningful sentences.",
+        "Read a short paragraph and explain its main idea."
+      ];
+
+      examplesHindi = [
+        "एक वाक्य पढ़कर बताइए कि उसमें किस व्यक्ति या वस्तु का वर्णन है।",
+        "तीन नए शब्द चुनकर उनसे अपने वाक्य बनाइए।",
+        "अपने आसपास की किसी वस्तु का दो वाक्यों में वर्णन कीजिए।"
+      ];
+
+      activities = [
+        "Word collection: Write five useful words related to the topic.",
+        "Speaking practice: Explain the topic aloud in your own words.",
+        "Reading activity: Read a short passage and identify its main idea.",
+        "Creative writing: Write a small paragraph using newly learned words."
+      ];
+
+      activitiesHindi = [
+        "विषय से जुड़े पाँच नए शब्द लिखिए।",
+        "इस विषय के बारे में अपने शब्दों में बोलिए।",
+        "एक छोटा अनुच्छेद पढ़कर उसका मुख्य विचार बताइए।"
+      ];
+
+      practiceQuestions = [
+        "What is the main idea of this chapter?",
+        "Write the meanings of five important words.",
+        "Make three original sentences related to the topic.",
+        "Describe one example of this topic from everyday life.",
+        "Write a short paragraph explaining what you learned."
+      ];
+
+      practiceQuestionsHindi = [
+        "इस अध्याय का मुख्य विचार क्या है?",
+        "पाँच महत्वपूर्ण शब्दों के अर्थ लिखिए।",
+        "इस विषय से जुड़े तीन वाक्य बनाइए।",
+        "इस विषय का एक दैनिक जीवन का उदाहरण दीजिए।"
+      ];
+
+      answers = [
+        "The main idea is to understand the topic and communicate ideas clearly.",
+        "Word meanings should be explained according to their context.",
+        "Answers will vary because students create their own sentences.",
+        "Students can select a suitable example from their surroundings.",
+        "A good paragraph includes a clear beginning, connected ideas and an ending."
+      ];
+
+      answersHindi = [
+        "मुख्य विचार विषय को समझना और अपने विचार स्पष्ट रूप से व्यक्त करना है।",
+        "शब्दों के अर्थ उनके संदर्भ के अनुसार लिखे जाने चाहिए।",
+        "वाक्यों के उत्तर विद्यार्थियों के अपने विचारों पर आधारित होंगे।"
+      ];
+
+      revisionNotes = [
+        "Understand the meaning of important words.",
+        "Read sentences carefully.",
+        "Identify the main idea of a passage.",
+        "Practise speaking and writing.",
+        "Use new vocabulary in everyday communication."
+      ];
+
+      revisionNotesHindi = [
+        "महत्वपूर्ण शब्दों के अर्थ समझें।",
+        "वाक्यों को ध्यान से पढ़ें।",
+        "अनुच्छेद का मुख्य विचार पहचानें।",
+        "बोलने और लिखने का अभ्यास करें।"
+      ];
+    }
+
+    if (isHindi) {
+      introduction =
+        "इस अध्याय में हम '" + topic + "' के माध्यम से हिंदी भाषा को " +
+        "अधिक अच्छी तरह समझेंगे। हम पढ़ने, लिखने, सुनने और बोलने का अभ्यास " +
+        "करेंगे। भाषा के माध्यम से हम अपने अनुभव और विचार दूसरों तक पहुँचाते हैं।";
+
+      introductionHindi = introduction;
+
+      story =
+        "एक छोटे से गाँव में मीरा नाम की बच्ची रहती थी। उसे नई बातें जानना " +
+        "और अपनी बात सबको बताना अच्छा लगता था। एक दिन उसने अपने आसपास " +
+        "घटी एक रोचक घटना को ध्यान से देखा। उसने घर जाकर उस घटना को " +
+        "अपने शब्दों में लिखा और परिवार को सुनाया। सभी ने उसकी प्रशंसा की। " +
+        "मीरा ने समझा कि पढ़ना और लिखना हमें अपने अनुभव बाँटने में मदद करता है।";
+
+      storyHindi = story;
+
+      explanationEnglish =
+        "This chapter develops Hindi language understanding through the topic " +
+        topic + ". Read each sentence carefully and identify unfamiliar words. " +
+        "Understand the meaning of a word by looking at how it is used. " +
+        "Practise forming complete sentences. Notice the order of words and " +
+        "the way ideas are connected. Reading aloud helps with fluency, while " +
+        "writing short paragraphs develops expression. Try to explain the " +
+        "chapter in your own words rather than memorising every sentence.";
+
+      explanationHindi =
+        "इस अध्याय को समझने के लिए सबसे पहले पाठ को ध्यानपूर्वक पढ़िए। " +
+        "कठिन शब्दों को पहचानकर उनके अर्थ समझिए। फिर यह जानने का प्रयास " +
+        "कीजिए कि वाक्यों में शब्दों का प्रयोग किस प्रकार हुआ है। " +
+        "छोटे और स्पष्ट वाक्य बनाना सीखिए। पाठ का मुख्य विचार समझकर " +
+        "उसे अपने शब्दों में बताइए। नियमित पठन से भाषा का ज्ञान बढ़ता है " +
+        "और लेखन का अभ्यास विचारों को स्पष्ट बनाता है।";
+
+      examples = [
+        "Choose a word from the chapter and explain its meaning.",
+        "Make a sentence using a new word.",
+        "Describe a familiar person or place in Hindi.",
+        "Read a paragraph and identify its central idea."
+      ];
+
+      examplesHindi = [
+        "पाठ से एक शब्द चुनकर उसका अर्थ बताइए।",
+        "एक नए शब्द से वाक्य बनाइए।",
+        "किसी परिचित व्यक्ति या स्थान का वर्णन कीजिए।",
+        "एक अनुच्छेद पढ़कर उसका मुख्य विचार बताइए।"
+      ];
+
+      activities = [
+        "शब्द संग्रह: विषय से जुड़े पाँच शब्द लिखिए।",
+        "वाचन: पाठ का एक अनुच्छेद स्पष्ट आवाज़ में पढ़िए।",
+        "लेखन: विषय पर पाँच वाक्य लिखिए।",
+        "चर्चा: अपने परिवार के किसी सदस्य को अध्याय का सार सुनाइए।"
+      ];
+
+      activitiesHindi = activities;
+
+      practiceQuestions = [
+        "इस अध्याय का मुख्य विषय क्या है?",
+        "पाँच महत्वपूर्ण शब्दों के अर्थ लिखिए।",
+        "विषय से संबंधित तीन वाक्य बनाइए।",
+        "आपने इस अध्याय से क्या सीखा?",
+        "अपने शब्दों में एक छोटा अनुच्छेद लिखिए।"
+      ];
+
+      practiceQuestionsHindi = practiceQuestions;
+
+      answers = [
+        "उत्तर अध्याय के मुख्य विचार और विद्यार्थी की समझ पर आधारित होगा।",
+        "शब्दों के अर्थ उनके संदर्भ के अनुसार लिखे जाएँगे।",
+        "वाक्य विद्यार्थी स्वयं बनाएँगे।",
+        "उत्तर में अध्याय से मिली सीख बतानी चाहिए।",
+        "अनुच्छेद में विषय से जुड़े विचार क्रम से लिखने चाहिए।"
+      ];
+
+      answersHindi = answers;
+
+      revisionNotes = [
+        "पाठ को ध्यान से पढ़ें।",
+        "कठिन शब्दों के अर्थ समझें।",
+        "मुख्य विचार पहचानें।",
+        "अपने शब्दों में उत्तर लिखें।",
+        "नियमित रूप से पढ़ने और लिखने का अभ्यास करें।"
+      ];
+
+      revisionNotesHindi = revisionNotes;
+    }
+
+    if (isMath) {
+      introduction =
+        "Welcome to '" + topic + "'. Mathematics is not only about writing " +
+        "numbers; it is also about observing, comparing, reasoning and solving " +
+        "problems. In Class " + level + ", we will connect mathematical ideas " +
+        "with objects and situations that students can understand.";
+
+      introductionHindi =
+        "इस अध्याय में हम '" + topic + "' के बारे में सीखेंगे। " +
+        "गणित हमें गिनती, तुलना, माप और समस्याओं को हल करना सिखाता है। " +
+        "हम दैनिक जीवन के उदाहरणों से गणित को समझेंगे।";
+
+      story =
+        "Riya was helping her family arrange things at home. She noticed " +
+        "that counting, comparing and grouping objects made the work easier. " +
+        "She counted the books on a shelf, arranged toys into groups and " +
+        "compared the lengths of different objects. Her teacher explained " +
+        "that these everyday actions use mathematical thinking. Riya began " +
+        "to notice mathematics everywhere around her.";
+
+      storyHindi =
+        "रिया घर में सामान व्यवस्थित करने में मदद कर रही थी। उसने किताबें " +
+        "गिनीं, खिलौनों को समूहों में रखा और वस्तुओं की लंबाई की तुलना की। " +
+        "उसकी शिक्षिका ने समझाया कि ये सभी काम गणित से जुड़े हैं। " +
+        "रिया ने सीखा कि गणित हमारे दैनिक जीवन का हिस्सा है।";
+
+      explanationEnglish =
+        "The topic '" + topic + "' can be understood by connecting ideas " +
+        "with real objects and familiar situations. Begin by observing what " +
+        "the problem is asking. Identify the information that is already given. " +
+        "Choose a suitable mathematical method and work through the steps " +
+        "carefully. Use drawings, objects or number sentences whenever they " +
+        "help explain your thinking. Check your answer to see whether it " +
+        "makes sense. Remember that understanding why a method works is " +
+        "more useful than memorising a procedure without understanding it.";
+
+      explanationHindi =
+        "इस विषय को समझने के लिए पहले प्रश्न को ध्यान से पढ़ें। " +
+        "देखें कि प्रश्न में कौन-सी जानकारी दी गई है और क्या ज्ञात करना है। " +
+        "फिर उपयुक्त गणितीय तरीका चुनें। जरूरत पड़ने पर चित्र, वस्तुएँ " +
+        "या संख्याओं का प्रयोग करें। अंत में अपने उत्तर की जाँच करें। " +
+        "केवल तरीका याद करने के बजाय यह समझना आवश्यक है कि वह काम " +
+        "क्यों करता है।";
+
+      examples = [
+        "Use familiar objects to demonstrate the idea of " + topic + ".",
+        "Create a simple everyday problem and solve it step by step.",
+        "Draw a picture that represents the mathematical idea.",
+        "Explain how this topic can be useful at home or school."
+      ];
+
+      examplesHindi = [
+        "इस विषय को समझाने के लिए आसपास की वस्तुओं का उपयोग कीजिए।",
+        "एक सरल दैनिक जीवन का प्रश्न बनाकर हल कीजिए।",
+        "गणितीय विचार को दर्शाने वाला चित्र बनाइए।",
+        "बताइए कि यह विषय घर या विद्यालय में कैसे उपयोगी है।"
+      ];
+
+      activities = [
+        "Object activity: Find objects around you that demonstrate the topic.",
+        "Drawing activity: Represent a mathematical idea with a picture.",
+        "Problem-solving activity: Write and solve two original questions.",
+        "Explain your method to a family member or classmate."
+      ];
+
+      activitiesHindi = [
+        "अपने आसपास की वस्तुओं में इस विषय के उदाहरण खोजिए।",
+        "गणितीय विचार को चित्र से समझाइए।",
+        "दो नए प्रश्न बनाकर हल कीजिए।",
+        "अपना हल करने का तरीका किसी दूसरे व्यक्ति को समझाइए।"
+      ];
+
+      practiceQuestions = [
+        "Explain the meaning of " + topic + " in your own words.",
+        "Give two examples of this topic from everyday life.",
+        "Create and solve a simple problem related to this chapter.",
+        "Draw a picture to explain the main idea.",
+        "Why is it important to check a mathematical answer?"
+      ];
+
+      practiceQuestionsHindi = [
+        "इस विषय का अर्थ अपने शब्दों में समझाइए।",
+        "दैनिक जीवन से दो उदाहरण दीजिए।",
+        "इस अध्याय से जुड़ा एक प्रश्न बनाकर हल कीजिए।",
+        "मुख्य विचार समझाने के लिए चित्र बनाइए।",
+        "गणितीय उत्तर की जाँच करना क्यों आवश्यक है?"
+      ];
+
+      answers = [
+        "Students should explain the idea using suitable mathematical language.",
+        "Examples may be selected from objects and situations around them.",
+        "The answer depends on the numbers and method selected in the original problem.",
+        "The drawing should clearly represent the mathematical idea.",
+        "Checking helps identify mistakes and confirm that an answer is reasonable."
+      ];
+
+      answersHindi = [
+        "विद्यार्थी को गणितीय विचार अपने शब्दों में समझाना चाहिए।",
+        "उदाहरण आसपास की वस्तुओं से लिए जा सकते हैं।",
+        "उत्तर चुनी गई संख्याओं और हल करने की विधि पर निर्भर करेगा।",
+        "चित्र में गणितीय विचार स्पष्ट दिखाई देना चाहिए।",
+        "जाँच करने से गलतियों का पता चलता है।"
+      ];
+
+      revisionNotes = [
+        "Understand the main mathematical idea.",
+        "Identify the information given in a question.",
+        "Choose a suitable method.",
+        "Show the steps clearly.",
+        "Check whether the answer makes sense."
+      ];
+
+      revisionNotesHindi = [
+        "मुख्य गणितीय विचार समझें।",
+        "प्रश्न में दी गई जानकारी पहचानें।",
+        "उपयुक्त तरीका चुनें।",
+        "हल के सभी चरण स्पष्ट लिखें।",
+        "उत्तर की जाँच करें।"
+      ];
+    }
+
+    if (isEVS) {
+      introduction =
+        "Our surroundings are full of interesting things to observe and " +
+        "understand. This chapter, '" + topic + "', helps us learn about " +
+        "people, places, living things and the environment. We will explore " +
+        "how our actions affect the world around us.";
+
+      introductionHindi =
+        "हमारे आसपास अनेक रोचक चीजें हैं। इस अध्याय में हम '" + topic +
+        "' के बारे में जानेंगे। हम लोगों, स्थानों, जीव-जंतुओं और प्रकृति " +
+        "को समझने का प्रयास करेंगे।";
+
+      story =
+        "One morning, Kabir went for a walk with his family. He observed " +
+        "the trees, birds, houses and people around him. He asked questions " +
+        "about how things worked and why nature was important. His family " +
+        "encouraged him to observe carefully and care for his surroundings. " +
+        "At school, he shared his observations with his classmates. Together, " +
+        "they discovered that learning about the environment begins with " +
+        "curiosity and responsible actions.";
+
+      storyHindi =
+        "एक सुबह कबीर अपने परिवार के साथ घूमने गया। उसने पेड़ों, पक्षियों, " +
+        "घरों और आसपास के लोगों को ध्यान से देखा। उसने कई प्रश्न पूछे। " +
+        "परिवार ने उसे प्रकृति की देखभाल करना और अपने आसपास को स्वच्छ रखना " +
+        "समझाया। विद्यालय में उसने अपने अनुभव साथियों के साथ बाँटे।";
+
+      explanationEnglish =
+        "The chapter '" + topic + "' encourages us to observe the world " +
+        "carefully. Begin by identifying the people, objects or natural " +
+        "features connected with the topic. Think about their characteristics " +
+        "and how they are related to one another. Many things in our environment " +
+        "depend on each other. People use natural resources, animals and plants " +
+        "form part of ecosystems, and our daily choices can affect the environment. " +
+        "Learning about these connections helps us become thoughtful and " +
+        "responsible members of our community. Ask questions, observe examples " +
+        "and discuss what can be done to care for our surroundings.";
+
+      explanationHindi =
+        "यह अध्याय हमें अपने आसपास की दुनिया को ध्यान से देखने के लिए " +
+        "प्रोत्साहित करता है। सबसे पहले विषय से जुड़ी वस्तुओं, लोगों या " +
+        "प्राकृतिक चीजों की पहचान करें। उनके गुणों और आपसी संबंधों को समझें। " +
+        "हमारे पर्यावरण की अनेक चीजें एक-दूसरे पर निर्भर करती हैं। " +
+        "प्रकृति के संसाधनों का उपयोग सोच-समझकर करना चाहिए। " +
+        "अवलोकन, प्रश्न पूछने और चर्चा करने से हमें अपने पर्यावरण की " +
+        "देखभाल करना सीखने में सहायता मिलती है।";
+
+      examples = [
+        "Observe an example of this topic in your neighbourhood.",
+        "Describe how people interact with their surroundings.",
+        "Identify one way to care for the environment.",
+        "Discuss how the topic connects with everyday life."
+      ];
+
+      examplesHindi = [
+        "अपने आसपास इस विषय का एक उदाहरण देखिए।",
+        "बताइए कि लोग अपने आसपास की दुनिया से कैसे जुड़े हैं।",
+        "पर्यावरण की देखभाल का एक तरीका बताइए।",
+        "समझाइए कि यह विषय दैनिक जीवन से कैसे जुड़ा है।"
+      ];
+
+      activities = [
+        "Observation diary: Write down three things you notice around you.",
+        "Drawing activity: Draw a scene related to the chapter.",
+        "Discussion: Talk about the topic with your family.",
+        "Care activity: Suggest one responsible action related to the topic."
+      ];
+
+      activitiesHindi = [
+        "अपने आसपास देखी गई तीन चीजों को लिखिए।",
+        "अध्याय से संबंधित एक चित्र बनाइए।",
+        "परिवार के साथ इस विषय पर चर्चा कीजिए।",
+        "इस विषय से जुड़ा एक जिम्मेदार कार्य सुझाइए।"
+      ];
+
+      practiceQuestions = [
+        "What is the main idea of this chapter?",
+        "Name two examples related to the topic.",
+        "How is this topic connected with our surroundings?",
+        "What can people do to act responsibly?",
+        "Describe one thing you observed in everyday life."
+      ];
+
+      practiceQuestionsHindi = [
+        "इस अध्याय का मुख्य विचार क्या है?",
+        "इस विषय से जुड़े दो उदाहरण दीजिए।",
+        "यह विषय हमारे आसपास की दुनिया से कैसे जुड़ा है?",
+        "लोग जिम्मेदारी से कार्य करने के लिए क्या कर सकते हैं?",
+        "दैनिक जीवन में देखी गई एक चीज का वर्णन कीजिए।"
+      ];
+
+      answers = [
+        "The main idea is to understand the topic and its connection with our surroundings.",
+        "Examples should be selected according to the topic.",
+        "The topic connects with the people, places and natural things around us.",
+        "People can observe carefully, avoid waste and care for their surroundings.",
+        "Students may describe an observation from their neighbourhood."
+      ];
+
+      answersHindi = [
+        "मुख्य विचार विषय और हमारे आसपास की दुनिया के संबंध को समझना है।",
+        "उदाहरण विषय के अनुसार चुने जाने चाहिए।",
+        "यह विषय लोगों, स्थानों और प्रकृति से जुड़ा है।",
+        "लोग संसाधनों का सही उपयोग करके पर्यावरण की देखभाल कर सकते हैं।",
+        "विद्यार्थी अपने आसपास देखी गई किसी चीज का वर्णन कर सकते हैं।"
+      ];
+
+      revisionNotes = [
+        "Observe your surroundings carefully.",
+        "Identify important people, places and natural things.",
+        "Understand how different things are connected.",
+        "Think about responsible everyday actions.",
+        "Remember examples from your own experiences."
+      ];
+
+      revisionNotesHindi = [
+        "अपने आसपास ध्यान से देखें।",
+        "महत्वपूर्ण लोगों, स्थानों और प्राकृतिक चीजों को पहचानें।",
+        "अलग-अलग चीजों के आपसी संबंध समझें।",
+        "जिम्मेदार दैनिक कार्यों के बारे में सोचें।",
+        "अपने अनुभवों से उदाहरण याद रखें।"
+      ];
+    }
+
+    learningObjectives = [
+      "Understand the main idea of " + topic + ".",
+      "Connect the chapter with everyday experiences.",
+      "Explain important ideas in your own words.",
+      "Complete activities and practise questions independently."
+    ];
+
+    learningObjectivesHindi = [
+      "इस विषय के मुख्य विचार को समझना।",
+      "अध्याय को दैनिक जीवन के अनुभवों से जोड़ना।",
+      "महत्वपूर्ण विचार अपने शब्दों में बताना।",
+      "गतिविधियों और अभ्यास प्रश्नों को स्वयं हल करना।"
+    ];
+
+    keyPoints = [
+      "The chapter introduces the topic: " + topic + ".",
+      "Careful observation and understanding are important.",
+      "Examples help connect learning with real life.",
+      "Regular practice improves understanding."
+    ];
+
+    keyPointsHindi = [
+      "इस अध्याय का विषय " + topic + " है।",
+      "ध्यानपूर्वक समझना और निरीक्षण करना आवश्यक है।",
+      "उदाहरण सीखने को दैनिक जीवन से जोड़ते हैं।",
+      "नियमित अभ्यास से समझ बेहतर होती है।"
+    ];
+
+    challengeQuestions = [
+      "Can you explain this topic to a younger student?",
+      "Find a new example that was not discussed in the lesson.",
+      "What question would you ask your teacher about this topic?"
+    ];
+
+    challengeQuestionsHindi = [
+      "क्या आप इस विषय को किसी छोटे विद्यार्थी को समझा सकते हैं?",
+      "पाठ में दिए गए उदाहरणों से अलग एक नया उदाहरण खोजिए।",
+      "इस विषय पर आप अपने शिक्षक से कौन-सा प्रश्न पूछेंगे?"
+    ];
+
+    homework = [
+      "Read the chapter again and underline important ideas.",
+      "Write five things you learned from this lesson.",
+      "Create one original question related to the topic."
+    ];
+
+    homeworkHindi = [
+      "अध्याय को दोबारा पढ़कर महत्वपूर्ण विचार रेखांकित करें।",
+      "इस पाठ से सीखी गई पाँच बातें लिखें।",
+      "इस विषय से जुड़ा एक नया प्रश्न बनाएं।"
+    ];
+
+    return {
+      number: chapterNumber,
+      title: title,
+      topic: topic,
+
+      introduction: escapeText(introduction),
+      introductionHindi: escapeText(introductionHindi),
+
+      story: escapeText(story),
+      storyHindi: escapeText(storyHindi),
+
+      explanationEnglish: escapeText(explanationEnglish),
+      explanationHindi: escapeText(explanationHindi),
+
+      examples: examples,
+      examplesHindi: examplesHindi,
+
+      activities: activities,
+      activitiesHindi: activitiesHindi,
+
+      practiceQuestions: practiceQuestions,
+      practiceQuestionsHindi: practiceQuestionsHindi,
+
+      answers: answers,
+      answersHindi: answersHindi,
+
+      revisionNotes: revisionNotes,
+      revisionNotesHindi: revisionNotesHindi,
+
+      learningObjectives: learningObjectives,
+      learningObjectivesHindi: learningObjectivesHindi,
+
+      keyPoints: keyPoints,
+      keyPointsHindi: keyPointsHindi,
+
+      challengeQuestions: challengeQuestions,
+      challengeQuestionsHindi: challengeQuestionsHindi,
+
+      homework: homework,
+      homeworkHindi: homeworkHindi
+    };
+  }
+
+  const CURRICULUM = {};
+
+  BOOKS.forEach(function (book) {
+    const topicList = TOPICS[book.subject];
+
+    const chapters = [];
 
     for (let i = 0; i < book.count; i++) {
-      const topic = topicList[i] ||
-        ("Additional " + book.subject + " Practice " + (i + 1));
+      const topic = topicList[i % topicList.length];
 
-      const chapter = makeLesson(
-        classNumber,
-        book.subject,
-        topic,
-        i
+      chapters.push(
+        makeLesson(book.class, book.subject, topic, i)
       );
-
-      window.CURRICULUM[classNumber][book.subject].push([
-        chapter.title,
-        chapter.introduction,
-        chapter
-      ]);
     }
+
+    CURRICULUM[book.code] = chapters;
   });
-});
 
-/* ---------------------------------------------------------
-   LEARNING ENGINE INFORMATION
---------------------------------------------------------- */
+  // Expose the curriculum for study-material.html.
+  window.CURRICULUM_BOOKS = BOOKS;
+  window.CURRICULUM = CURRICULUM;
 
-window.MRINALVERSE_LEARNING = {
-  classes: ["1", "2", "3", "4", "5"],
-  languages: ["English", "Hindi"],
-  sections: [
-    "Introduction",
-    "Story",
-    "Explanation",
-    "Examples",
-    "Activities",
-    "Practice Questions",
-    "Answers",
-    "Revision Notes"
-  ],
-  totalBooks: Object.values(BOOKS)
-    .reduce((sum, list) => sum + list.length, 0),
-  totalChapters: Object.values(BOOKS)
-    .reduce((sum, list) =>
-      sum + list.reduce((n, book) => n + book.count, 0), 0)
-};
+  // Additional lookup helpers for future pages.
+  window.MRINALVERSE_CURRICULUM = {
+    books: BOOKS,
+    chapters: CURRICULUM,
 
-console.log("MrinalVerse curriculum loaded successfully.");
-console.log("Books:", window.MRINALVERSE_LEARNING.totalBooks);
-console.log("Chapters:", window.MRINALVERSE_LEARNING.totalChapters);
+    getBook: function (classNumber, subject) {
+      return BOOKS.find(function (book) {
+        return Number(book.class) === Number(classNumber) &&
+          book.subject.toLowerCase() === String(subject).toLowerCase();
+      }) || null;
+    },
+
+    getChapters: function (classNumber, subject) {
+      const book = this.getBook(classNumber, subject);
+      return book ? (CURRICULUM[book.code] || []) : [];
+    },
+
+    getChapter: function (classNumber, subject, chapterNumber) {
+      const chapters = this.getChapters(classNumber, subject);
+      return chapters.find(function (chapter) {
+        return Number(chapter.number) === Number(chapterNumber);
+      }) || null;
+    }
+  };
+
+  console.log(
+    "MrinalVerse curriculum loaded:",
+    BOOKS.length,
+    "books;",
+    BOOKS.reduce(function (total, book) {
+      return total + book.count;
+    }, 0),
+    "chapter entries."
+  );
+
+})();
