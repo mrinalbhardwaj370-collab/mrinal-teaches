@@ -1,492 +1,503 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b24">
-<meta name="description" content="Explore class-wise study materials and learning units at MrinalVerse.">
-<title>Study Materials | MrinalVerse</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore chapter-wise bilingual study materials on MrinalVerse.">
+  <title>Study Materials | MrinalVerse</title>
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-body{
-  min-height:100vh;
-  font-family:Arial,sans-serif;
-  color:#fff;
-  background:
-    radial-gradient(circle at 10% 10%,#63329b45,transparent 35%),
-    linear-gradient(135deg,#10091f,#211039,#10152e);
-}
+    body {
+      font-family: Arial, sans-serif;
+      background: #100b1d;
+      color: #f7f0ff;
+      min-height: 100vh;
+    }
 
-a{text-decoration:none;color:inherit}
+    header {
+      background: #1b1030;
+      border-bottom: 1px solid #56347c;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-header{
-  padding:20px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  border-bottom:1px solid #ffffff20;
-  background:#10091fcc;
-}
+    .logo {
+      color: #d7a8ff;
+      font-size: 25px;
+      font-weight: bold;
+      text-decoration: none;
+    }
 
-.logo{
-  font-size:21px;
-  font-weight:bold;
-  color:#d8b0ff;
-}
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
 
-.nav{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-}
+    nav a {
+      color: #eee0ff;
+      text-decoration: none;
+      font-weight: bold;
+    }
 
-.nav a{
-  padding:10px 14px;
-  border:1px solid #ffffff35;
-  border-radius:12px;
-  font-size:13px;
-}
+    nav a:hover {
+      color: #c77dff;
+    }
 
-.nav a:hover{background:#ffffff18}
+    main {
+      width: min(1000px, 92%);
+      margin: 35px auto;
+    }
 
-main{
-  max-width:1050px;
-  margin:45px auto;
-  padding:20px;
-}
+    .intro {
+      text-align: center;
+      margin-bottom: 28px;
+    }
 
-.hero{
-  text-align:center;
-  margin-bottom:35px;
-}
+    .intro h1 {
+      color: #d7a8ff;
+      font-size: clamp(28px, 5vw, 40px);
+      margin-bottom: 10px;
+    }
 
-.hero .icon{
-  font-size:48px;
-  margin-bottom:12px;
-}
+    .intro p {
+      color: #c9b9dc;
+      line-height: 1.6;
+    }
 
-h1{
-  font-size:clamp(30px,5vw,45px);
-  color:#e3c1ff;
-}
+    .book-info {
+      background: #211333;
+      border: 1px solid #684194;
+      border-radius: 15px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
 
-.subtitle{
-  color:#c9bddb;
-  margin-top:12px;
-  line-height:1.6;
-}
+    .book-info h2 {
+      color: #e0b8ff;
+      margin-bottom: 9px;
+    }
 
-.class-pill{
-  display:inline-block;
-  margin-top:16px;
-  padding:9px 18px;
-  border-radius:30px;
-  background:#8b48c833;
-  border:1px solid #c38aff;
-  color:#f0d9ff;
-}
+    .book-info p {
+      color: #d0c0e0;
+      line-height: 1.7;
+    }
 
-.language-bar{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:28px;
-}
+    .language-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 25px 0 18px;
+    }
 
-.language-bar span{
-  color:#d0c6df;
-  font-size:14px;
-}
+    .language-bar h2 {
+      font-size: 21px;
+      color: #e0b8ff;
+    }
 
-.language-button{
-  border:1px solid #c38aff;
-  border-radius:12px;
-  padding:10px 17px;
-  background:#8b48c833;
-  color:white;
-  cursor:pointer;
-  font-weight:bold;
-}
+    .language-buttons {
+      display: flex;
+      gap: 10px;
+    }
 
-.language-button.active{
-  background:linear-gradient(100deg,#8136cf,#a64bd4);
-}
+    button {
+      cursor: pointer;
+      border: 1px solid #a66bda;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: bold;
+      background: #28153d;
+      color: white;
+    }
 
-.lesson-list{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:18px;
-}
+    button.active,
+    button:hover {
+      background: #8b45c5;
+    }
 
-.lesson{
-  padding:23px;
-  border-radius:19px;
-  background:#ffffff0d;
-  border:1px solid #ffffff24;
-  animation:appear .5s both;
-  transition:transform .25s,border-color .25s;
-}
+    .chapter-list {
+      display: grid;
+      gap: 13px;
+    }
 
-.lesson:hover{
-  transform:translateY(-5px);
-  border-color:#c38aff;
-}
+    .chapter-card {
+      background: #1c122b;
+      border: 1px solid #493064;
+      border-radius: 12px;
+      overflow: hidden;
+    }
 
-.lesson .number{
-  color:#d49cff;
-  font-weight:bold;
-  font-size:13px;
-  margin-bottom:12px;
-}
+    .chapter-button {
+      width: 100%;
+      text-align: left;
+      border: none;
+      border-radius: 0;
+      padding: 18px;
+      background: transparent;
+      color: #f4e9ff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+    }
 
-.lesson h2{
-  font-size:20px;
-  margin-bottom:12px;
-}
+    .chapter-button:hover {
+      background: #2b1940;
+    }
 
-.lesson p{
-  color:#d0c6df;
-  line-height:1.7;
-  font-size:14px;
-}
+    .chapter-content {
+      display: none;
+      padding: 20px;
+      border-top: 1px solid #493064;
+      color: #e0d3ed;
+      line-height: 1.7;
+    }
 
-.example{
-  margin-top:15px;
-  padding:13px;
-  border-radius:12px;
-  background:#9b5bce20;
-  border-left:3px solid #c58aff;
-  color:#f1e4ff;
-  font-size:14px;
-  line-height:1.6;
-}
+    .chapter-content.open {
+      display: block;
+    }
 
-.note{
-  margin-top:28px;
-  padding:20px;
-  border-radius:17px;
-  background:#ffffff0b;
-  border:1px solid #ffffff20;
-  color:#d2c6e0;
-  line-height:1.7;
-}
+    .lesson-section {
+      margin-bottom: 18px;
+    }
 
-.actions{
-  display:flex;
-  justify-content:center;
-  gap:13px;
-  flex-wrap:wrap;
-  margin-top:30px;
-}
+    .lesson-section h3 {
+      color: #d7a8ff;
+      margin-bottom: 7px;
+      font-size: 17px;
+    }
 
-.action{
-  padding:13px 19px;
-  border-radius:13px;
-  background:linear-gradient(100deg,#8136cf,#a64bd4);
-  font-weight:bold;
-  font-size:14px;
-}
+    .lesson-section p {
+      white-space: pre-wrap;
+    }
 
-.action.secondary{
-  background:#ffffff10;
-  border:1px solid #ffffff40;
-}
+    .empty-message {
+      background: #2b1b3d;
+      border-left: 4px solid #b778ed;
+      padding: 14px;
+      border-radius: 7px;
+      color: #e8d9f5;
+    }
 
-footer{
-  text-align:center;
-  padding:25px;
-  color:#b8a9ca;
-  border-top:1px solid #ffffff18;
-  font-size:13px;
-}
+    .back-link {
+      display: inline-block;
+      margin-top: 25px;
+      color: #d7a8ff;
+      text-decoration: none;
+      font-weight: bold;
+    }
 
-@keyframes appear{
-  from{opacity:0;transform:translateY(15px)}
-  to{opacity:1;transform:translateY(0)}
-}
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #a99ab9;
+      border-top: 1px solid #38234d;
+      margin-top: 45px;
+    }
 
-@media(max-width:600px){
-  header{
-    align-items:flex-start;
-    flex-direction:column;
-  }
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+      }
 
-  main{margin-top:25px}
-}
+      nav {
+        justify-content: center;
+      }
 
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation:none!important;
-    transition:none!important;
-  }
-}
-</style>
+      .chapter-button {
+        font-size: 14px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <a href="index.html" class="logo">✦ MrinalVerse</a>
+  <header>
+    <a href="index.html" class="logo">✦ MrinalVerse</a>
 
-  <nav class="nav">
-    <a href="index.html">Home</a>
-    <a id="changeSubject" href="subject.html?class=1">Change Subject</a>
-    <a id="teacherLink" href="ai-assistant.html">AI Teacher</a>
-  </nav>
-</header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="subject.html">Classes</a>
+      <a href="ai-assistant.html">AI Teacher</a>
+    </nav>
+  </header>
 
-<main>
+  <main>
+    <section class="intro">
+      <h1>Study Materials</h1>
+      <p>Learn step by step, explore chapters and study in your preferred language.</p>
+    </section>
 
-  <section class="hero">
-    <div class="icon" id="subjectIcon">📚</div>
+    <section class="book-info">
+      <h2 id="bookTitle">Loading book...</h2>
+      <p id="bookDetails">Please wait while the study material loads.</p>
+    </section>
 
-    <h1 id="pageTitle">Study Materials</h1>
+    <section class="language-bar">
+      <h2>Chapters</h2>
 
-    <p class="subtitle" id="pageSubtitle">
-      Read your lessons and explore new ideas.
-    </p>
+      <div class="language-buttons">
+        <button type="button" id="englishButton" class="active">
+          English
+        </button>
 
-    <span class="class-pill" id="classLabel">Class 1</span>
-  </section>
+        <button type="button" id="hindiButton">
+          हिन्दी
+        </button>
+      </div>
+    </section>
 
-  <div class="language-bar">
-    <span>Lesson language:</span>
-    <button class="language-button active" id="englishButton"
-      type="button">English</button>
-    <button class="language-button" id="hindiButton"
-      type="button">हिन्दी</button>
-  </div>
+    <section id="chapterList" class="chapter-list"></section>
 
-  <section class="lesson-list" id="lessonList"></section>
-
-  <section class="note">
-    <strong>📌 Learning tip</strong>
-    <p>
-      Read each explanation carefully, study the examples
-      and write important points in your notebook.
-      These are supplementary learning units. Check your
-      prescribed textbook for the complete chapter and syllabus.
-    </p>
-  </section>
-
-  <div class="actions">
-    <a class="action secondary" id="backLink"
-       href="subject.html?class=1">← Change Subject</a>
-
-    <a class="action" id="aiLink" href="ai-assistant.html">
-      🤖 Ask Mrinal AI Teacher
+    <a id="backLink" class="back-link" href="subject.html">
+      ← Back to Subjects
     </a>
-  </div>
+  </main>
 
-</main>
+  <footer>
+    © 2026 MrinalVerse by Mrinal. Learn. Explore. Achieve.
+  </footer>
 
-<footer>
-  © 2026 MrinalVerse by Mrinal | Learn • Explore • Achieve
-</footer>
+  <script src="curriculum.js"></script>
 
-<!-- Load curriculum data before the page script -->
-<script src="curriculum.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
 
-<script>
-const params = new URLSearchParams(window.location.search);
+    const classNumber = params.get("class") || "1";
+    const subject = params.get("subject") || "";
 
-let classLevel = Number(params.get("class")) || 1;
+    let currentLanguage = "English";
 
-if(!Number.isInteger(classLevel) || classLevel < 1 || classLevel > 5){
-  classLevel = 1;
-}
+    const bookList = window.CURRICULUM_BOOKS || {};
+    const curriculum = window.CURRICULUM || {};
 
-const subject = params.get("subject") || "English";
+    const book = (bookList[classNumber] || []).find(
+      item => item.subject.toLowerCase() === subject.toLowerCase()
+    );
 
-let currentLanguage = "English";
+    const chapters =
+      curriculum[classNumber] &&
+      curriculum[classNumber][subject]
+        ? curriculum[classNumber][subject]
+        : [];
 
-const lessonList = document.getElementById("lessonList");
+    const bookTitle = document.getElementById("bookTitle");
+    const bookDetails = document.getElementById("bookDetails");
+    const chapterList = document.getElementById("chapterList");
 
-const icons = {
-  "English":"📖",
-  "Hindi":"🪷",
-  "Mathematics":"➗",
-  "Environmental Learning":"🌱",
-  "The World Around Us":"🌍",
-  "Art":"🎨",
-  "Physical Education":"🤸",
-  "Science":"🔬",
-  "Social Studies":"🌏",
-  "Computer":"💻"
-};
+    document.getElementById("backLink").href =
+      "subject.html?class=" + encodeURIComponent(classNumber);
 
-/* Set up navigation */
-document.getElementById("classLabel").textContent =
-  "Class " + classLevel;
+    function showUnavailable(message) {
+      chapterList.innerHTML = "";
 
-document.getElementById("pageTitle").textContent =
-  subject + " Study Materials";
+      const paragraph = document.createElement("p");
+      paragraph.className = "empty-message";
+      paragraph.textContent = message;
 
-document.getElementById("pageSubtitle").textContent =
-  "Class " + classLevel + " • " + subject +
-  " • Explore your learning units.";
-
-const query =
-  "?class=" + encodeURIComponent(classLevel) +
-  "&subject=" + encodeURIComponent(subject);
-
-document.getElementById("changeSubject").href =
-  "subject.html?class=" + classLevel;
-
-document.getElementById("backLink").href =
-  "subject.html?class=" + classLevel;
-
-document.getElementById("teacherLink").href =
-  "ai-assistant.html" + query;
-
-document.getElementById("aiLink").href =
-  "ai-assistant.html" + query;
-
-document.getElementById("subjectIcon").textContent =
-  icons[subject] || "📚";
-
-/* Find the correct subject in curriculum.js */
-function findSubjectData(){
-
-  const classData = window.CURRICULUM &&
-    window.CURRICULUM[String(classLevel)];
-
-  if(!classData) return null;
-
-  if(classData[subject]) return classData[subject];
-
-  const aliases = {
-    "TWAU":"The World Around Us",
-    "Arts":"Art",
-    "Environmental Studies":"Environmental Learning",
-    "EVS":"Environmental Learning"
-  };
-
-  const actualSubject = aliases[subject];
-
-  if(actualSubject && classData[actualSubject]){
-    return classData[actualSubject];
-  }
-
-  return null;
-}
-
-/* Display learning units */
-function renderLessons(){
-
-  lessonList.innerHTML = "";
-
-  const data = findSubjectData();
-
-  if(!data || data.length === 0){
-
-    const card = document.createElement("article");
-    card.className = "lesson";
-
-    const title = document.createElement("h2");
-    title.textContent = "Materials being prepared";
-
-    const text = document.createElement("p");
-    text.textContent =
-      "Learning materials for this subject are being prepared. Please check your prescribed textbook in the meantime.";
-
-    card.append(title,text);
-    lessonList.appendChild(card);
-
-    return;
-  }
-
-  data.forEach((unit,index)=>{
-
-    const titleText = unit[0] || "Learning Unit";
-    const descriptionText = unit[1] || "";
-    const activityText = unit[2] || "";
-
-    const card = document.createElement("article");
-    card.className = "lesson";
-    card.style.animationDelay = (index * 0.08) + "s";
-
-    const number = document.createElement("div");
-    number.className = "number";
-    number.textContent =
-      "LEARNING UNIT " + (index + 1);
-
-    const title = document.createElement("h2");
-    title.textContent = titleText;
-
-    const explanation = document.createElement("p");
-    explanation.textContent = descriptionText;
-
-    const example = document.createElement("div");
-    example.className = "example";
-
-    if(currentLanguage === "Hindi"){
-      example.textContent =
-        "गतिविधि: " + activityText;
-    }else{
-      example.textContent =
-        "Activity: " + activityText;
+      chapterList.appendChild(paragraph);
     }
 
-    card.append(number,title,explanation,example);
+    function addLessonSection(container, heading, content) {
+      if (!content) return;
 
-    lessonList.appendChild(card);
-  });
-}
+      const section = document.createElement("section");
+      section.className = "lesson-section";
 
-/* Language selection */
-const englishButton =
-  document.getElementById("englishButton");
+      const title = document.createElement("h3");
+      title.textContent = heading;
 
-const hindiButton =
-  document.getElementById("hindiButton");
+      const paragraph = document.createElement("p");
+      paragraph.textContent = content;
 
-englishButton.addEventListener("click",()=>{
+      section.appendChild(title);
+      section.appendChild(paragraph);
+      container.appendChild(section);
+    }
 
-  currentLanguage = "English";
+    function renderChapters() {
+      chapterList.innerHTML = "";
 
-  englishButton.classList.add("active");
-  hindiButton.classList.remove("active");
+      chapters.forEach((item, index) => {
+        const chapterTitle = item[0];
+        const chapterData = item[2] || {};
 
-  renderLessons();
-});
+        const card = document.createElement("article");
+        card.className = "chapter-card";
 
-hindiButton.addEventListener("click",()=>{
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "chapter-button";
+        button.setAttribute("aria-expanded", "false");
 
-  currentLanguage = "Hindi";
+        const name = document.createElement("span");
+        name.textContent = chapterTitle;
 
-  hindiButton.classList.add("active");
-  englishButton.classList.remove("active");
+        const arrow = document.createElement("span");
+        arrow.textContent = "+";
 
-  renderLessons();
-});
+        button.appendChild(name);
+        button.appendChild(arrow);
 
-/* Initial display */
-renderLessons();
+        const content = document.createElement("div");
+        content.className = "chapter-content";
 
-/* Show a clear message if curriculum.js did not load */
-if(!window.CURRICULUM){
-  lessonList.innerHTML = "";
+        const languageExplanation =
+          currentLanguage === "Hindi"
+            ? chapterData.explanationHindi
+            : chapterData.explanationEnglish;
 
-  const message = document.createElement("article");
-  message.className = "lesson";
+        const introduction =
+          currentLanguage === "Hindi"
+            ? chapterData.introductionHindi
+            : chapterData.introduction;
 
-  const title = document.createElement("h2");
-  title.textContent = "Curriculum file not found";
+        addLessonSection(
+          content,
+          currentLanguage === "Hindi" ? "परिचय" : "Introduction",
+          introduction
+        );
 
-  const text = document.createElement("p");
-  text.textContent =
-    "Please check that curriculum.js is saved in the same folder as study-material.html.";
+        addLessonSection(
+          content,
+          currentLanguage === "Hindi" ? "कहानी" : "Story",
+          chapterData.story
+        );
 
-  message.append(title,text);
-  lessonList.appendChild(message);
-}
-</script>
+        addLessonSection(
+          content,
+          currentLanguage === "Hindi" ? "समझें" : "Explanation",
+          languageExplanation
+        );
+
+        if (chapterData.examples && chapterData.examples.length) {
+          addLessonSection(
+            content,
+            currentLanguage === "Hindi" ? "उदाहरण" : "Examples",
+            chapterData.examples.join("\n")
+          );
+        }
+
+        if (chapterData.activities && chapterData.activities.length) {
+          addLessonSection(
+            content,
+            currentLanguage === "Hindi" ? "गतिविधियाँ" : "Activities",
+            chapterData.activities.join("\n")
+          );
+        }
+
+        if (
+          chapterData.practiceQuestions &&
+          chapterData.practiceQuestions.length
+        ) {
+          addLessonSection(
+            content,
+            currentLanguage === "Hindi"
+              ? "अभ्यास प्रश्न"
+              : "Practice Questions",
+            chapterData.practiceQuestions.join("\n")
+          );
+        }
+
+        if (
+          chapterData.revisionNotes &&
+          chapterData.revisionNotes.length
+        ) {
+          addLessonSection(
+            content,
+            currentLanguage === "Hindi"
+              ? "दोहराने के लिए नोट्स"
+              : "Revision Notes",
+            chapterData.revisionNotes.join("\n")
+          );
+        }
+
+        if (!content.children.length) {
+          const message = document.createElement("p");
+          message.className = "empty-message";
+
+          message.textContent =
+            currentLanguage === "Hindi"
+              ? "इस अध्याय का पाठ तैयार किया जाना बाकी है।"
+              : "The original lesson for this chapter is yet to be added.";
+
+          content.appendChild(message);
+        }
+
+        button.addEventListener("click", () => {
+          const isOpen = content.classList.toggle("open");
+
+          button.setAttribute("aria-expanded", String(isOpen));
+          arrow.textContent = isOpen ? "−" : "+";
+        });
+
+        card.appendChild(button);
+        card.appendChild(content);
+        chapterList.appendChild(card);
+      });
+    }
+
+    function setLanguage(language) {
+      currentLanguage = language;
+
+      document.getElementById("englishButton")
+        .classList.toggle("active", language === "English");
+
+      document.getElementById("hindiButton")
+        .classList.toggle("active", language === "Hindi");
+
+      renderChapters();
+    }
+
+    document.getElementById("englishButton").addEventListener(
+      "click",
+      () => setLanguage("English")
+    );
+
+    document.getElementById("hindiButton").addEventListener(
+      "click",
+      () => setLanguage("Hindi")
+    );
+
+    if (!book) {
+      bookTitle.textContent = "Book not found";
+
+      bookDetails.textContent =
+        "Please return to the subject page and select a subject.";
+
+      showUnavailable(
+        "We could not find this subject. Please check the class and subject selection."
+      );
+    } else {
+      bookTitle.textContent =
+        "Class " + classNumber + " — " + book.book;
+
+      bookDetails.textContent =
+        "Subject: " + book.subject +
+        " | Book code: " + book.code +
+        " | Chapters: " + book.chapterCount;
+
+      if (!chapters.length) {
+        showUnavailable("No chapter entries were found for this subject.");
+      } else {
+        renderChapters();
+      }
+    }
+  </script>
 
 </body>
 </html>
