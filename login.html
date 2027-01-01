@@ -3,53 +3,222 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login | MrinalVerse</title>
+<meta name="theme-color" content="#160927">
+
+<title>Welcome to MrinalVerse</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
   min-height: 100vh;
+  overflow-x: hidden;
   font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #10051f, #32105b, #10051f);
   color: white;
+  background:
+    radial-gradient(circle at 20% 20%, #54228a 0%, transparent 35%),
+    radial-gradient(circle at 80% 80%, #32116b 0%, transparent 40%),
+    linear-gradient(135deg, #10051f, #241044, #10051f);
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  padding: 35px 15px;
 }
 
+/* MAGICAL BACKGROUND */
+
+.background-glow {
+  position: fixed;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: #a34bff;
+  filter: blur(150px);
+  opacity: .16;
+  animation: glowMove 12s infinite alternate ease-in-out;
+  pointer-events: none;
+}
+
+.glow-one {
+  top: -180px;
+  left: -150px;
+}
+
+.glow-two {
+  bottom: -200px;
+  right: -150px;
+  animation-delay: -5s;
+}
+
+@keyframes glowMove {
+  to {
+    transform: translate(120px, 100px) scale(1.3);
+  }
+}
+
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  color: #e4c1ff;
+  opacity: .55;
+  animation: particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+  from {
+    transform: translateY(110vh) rotate(0deg);
+  }
+  to {
+    transform: translateY(-15vh) rotate(360deg);
+  }
+}
+
+/* ANIMATED CHARACTER WORLD */
+
+.character-world {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.character {
+  position: absolute;
+  width: 75px;
+  height: 75px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 46px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffffff20, #ffffff08);
+  border: 1px solid #d8aaff55;
+  box-shadow: 0 0 25px #b56aff33;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  animation: characterFloat 5s ease-in-out infinite;
+  transition: scale .3s, background .3s;
+}
+
+.character:hover {
+  scale: 1.2;
+  background: #ffffff30;
+}
+
+.character:nth-child(2n) {
+  animation-duration: 6s;
+}
+
+.character:nth-child(3n) {
+  animation-duration: 7s;
+}
+
+.character:nth-child(4n) {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes characterFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-25px) rotate(5deg);
+  }
+}
+
+.character-bubble {
+  position: absolute;
+  bottom: 105%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 190px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: white;
+  color: #32105b;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 5px 20px #0005;
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.character.talking .character-bubble {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* LOGIN PANEL */
+
 .container {
+  position: relative;
+  z-index: 2;
   width: 100%;
   max-width: 440px;
   padding: 35px 28px;
-  border: 1px solid #a77bff55;
-  border-radius: 22px;
-  background: #1c1030ee;
-  box-shadow: 0 0 35px #8b45ff33;
+  border: 1px solid #c18bff55;
+  border-radius: 24px;
+  background: #1b1030ed;
+  box-shadow:
+    0 0 35px #9a4dff30,
+    0 20px 60px #0006;
   text-align: center;
+  backdrop-filter: blur(15px);
+  animation: panelAppear 1s ease;
+}
+
+@keyframes panelAppear {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .logo {
-  font-size: 32px;
-  font-weight: bold;
-  color: #c69aff;
-  margin-bottom: 10px;
+  font-size: 35px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #c69aff, #fff, #b477ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 8px;
 }
 
 .tagline {
-  color: #c8b8dc;
+  color: #cbb7e8;
+  font-size: 14px;
   margin-bottom: 28px;
 }
 
 h2 {
   margin-bottom: 20px;
+  font-size: 23px;
 }
 
 input, select {
@@ -57,14 +226,26 @@ input, select {
   padding: 14px;
   margin: 8px 0;
   border: 1px solid #75549b;
-  border-radius: 10px;
+  border-radius: 11px;
+  outline: none;
   background: #281a3b;
   color: white;
   font-size: 15px;
+  transition: border .3s, box-shadow .3s;
+}
+
+input:focus, select:focus {
+  border-color: #c18bff;
+  box-shadow: 0 0 12px #a65cff44;
 }
 
 input::placeholder {
   color: #c1b1d3;
+}
+
+select option {
+  background: #281a3b;
+  color: white;
 }
 
 button {
@@ -72,17 +253,24 @@ button {
   padding: 14px;
   margin-top: 12px;
   border: none;
-  border-radius: 10px;
-  background: linear-gradient(90deg, #8b45ed, #c06cff);
+  border-radius: 11px;
+  background: linear-gradient(90deg, #873fe5, #c06cff);
   color: white;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+  transition: transform .25s, box-shadow .25s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px #a45bff55;
 }
 
 button:disabled {
-  opacity: 0.6;
+  opacity: .6;
   cursor: wait;
+  transform: none;
 }
 
 .guest {
@@ -92,7 +280,13 @@ button:disabled {
 .switch {
   background: transparent;
   border: 1px solid #a77bff;
-  margin-top: 10px;
+  font-size: 14px;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #60447d;
+  margin: 25px 0;
 }
 
 .message {
@@ -100,6 +294,7 @@ button:disabled {
   color: #e3d2ff;
   font-size: 14px;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .hidden {
@@ -110,21 +305,149 @@ button:disabled {
   margin-top: 25px;
   color: #a99ab9;
   font-size: 12px;
+  line-height: 1.6;
+}
+
+.creator-note {
+  color: #d4b2ff;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    max-width: 390px;
+    padding: 28px 20px;
+  }
+
+  .character {
+    width: 49px;
+    height: 49px;
+    font-size: 30px;
+  }
+
+  .character-world .character:nth-child(n+9) {
+    display: none;
+  }
+
+  .logo {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<div class="particles" id="particles"></div>
+
+<!-- ANIME-INSPIRED CHARACTER WORLD -->
+
+<div class="character-world" id="characterWorld">
+
+  <div class="character" style="top:5%;left:5%"
+       data-message="Welcome, explorer!">
+    🥷
+    <span class="character-bubble">Let's begin our adventure!</span>
+  </div>
+
+  <div class="character" style="top:18%;right:7%"
+       data-message="Believe in your dreams!">
+    🦊
+    <span class="character-bubble">Believe in yourself!</span>
+  </div>
+
+  <div class="character" style="top:43%;left:3%"
+       data-message="Ready for an amazing adventure?">
+    🤖
+    <span class="character-bubble">Ready, explorer?</span>
+  </div>
+
+  <div class="character" style="top:67%;right:5%"
+       data-message="Let's make studying fun!">
+    🐱
+    <span class="character-bubble">Let's have fun!</span>
+  </div>
+
+  <div class="character" style="bottom:5%;left:14%"
+       data-message="Knowledge is your superpower!">
+    🦸
+    <span class="character-bubble">Super learning!</span>
+  </div>
+
+  <div class="character" style="top:7%;left:43%"
+       data-message="Hello everyone!">
+    🧙
+    <span class="character-bubble">Hello everyone!</span>
+  </div>
+
+  <div class="character" style="top:45%;right:12%"
+       data-message="I love discovering new things!">
+    🐼
+    <span class="character-bubble">Let's explore!</span>
+  </div>
+
+  <div class="character" style="bottom:5%;right:30%"
+       data-message="Never stop being curious!">
+    🐉
+    <span class="character-bubble">Stay curious!</span>
+  </div>
+
+  <div class="character" style="top:29%;left:23%"
+       data-message="Who wants to solve a puzzle?">
+    🧑‍🚀
+    <span class="character-bubble">Puzzle time!</span>
+  </div>
+
+  <div class="character" style="bottom:18%;left:45%"
+       data-message="Learning is an adventure!">
+    🐸
+    <span class="character-bubble">Adventure time!</span>
+  </div>
+
+  <div class="character" style="top:60%;left:25%"
+       data-message="Let's become smarter every day!">
+    🧑‍🎤
+    <span class="character-bubble">Keep learning!</span>
+  </div>
+
+  <div class="character" style="top:12%;right:30%"
+       data-message="Welcome to MrinalVerse!">
+    🦄
+    <span class="character-bubble">Welcome!</span>
+  </div>
+
+</div>
+
+<!-- LOGIN PANEL -->
+
+<main class="container">
 
   <div class="logo">MrinalVerse</div>
-  <p class="tagline">Learn. Explore. Achieve.</p>
+
+  <p class="tagline">
+    Learn. Explore. Achieve.
+  </p>
+
+  <!-- LOGIN -->
 
   <section id="loginSection">
-    <h2>Welcome Back!</h2>
+
+    <h2>Welcome Back! ✨</h2>
 
     <form id="loginForm">
+
       <input
         type="email"
         id="loginEmail"
@@ -141,23 +464,32 @@ button:disabled {
         required
       >
 
-      <button type="submit" id="loginButton">Login</button>
+      <button type="submit" id="loginButton">
+        Login
+      </button>
+
     </form>
 
     <button class="switch" type="button" id="showSignup">
       Create a Student Account
     </button>
+
   </section>
 
+  <!-- REGISTRATION -->
+
   <section id="signupSection" class="hidden">
-    <h2>Create Account</h2>
+
+    <h2>Join MrinalVerse 🚀</h2>
 
     <form id="signupForm">
+
       <input
         type="text"
         id="studentName"
         placeholder="Your name"
         autocomplete="name"
+        maxlength="80"
         required
       >
 
@@ -190,229 +522,397 @@ button:disabled {
       <button type="submit" id="signupButton">
         Create Account
       </button>
+
     </form>
 
     <button class="switch" type="button" id="showLogin">
       Already have an account? Login
     </button>
+
   </section>
 
-  <hr style="border-color:#60447d;margin:25px 0;">
+  <hr class="divider">
 
   <button class="guest" type="button" id="guestButton">
     Continue as Guest →
   </button>
 
-  <p class="message" id="message" role="status" aria-live="polite"></p>
+  <p class="message" id="message" role="status"
+     aria-live="polite"></p>
 
-  <p class="footer">
-    Welcome to MrinalVerse — your learning journey starts here.
+  <p class="creator-note">
+    ✨ Created by Mrinal Bhardwaj ✨
   </p>
 
-</div>
+  <p class="footer">
+    Your learning adventure starts here.
+    <br>
+    Welcome to the world of knowledge!
+  </p>
+
+</main>
 
 <script>
-const SUPABASE_URL = "https://fapjevsuqqxugpiupfpm.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ujX_ZRfNObEmF-swRsX43g";
+
+// SUPABASE CONNECTION
+
+const SUPABASE_URL =
+  "https://fapjevsuqqxugpiupfpm.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_ujX_ZRfNObEmF-swRsX43g";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
 
-const loginSection = document.getElementById("loginSection");
-const signupSection = document.getElementById("signupSection");
-const message = document.getElementById("message");
+const loginSection =
+  document.getElementById("loginSection");
+
+const signupSection =
+  document.getElementById("signupSection");
+
+const message =
+  document.getElementById("message");
 
 function showMessage(text) {
   message.textContent = text;
 }
 
-function setLoading(button, loading, text) {
+function setLoading(button, loading, originalText) {
   button.disabled = loading;
-  button.textContent = loading ? "Please wait..." : text;
+  button.textContent = loading
+    ? "Please wait..."
+    : originalText;
 }
 
-document.getElementById("showSignup").addEventListener("click", () => {
+// SWITCH LOGIN AND SIGNUP
+
+document.getElementById("showSignup")
+.addEventListener("click", () => {
+
   loginSection.classList.add("hidden");
   signupSection.classList.remove("hidden");
+
   showMessage("");
 });
 
-document.getElementById("showLogin").addEventListener("click", () => {
+document.getElementById("showLogin")
+.addEventListener("click", () => {
+
   signupSection.classList.add("hidden");
   loginSection.classList.remove("hidden");
+
   showMessage("");
 });
 
-document.getElementById("guestButton").addEventListener("click", () => {
+// GUEST ACCESS
+
+document.getElementById("guestButton")
+.addEventListener("click", () => {
+
   window.location.href = "index.html";
+
 });
 
-document.getElementById("loginForm").addEventListener("submit", async (event) => {
+// LOGIN
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+
   event.preventDefault();
 
-  const button = document.getElementById("loginButton");
+  const button =
+    document.getElementById("loginButton");
+
   setLoading(button, true, "Login");
 
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
+  const email =
+    document.getElementById("loginEmail").value.trim();
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
+  const password =
+    document.getElementById("loginPassword").value;
 
-  setLoading(button, false, "Login");
+  try {
 
-  if (error) {
-    showMessage(error.message);
-    return;
+    const { error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) {
+      showMessage(error.message);
+      return;
+    }
+
+    showMessage("Login successful! Welcome to MrinalVerse!");
+
+    window.location.href = "index.html";
+
+  } catch (error) {
+
+    showMessage("Unable to connect. Please try again.");
+
+  } finally {
+
+    setLoading(button, false, "Login");
+
   }
 
-  showMessage("Login successful! Opening MrinalVerse...");
-
-  window.location.href = "index.html";
 });
 
-document.getElementById("signupForm").addEventListener("submit", async (event) => {
+// STUDENT REGISTRATION
+
+document.getElementById("signupForm")
+.addEventListener("submit", async (event) => {
+
   event.preventDefault();
 
-  const button = document.getElementById("signupButton");
+  const button =
+    document.getElementById("signupButton");
+
   setLoading(button, true, "Create Account");
 
-  const name = document.getElementById("studentName").value.trim();
-  const classLevel = Number(document.getElementById("studentClass").value);
-  const email = document.getElementById("signupEmail").value.trim();
-  const password = document.getElementById("signupPassword").value;
+  const name =
+    document.getElementById("studentName").value.trim();
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: {
-      emailRedirectTo: "https://mrinalbhardwaj370-collab.github.io/mrinal-teaches/",
-      data: {
-        display_name: name,
-        class_level: classLevel
-      }
+  const classLevel =
+    Number(document.getElementById("studentClass").value);
+
+  const email =
+    document.getElementById("signupEmail").value.trim();
+
+  const password =
+    document.getElementById("signupPassword").value;
+
+  try {
+
+    const { data, error } =
+      await supabaseClient.auth.signUp({
+
+        email,
+        password,
+
+        options: {
+
+          emailRedirectTo:
+            "https://mrinalbhardwaj370-collab.github.io/mrinal-teaches/",
+
+          data: {
+            display_name: name,
+            class_level: classLevel
+          }
+
+        }
+
+      });
+
+    if (error) {
+      showMessage(error.message);
+      return;
     }
-  });
 
-  setLoading(button, false, "Create Account");
+    if (data.session) {
 
-  if (error) {
-    showMessage(error.message);
-    return;
+      showMessage("Account created! Welcome to MrinalVerse!");
+
+      window.location.href = "index.html";
+
+    } else {
+
+      showMessage(
+        "Account created! Please check your email for a confirmation link before logging in."
+      );
+
+    }
+
+  } catch (error) {
+
+    showMessage("Registration failed. Please try again.");
+
+  } finally {
+
+    setLoading(button, false, "Create Account");
+
   }
 
-  if (data.session) {
-    showMessage("Account created! Opening MrinalVerse...");
-    window.location.href = "index.html";
-  } else {
-    showMessage(
-      "Account created! Please check your email for a confirmation link. Confirm your email before logging in."
-    );
-  }
 });
 
-// Check whether a student is already signed in.
-async function checkSession() {
-  const { data } = await supabaseClient.auth.getSession();
+// EXISTING SESSION CHECK
 
-  if (data.session) {
-    showMessage("You're already logged in. Opening MrinalVerse...");
-    window.location.href = "index.html";
+async function checkSession() {
+
+  try {
+
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (!error && data.session) {
+
+      showMessage("You're already logged in. Welcome back!");
+
+      window.location.href = "index.html";
+
+    }
+
+  } catch (error) {
+
+    console.error("Session check failed:", error);
+
   }
+
 }
 
 checkSession();
-/* MRINALVERSE ANIMATED CHARACTER WORLD */
 
-.character-world {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
+// FLOATING PARTICLES
+
+const particleContainer =
+  document.getElementById("particles");
+
+const symbols = ["✦", "✧", "⋆", "✨", "·"];
+
+for (let i = 0; i < 35; i++) {
+
+  const particle = document.createElement("span");
+
+  particle.className = "particle";
+
+  particle.textContent =
+    symbols[Math.floor(Math.random() * symbols.length)];
+
+  particle.style.left =
+    Math.random() * 100 + "%";
+
+  particle.style.animationDuration =
+    (8 + Math.random() * 15) + "s";
+
+  particle.style.animationDelay =
+    (-Math.random() * 20) + "s";
+
+  particle.style.fontSize =
+    (10 + Math.random() * 15) + "px";
+
+  particleContainer.appendChild(particle);
+
 }
 
-.character {
-  position: absolute;
-  width: 85px;
-  height: 85px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 53px;
-  border-radius: 50%;
-  background: #ffffff15;
-  border: 1px solid #d6aaff55;
-  box-shadow: 0 0 22px #b56aff44;
-  cursor: pointer;
-  pointer-events: auto;
-  user-select: none;
-  animation: characterFloat 5s ease-in-out infinite;
-  transition: scale .3s, filter .3s;
-}
+// CLICKABLE CHARACTERS
 
-.character:hover {
-  scale: 1.2;
-  filter: brightness(1.3);
-}
+const characters =
+  document.querySelectorAll(".character");
 
-.character:nth-child(2) { animation-delay: -1s; }
-.character:nth-child(3) { animation-delay: -2s; }
-.character:nth-child(4) { animation-delay: -3s; }
-.character:nth-child(5) { animation-delay: -4s; }
-.character:nth-child(6) { animation-delay: -1.5s; }
-.character:nth-child(7) { animation-delay: -2.5s; }
-.character:nth-child(8) { animation-delay: -3.5s; }
-.character:nth-child(9) { animation-delay: -.5s; }
-.character:nth-child(10) { animation-delay: -2.2s; }
-.character:nth-child(11) { animation-delay: -3.2s; }
-.character:nth-child(12) { animation-delay: -4.2s; }
+characters.forEach((character) => {
 
-@keyframes characterFloat {
-  0%, 100% { transform: translateY(0) rotate(-5deg); }
-  50% { transform: translateY(-28px) rotate(5deg); }
-}
+  character.setAttribute("role", "button");
+  character.setAttribute("tabindex", "0");
 
-.character-bubble {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: white;
-  color: #32105b;
-  padding: 9px 12px;
-  border-radius: 14px;
-  font-size: 12px;
-  font-weight: bold;
-  width: max-content;
-  max-width: 180px;
-  text-align: center;
-  box-shadow: 0 4px 15px #0005;
-  opacity: 0;
-  transition: opacity .3s;
-  pointer-events: none;
-}
+  function talk() {
 
-.character.talking .character-bubble {
-  opacity: 1;
-}
+    characters.forEach((item) => {
+      item.classList.remove("talking");
+    });
 
-.container {
-  position: relative;
-  z-index: 2;
-}
+    character.classList.add("talking");
 
-@media (max-width: 600px) {
-  .character {
-    width: 53px;
-    height: 53px;
-    font-size: 34px;
+    const bubble =
+      character.querySelector(".character-bubble");
+
+    bubble.textContent =
+      "This website is created by Mrinal Bhardwaj. Login to explore more!";
+
+    clearTimeout(character.hideBubbleTimer);
+
+    character.hideBubbleTimer = setTimeout(() => {
+
+      character.classList.remove("talking");
+
+      bubble.textContent = character.dataset.message;
+
+    }, 4500);
+
   }
+
+  character.addEventListener("click", talk);
+
+  character.addEventListener("keydown", (event) => {
+
+    if (event.key === "Enter" || event.key === " ") {
+
+      event.preventDefault();
+      talk();
+
+    }
+
+  });
+
+});
+
+// RANDOM CHARACTER CONVERSATIONS
+
+const conversations = [
+
+  ["Hey! Ready to learn?", "Of course! Let's explore!"],
+
+  ["Welcome to MrinalVerse!", "This place looks magical!"],
+
+  ["What should we learn today?", "Something amazing!"],
+
+  ["Learning is an adventure!", "Let's start exploring!"],
+
+  ["Have you met Mrinal?", "Let's explore his website!"]
+
+];
+
+function startConversation() {
+
+  const firstIndex =
+    Math.floor(Math.random() * characters.length);
+
+  let secondIndex =
+    Math.floor(Math.random() * characters.length);
+
+  while (secondIndex === firstIndex) {
+    secondIndex =
+      Math.floor(Math.random() * characters.length);
+  }
+
+  const first = characters[firstIndex];
+  const second = characters[secondIndex];
+
+  const conversation =
+    conversations[
+      Math.floor(Math.random() * conversations.length)
+    ];
+
+  first.querySelector(".character-bubble").textContent =
+    conversation[0];
+
+  second.querySelector(".character-bubble").textContent =
+    conversation[1];
+
+  first.classList.add("talking");
+  second.classList.add("talking");
+
+  setTimeout(() => {
+
+    first.classList.remove("talking");
+    second.classList.remove("talking");
+
+    first.querySelector(".character-bubble").textContent =
+      first.dataset.message;
+
+    second.querySelector(".character-bubble").textContent =
+      second.dataset.message;
+
+  }, 3500);
+
 }
+
+setInterval(startConversation, 7000);
+
 </script>
 
 </body>
