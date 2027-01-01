@@ -1,8 +1,8 @@
-
 /* =========================================================
-   MRINALVERSE — CURRICULUM ENGINE
-   Class 1 English — Original Learning Content
-   English + Hindi | 2025–26
+   MRINALVERSE — COMPLETE CURRICULUM ENGINE
+   Classes 1–5 | English + Hindi
+   All listed subjects | Original supplementary lessons
+   Compatible with study-material.html
 ========================================================= */
 
 window.CURRICULUM_DETAILS = {
@@ -45,274 +45,533 @@ const BOOKS = {
 window.CURRICULUM_BOOKS = BOOKS;
 
 /* ---------------------------------------------------------
-   ORIGINAL CLASS 1 ENGLISH LESSONS
+   CHAPTER TOPICS
+   Original topic names, not copied textbook chapters.
 --------------------------------------------------------- */
 
-const CLASS_1_ENGLISH = [
-  {
-    title: "Lesson 1: Little Hands, Big Helpers",
-    introduction: "Our hands help us do many useful things. We use them to write, draw, clap, hold objects and help others.",
-    introductionHindi: "हमारे हाथ अनेक उपयोगी काम करने में हमारी सहायता करते हैं। हम उनसे लिखते, चित्र बनाते, ताली बजाते और दूसरों की मदद करते हैं।",
-    story: "A little girl named Tara liked helping at home. She arranged her books, watered a small plant and shared her crayons with her brother. Everyone appreciated her helpful hands.",
-    storyHindi: "तारा नाम की एक बच्ची को घर में मदद करना पसंद था। वह अपनी किताबें ठीक से रखती, पौधे को पानी देती और अपने भाई के साथ रंग बाँटती थी। सभी ने उसके मददगार हाथों की प्रशंसा की।",
-    explanationEnglish: "Hands are important parts of our body. We use our fingers to hold a pencil, turn pages and pick up things. We should keep our hands clean and use them carefully.",
-    explanationHindi: "हाथ हमारे शरीर के महत्वपूर्ण अंग हैं। हम उँगलियों से पेंसिल पकड़ते, पन्ने पलटते और वस्तुएँ उठाते हैं। हमें हाथ साफ रखने चाहिए और उनका सावधानी से उपयोग करना चाहिए।",
-    examples: ["I write with my hands.", "I clap with my hands.", "I help my family.", "I wash my hands before eating."],
-    examplesHindi: ["मैं अपने हाथों से लिखता/लिखती हूँ।", "मैं अपने हाथों से ताली बजाता/बजाती हूँ।", "मैं अपने परिवार की मदद करता/करती हूँ।", "मैं खाना खाने से पहले हाथ धोता/धोती हूँ।"],
-    activities: ["Draw two hands.", "Name three things you do with your hands.", "Show how you wash your hands properly."],
-    activitiesHindi: ["दो हाथों का चित्र बनाइए।", "हाथों से किए जाने वाले तीन काम बताइए।", "हाथ धोने का सही तरीका करके दिखाइए।"],
-    practiceQuestions: ["Name two things you do with your hands.", "Why should we wash our hands?", "How can you help someone using your hands?"],
-    practiceQuestionsHindi: ["हाथों से किए जाने वाले दो काम बताइए।", "हमें हाथ क्यों धोने चाहिए?", "आप अपने हाथों से किसी की मदद कैसे कर सकते हैं?"],
-    answers: ["We write and draw with our hands.", "We wash our hands to keep them clean.", "We can help by arranging things or sharing objects."],
-    answersHindi: ["हम हाथों से लिखते और चित्र बनाते हैं।", "हाथ साफ रखने के लिए उन्हें धोते हैं।", "हम चीज़ें व्यवस्थित करके या वस्तुएँ बाँटकर मदद कर सकते हैं।"],
-    revisionNotes: ["Hands help us perform many activities.", "We should keep our hands clean.", "Helping others is a good habit."],
-    revisionNotesHindi: ["हाथ अनेक काम करने में सहायता करते हैं।", "हमें अपने हाथ साफ रखने चाहिए।", "दूसरों की मदद करना अच्छी आदत है।"]
+const TOPICS = {
+  "1": {
+    English: [
+      "My Body and My Hands", "Greetings and Good Manners",
+      "Pictures Around Us", "People Who Help Us",
+      "A Day on the Farm", "Naming Words",
+      "Food We Eat", "Weather and Seasons", "Colours Around Us"
+    ],
+    Mathematics: [
+      "Numbers Around Us", "Counting Objects", "Numbers 1 to 10",
+      "Numbers 11 to 20", "Before, After and Between",
+      "Comparing Numbers", "Addition", "Subtraction",
+      "Shapes Around Us", "Patterns", "Sorting Objects",
+      "Length and Height", "Time and Daily Activities"
+    ],
+    Hindi: [
+      "स्वर", "व्यंजन", "वर्ण पहचान", "दो अक्षर वाले शब्द",
+      "तीन अक्षर वाले शब्द", "मात्राओं का परिचय", "आ की मात्रा",
+      "इ की मात्रा", "ई की मात्रा", "उ की मात्रा", "ऊ की मात्रा",
+      "ए की मात्रा", "ऐ की मात्रा", "ओ की मात्रा", "औ की मात्रा",
+      "शब्द बनाना", "सरल वाक्य", "चित्र देखकर बोलना", "छोटी कहानी"
+    ]
   },
 
-  {
-    title: "Lesson 2: Friendly Greetings",
-    introduction: "Greetings are polite words we use when meeting or speaking to people.",
-    introductionHindi: "अभिवादन के शब्दों का उपयोग हम लोगों से मिलते समय या बात करते समय करते हैं।",
-    story: "Aarav entered his classroom and greeted his teacher with a cheerful 'Good morning'. He smiled at his friends and said hello. His classroom felt welcoming.",
-    storyHindi: "आरव अपनी कक्षा में आया और उसने प्रसन्न होकर शिक्षक को 'सुप्रभात' कहा। उसने अपने मित्रों को देखकर नमस्ते कहा। कक्षा का वातावरण अच्छा हो गया।",
-    explanationEnglish: "We can say 'Hello', 'Good morning', 'Good afternoon' and 'Good evening'. We say 'Thank you' when someone helps us and 'Sorry' when we make a mistake.",
-    explanationHindi: "हम 'Hello', 'Good morning', 'Good afternoon' और 'Good evening' कह सकते हैं। कोई हमारी मदद करे तो हम 'Thank you' कहते हैं और गलती होने पर 'Sorry' कहते हैं।",
-    examples: ["Good morning, teacher.", "Hello, Riya!", "Thank you for helping me.", "Sorry, I made a mistake."],
-    examplesHindi: ["सुप्रभात, शिक्षक जी।", "नमस्ते, रिया!", "मेरी मदद करने के लिए धन्यवाद।", "क्षमा कीजिए, मुझसे गलती हुई।"],
-    activities: ["Greet three people politely.", "Practise saying thank you.", "Act out a short greeting conversation."],
-    activitiesHindi: ["तीन लोगों का विनम्रता से अभिवादन कीजिए।", "धन्यवाद कहना सीखिए।", "अभिवादन का छोटा संवाद प्रस्तुत कीजिए।"],
-    practiceQuestions: ["What do we say in the morning?", "When do we say thank you?", "Write one polite greeting."],
-    practiceQuestionsHindi: ["सुबह हम क्या कहते हैं?", "हम धन्यवाद कब कहते हैं?", "अभिवादन का एक विनम्र वाक्य लिखिए।"],
-    answers: ["Good morning.", "We say thank you when someone helps us.", "Hello!"],
-    answersHindi: ["सुप्रभात।", "जब कोई हमारी मदद करता है तब हम धन्यवाद कहते हैं।", "नमस्ते!"],
-    revisionNotes: ["Greetings show politeness.", "Use kind words when speaking.", "Say thank you when someone helps you."],
-    revisionNotesHindi: ["अभिवादन विनम्रता दर्शाते हैं।", "बात करते समय अच्छे शब्दों का प्रयोग करें।", "मदद मिलने पर धन्यवाद कहें।"]
+  "2": {
+    English: [
+      "My Family", "My School", "Naming Words", "Action Words",
+      "Describing Words", "One and Many", "Pronouns",
+      "Making Sentences", "Reading a Story", "Writing Sentences",
+      "Opposite Words", "Position Words", "Picture Description"
+    ],
+    Mathematics: [
+      "Numbers up to 100", "Place Value", "Comparing Numbers",
+      "Addition", "Subtraction", "Multiplication as Groups",
+      "Division as Sharing", "Shapes", "Patterns",
+      "Measurement", "Time", "Money"
+    ],
+    Hindi: [
+      "वर्णमाला", "स्वर और व्यंजन", "मात्राओं की पहचान",
+      "आ की मात्रा", "इ और ई की मात्रा", "उ और ऊ की मात्रा",
+      "ए और ऐ की मात्रा", "ओ और औ की मात्रा", "अनुस्वार",
+      "अनुनासिक", "संयुक्त अक्षर", "शब्द निर्माण",
+      "संज्ञा का परिचय", "सर्वनाम का परिचय", "क्रिया शब्द",
+      "विशेषण शब्द", "वचन", "लिंग", "विलोम शब्द",
+      "समान अर्थ वाले शब्द", "वाक्य रचना", "चित्र वर्णन",
+      "कहानी पढ़ना", "कविता पढ़ना", "अनुच्छेद लेखन", "पुनरावृत्ति"
+    ]
   },
 
-  {
-    title: "Lesson 3: Looking at Pictures",
-    introduction: "Pictures tell us about people, places, animals and activities. We can observe a picture and describe what we see.",
-    introductionHindi: "चित्र हमें लोगों, स्थानों, जानवरों और गतिविधियों के बारे में बताते हैं। हम चित्र देखकर उसमें दिखाई देने वाली चीज़ों का वर्णन कर सकते हैं।",
-    story: "Mina saw a picture of a garden. She noticed colourful flowers, a butterfly and two children playing. She told her friend what she could see.",
-    storyHindi: "मीना ने एक बगीचे का चित्र देखा। उसने रंग-बिरंगे फूल, एक तितली और खेलते हुए दो बच्चों को देखा। उसने अपने मित्र को चित्र के बारे में बताया।",
-    explanationEnglish: "When we look at a picture, we can name objects, describe colours and talk about actions. We can make simple sentences using words such as 'is', 'are' and 'has'.",
-    explanationHindi: "चित्र देखते समय हम वस्तुओं के नाम बता सकते हैं, रंगों का वर्णन कर सकते हैं और गतिविधियों के बारे में बोल सकते हैं। हम 'is', 'are' और 'has' जैसे शब्दों से सरल वाक्य बना सकते हैं।",
-    examples: ["The sun is bright.", "The girl has a red ball.", "Two birds are flying.", "The flowers are colourful."],
-    examplesHindi: ["सूरज चमक रहा है।", "लड़की के पास लाल गेंद है।", "दो पक्षी उड़ रहे हैं।", "फूल रंग-बिरंगे हैं।"],
-    activities: ["Draw a garden and describe it.", "Find five objects in a picture.", "Tell a friend what is happening in a picture."],
-    activitiesHindi: ["बगीचे का चित्र बनाकर उसका वर्णन कीजिए।", "किसी चित्र में पाँच वस्तुएँ पहचानिए।", "मित्र को बताइए कि चित्र में क्या हो रहा है।"],
-    practiceQuestions: ["What can a picture show us?", "Make a sentence about a bird.", "Name two colours you can see around you."],
-    practiceQuestionsHindi: ["चित्र हमें क्या दिखा सकता है?", "पक्षी के बारे में एक वाक्य बनाइए।", "अपने आसपास दिखाई देने वाले दो रंगों के नाम बताइए।"],
-    answers: ["A picture can show people, places and activities.", "The bird is flying.", "Answers may vary."],
-    answersHindi: ["चित्र लोगों, स्थानों और गतिविधियों को दिखा सकता है।", "पक्षी उड़ रहा है।", "उत्तर अलग-अलग हो सकते हैं।"],
-    revisionNotes: ["Observe pictures carefully.", "Name objects and colours.", "Use simple sentences to describe a picture."],
-    revisionNotesHindi: ["चित्रों को ध्यान से देखिए।", "वस्तुओं और रंगों के नाम बताइए।", "चित्र का वर्णन सरल वाक्यों में कीजिए।"]
+  "3": {
+    English: [
+      "People and Relationships", "Our Wonderful World",
+      "Naming and Describing Words", "Action Words",
+      "Pronouns and Sentences", "Reading for Meaning",
+      "Stories and Characters", "Poems and Rhymes",
+      "Punctuation", "Word Building", "Picture Composition",
+      "Creative Writing"
+    ],
+    Mathematics: [
+      "Numbers and Place Value", "Addition Strategies",
+      "Subtraction Strategies", "Multiplication",
+      "Division and Equal Sharing", "Fractions",
+      "Shapes and Patterns", "Lines and Designs",
+      "Length and Measurement", "Weight and Capacity",
+      "Time and Calendar", "Money", "Data Handling",
+      "Mathematics in Daily Life"
+    ],
+    Hindi: [
+      "वर्ण और मात्राएँ", "शब्द और वाक्य", "संज्ञा",
+      "सर्वनाम", "क्रिया", "विशेषण", "लिंग",
+      "वचन", "पर्यायवाची शब्द", "विलोम शब्द",
+      "अनेक शब्दों के लिए एक शब्द", "मुहावरों का परिचय",
+      "विराम चिह्न", "कहानी लेखन", "चित्र वर्णन",
+      "पत्र लेखन", "कविता की समझ", "अनुच्छेद लेखन"
+    ],
+    "Environmental Studies": [
+      "My Family and Community", "Food and Nutrition",
+      "Water in Our Lives", "Plants Around Us",
+      "Animals and Their Homes", "Our Body and Health",
+      "Houses and Shelter", "Travel and Transport",
+      "Work Around Us", "Air and Weather",
+      "Keeping Our Surroundings Clean", "Caring for Nature"
+    ]
   },
 
-  {
-    title: "Lesson 4: The Clever Shopkeeper",
-    introduction: "Stories help us imagine situations, understand characters and learn new words.",
-    introductionHindi: "कहानियाँ हमें परिस्थितियों की कल्पना करने, पात्रों को समझने और नए शब्द सीखने में मदद करती हैं।",
-    story: "A shopkeeper had a small shop. One day, a child came looking for a notebook. The shopkeeper listened carefully, found the right notebook and wished the child a happy day.",
-    storyHindi: "एक दुकानदार की छोटी-सी दुकान थी। एक दिन एक बच्चा कॉपी लेने आया। दुकानदार ने उसकी बात ध्यान से सुनी, सही कॉपी दी और उसे अच्छे दिन की शुभकामना दी।",
-    explanationEnglish: "A story has characters and events. Characters are the people or animals in a story. Events tell us what happens. We can describe a character using words such as kind, helpful and clever.",
-    explanationHindi: "कहानी में पात्र और घटनाएँ होती हैं। पात्र वे लोग या जानवर होते हैं जिनके बारे में कहानी बताती है। घटनाएँ बताती हैं कि क्या हुआ। हम दयालु, मददगार और समझदार जैसे शब्दों से पात्रों का वर्णन कर सकते हैं।",
-    examples: ["The shopkeeper was helpful.", "The child bought a notebook.", "The shop was small.", "The shopkeeper listened carefully."],
-    examplesHindi: ["दुकानदार मददगार था।", "बच्चे ने कॉपी खरीदी।", "दुकान छोटी थी।", "दुकानदार ने ध्यान से सुना।"],
-    activities: ["Draw a small shop.", "Act as a shopkeeper and customer.", "Name two helpful actions."],
-    activitiesHindi: ["एक छोटी दुकान का चित्र बनाइए।", "दुकानदार और ग्राहक का अभिनय कीजिए।", "मदद करने वाले दो काम बताइए।"],
-    practiceQuestions: ["Who are characters in a story?", "Where did the child go?", "What made the shopkeeper helpful?"],
-    practiceQuestionsHindi: ["कहानी के पात्र कौन होते हैं?", "बच्चा कहाँ गया?", "दुकानदार मददगार कैसे था?"],
-    answers: ["Characters are the people or animals in a story.", "The child went to a shop.", "The shopkeeper listened and helped the child."],
-    answersHindi: ["कहानी में पात्र लोग या जानवर होते हैं।", "बच्चा दुकान पर गया।", "दुकानदार ने बच्चे की बात सुनकर उसकी मदद की।"],
-    revisionNotes: ["Stories have characters and events.", "We can describe characters.", "Listening carefully is helpful."],
-    revisionNotesHindi: ["कहानियों में पात्र और घटनाएँ होती हैं।", "हम पात्रों का वर्णन कर सकते हैं।", "ध्यान से सुनना उपयोगी है।"]
+  "4": {
+    English: [
+      "Understanding Stories", "People and Places",
+      "Nouns and Pronouns", "Verbs and Tenses",
+      "Adjectives and Adverbs", "Sentence Building",
+      "Reading Comprehension", "Poetry and Imagination",
+      "Punctuation and Grammar", "Paragraph Writing",
+      "Letter Writing", "Creative Expression"
+    ],
+    Mathematics: [
+      "Large Numbers", "Place Value and Comparison",
+      "Addition and Subtraction", "Multiplication",
+      "Division", "Fractions", "Patterns",
+      "Geometry and Shapes", "Angles and Lines",
+      "Measurement", "Perimeter", "Time",
+      "Money and Data", "Mathematical Reasoning"
+    ],
+    Hindi: [
+      "भाषा और व्याकरण", "संज्ञा और उसके भेद",
+      "सर्वनाम", "विशेषण", "क्रिया और काल",
+      "लिंग और वचन", "पर्यायवाची शब्द", "विलोम शब्द",
+      "मुहावरे", "विराम चिह्न", "अनुच्छेद लेखन",
+      "पत्र लेखन", "कहानी लेखन"
+    ],
+    "Environmental Studies": [
+      "Living and Non-living Things", "Food and Farming",
+      "Water and Its Uses", "Plants and Their Parts",
+      "Animals and Habitats", "Human Body and Health",
+      "Homes and Materials", "Transport and Communication",
+      "Our Environment", "Community and Cooperation"
+    ]
   },
 
-  {
-    title: "Lesson 5: A Day on the Farm",
-    introduction: "A farm is a place where crops may be grown and animals may be cared for.",
-    introductionHindi: "खेत या फार्म वह स्थान है जहाँ फसलें उगाई जाती हैं और जानवरों की देखभाल की जा सकती है।",
-    story: "Neha visited her uncle's farm. She saw a cow, a goat and some hens. She also saw green plants growing in the field. Her uncle explained how farmers care for crops.",
-    storyHindi: "नेहा अपने चाचा के फार्म पर गई। उसने गाय, बकरी और कुछ मुर्गियाँ देखीं। उसने खेत में हरे पौधे भी देखे। उसके चाचा ने बताया कि किसान फसलों की देखभाल कैसे करते हैं।",
-    explanationEnglish: "A farm may have animals, plants and fields. Farmers grow crops and look after them. Animals on farms need food, water and care.",
-    explanationHindi: "फार्म पर जानवर, पौधे और खेत हो सकते हैं। किसान फसलें उगाते और उनकी देखभाल करते हैं। फार्म के जानवरों को भोजन, पानी और देखभाल की आवश्यकता होती है।",
-    examples: ["A cow gives milk.", "A hen lays eggs.", "Farmers grow crops.", "Plants need water and sunlight."],
-    examplesHindi: ["गाय दूध देती है।", "मुर्गी अंडे देती है।", "किसान फसलें उगाते हैं।", "पौधों को पानी और धूप चाहिए।"],
-    activities: ["Draw a farm.", "Name three farm animals.", "Talk about a crop you know."],
-    activitiesHindi: ["एक फार्म का चित्र बनाइए।", "तीन पालतू फार्म जानवरों के नाम बताइए।", "अपनी जानकारी की किसी एक फसल के बारे में बताइए।"],
-    practiceQuestions: ["Name two animals found on a farm.", "Who grows crops?", "What do plants need to grow?"],
-    practiceQuestionsHindi: ["फार्म पर पाए जाने वाले दो जानवरों के नाम बताइए।", "फसलें कौन उगाता है?", "पौधों को बढ़ने के लिए क्या चाहिए?"],
-    answers: ["A cow and a hen.", "Farmers grow crops.", "Plants need water, air and sunlight."],
-    answersHindi: ["गाय और मुर्गी।", "किसान फसलें उगाते हैं।", "पौधों को पानी, हवा और धूप चाहिए।"],
-    revisionNotes: ["Farms may have plants and animals.", "Farmers grow crops.", "Animals need proper care."],
-    revisionNotesHindi: ["फार्म पर पौधे और जानवर हो सकते हैं।", "किसान फसलें उगाते हैं।", "जानवरों की उचित देखभाल करनी चाहिए।"]
-  },
-
-  {
-    title: "Lesson 6: Words Around Us",
-    introduction: "We see and use many objects every day. Learning their names helps us speak and write clearly.",
-    introductionHindi: "हम रोज़ अनेक वस्तुएँ देखते और उपयोग करते हैं। उनके नाम सीखने से हमें स्पष्ट बोलने और लिखने में मदद मिलती है।",
-    story: "Rohan started a word hunt in his room. He found a table, a chair, a book and a pencil. He wrote their names in his notebook.",
-    storyHindi: "रोहन ने अपने कमरे में शब्द खोजने का खेल शुरू किया। उसे मेज़, कुर्सी, किताब और पेंसिल मिली। उसने उनके नाम अपनी कॉपी में लिखे।",
-    explanationEnglish: "Naming words tell us the names of people, places, animals and things. Examples include teacher, school, rabbit and pencil.",
-    explanationHindi: "नाम बताने वाले शब्द लोगों, स्थानों, जानवरों और वस्तुओं के नाम बताते हैं। जैसे शिक्षक, विद्यालय, खरगोश और पेंसिल।",
-    examples: ["Teacher", "School", "Rabbit", "Pencil"],
-    examplesHindi: ["शिक्षक", "विद्यालय", "खरगोश", "पेंसिल"],
-    activities: ["Find five naming words at home.", "Draw an object and write its name.", "Sort words into people, places and things."],
-    activitiesHindi: ["घर में पाँच नाम बताने वाले शब्द खोजिए।", "किसी वस्तु का चित्र बनाकर उसका नाम लिखिए।", "शब्दों को व्यक्ति, स्थान और वस्तु के समूहों में बाँटिए।"],
-    practiceQuestions: ["What is a naming word?", "Write two names of things.", "Is 'school' a person, place or thing?"],
-    practiceQuestionsHindi: ["नाम बताने वाला शब्द क्या होता है?", "दो वस्तुओं के नाम लिखिए।", "क्या 'school' व्यक्ति, स्थान या वस्तु है?"],
-    answers: ["A naming word tells us the name of a person, place, animal or thing.", "Book and pencil.", "School is a place."],
-    answersHindi: ["नाम बताने वाला शब्द व्यक्ति, स्थान, जानवर या वस्तु का नाम बताता है।", "किताब और पेंसिल।", "विद्यालय एक स्थान है।"],
-    revisionNotes: ["Naming words tell us names.", "People, places, animals and things have names.", "Observe objects around you to learn new words."],
-    revisionNotesHindi: ["नाम बताने वाले शब्द नाम बताते हैं।", "लोगों, स्थानों, जानवरों और वस्तुओं के नाम होते हैं।", "नए शब्द सीखने के लिए आसपास की वस्तुओं को देखें।"]
-  },
-
-  {
-    title: "Lesson 7: Food We Enjoy",
-    introduction: "Food gives us energy and helps us grow. Different people enjoy different kinds of food.",
-    introductionHindi: "भोजन हमें ऊर्जा देता है और बढ़ने में मदद करता है। अलग-अलग लोग अलग-अलग प्रकार का भोजन पसंद करते हैं।",
-    story: "A family prepared lunch together. Mother washed vegetables, father made chapatis and the children arranged the plates. Everyone enjoyed eating together.",
-    storyHindi: "एक परिवार ने मिलकर दोपहर का भोजन तैयार किया। माँ ने सब्ज़ियाँ धोईं, पिता ने रोटियाँ बनाईं और बच्चों ने प्लेटें सजाईं। सभी ने साथ बैठकर भोजन किया।",
-    explanationEnglish: "Food can include fruits, vegetables, grains, pulses and other items. We should eat a variety of foods, drink clean water and wash our hands before meals.",
-    explanationHindi: "भोजन में फल, सब्ज़ियाँ, अनाज, दालें और अन्य चीज़ें शामिल हो सकती हैं। हमें अलग-अलग प्रकार का भोजन खाना चाहिए, साफ पानी पीना चाहिए और भोजन से पहले हाथ धोने चाहिए।",
-    examples: ["Apples are fruits.", "Carrots are vegetables.", "Rice is a grain.", "Dal is made from pulses."],
-    examplesHindi: ["सेब फल हैं।", "गाजर सब्ज़ी है।", "चावल एक अनाज है।", "दाल दलहनों से बनती है।"],
-    activities: ["Draw your favourite meal.", "Name three fruits.", "Make a list of foods eaten at home."],
-    activitiesHindi: ["अपने पसंदीदा भोजन का चित्र बनाइए।", "तीन फलों के नाम बताइए।", "घर में खाए जाने वाले खाद्य पदार्थों की सूची बनाइए।"],
-    practiceQuestions: ["Why do we need food?", "Name two fruits.", "What should we do before eating?"],
-    practiceQuestionsHindi: ["हमें भोजन की आवश्यकता क्यों होती है?", "दो फलों के नाम बताइए।", "खाने से पहले हमें क्या करना चाहिए?"],
-    answers: ["Food gives us energy and helps us grow.", "Apple and banana.", "We should wash our hands."],
-    answersHindi: ["भोजन हमें ऊर्जा देता है और बढ़ने में मदद करता है।", "सेब और केला।", "हमें अपने हाथ धोने चाहिए।"],
-    revisionNotes: ["Food gives us energy.", "Different foods provide different nutrients.", "Clean hands and clean water are important."],
-    revisionNotesHindi: ["भोजन हमें ऊर्जा देता है।", "अलग-अलग खाद्य पदार्थ अलग-अलग पोषक तत्व देते हैं।", "साफ हाथ और साफ पानी महत्वपूर्ण हैं।"]
-  },
-
-  {
-    title: "Lesson 8: The Four Seasons",
-    introduction: "Weather changes during the year. We experience different seasons and notice changes around us.",
-    introductionHindi: "वर्ष भर मौसम बदलता रहता है। हम अलग-अलग ऋतुओं का अनुभव करते हैं और अपने आसपास बदलाव देखते हैं।",
-    story: "During summer, Anaya enjoyed the bright sunshine. When the rainy season arrived, she watched raindrops from her window. In winter, she wore warm clothes.",
-    storyHindi: "गर्मी के दिनों में अनाया तेज़ धूप का आनंद लेती थी। वर्षा ऋतु आने पर वह खिड़की से बारिश की बूँदें देखती थी। सर्दियों में वह गर्म कपड़े पहनती थी।",
-    explanationEnglish: "Different seasons bring different kinds of weather. Summer is often hot, the rainy season brings rain, and winter is often cool or cold. Clothes and daily activities may change with the weather.",
-    explanationHindi: "अलग-अलग ऋतुओं में अलग प्रकार का मौसम होता है। गर्मी अक्सर गर्म होती है, वर्षा ऋतु में बारिश होती है और सर्दी में मौसम ठंडा होता है। मौसम के अनुसार कपड़े और दैनिक गतिविधियाँ बदल सकती हैं।",
-    examples: ["We may use an umbrella in the rain.", "We wear warm clothes in winter.", "We drink water during hot weather.", "Plants receive rainwater."],
-    examplesHindi: ["बारिश में हम छाते का उपयोग कर सकते हैं।", "सर्दियों में हम गर्म कपड़े पहनते हैं।", "गर्म मौसम में हम पानी पीते हैं।", "पौधों को वर्षा का पानी मिलता है।"],
-    activities: ["Draw a sunny day and a rainy day.", "Name clothes worn in winter.", "Observe today's weather."],
-    activitiesHindi: ["धूप वाले दिन और बरसात वाले दिन का चित्र बनाइए।", "सर्दियों में पहने जाने वाले कपड़ों के नाम बताइए।", "आज के मौसम का अवलोकन कीजिए।"],
-    practiceQuestions: ["Which season is often hot?", "What can we use when it rains?", "What kind of clothes do we wear in winter?"],
-    practiceQuestionsHindi: ["कौन-सी ऋतु अक्सर गर्म होती है?", "बारिश होने पर हम किसका उपयोग कर सकते हैं?", "सर्दियों में हम किस प्रकार के कपड़े पहनते हैं?"],
-    answers: ["Summer.", "An umbrella or raincoat.", "Warm clothes."],
-    answersHindi: ["गर्मी।", "छाता या रेनकोट।", "गर्म कपड़े।"],
-    revisionNotes: ["Weather changes during the year.", "Seasons have different weather.", "We can choose suitable clothes for the weather."],
-    revisionNotesHindi: ["वर्ष भर मौसम बदलता रहता है।", "अलग-अलग ऋतुओं में अलग मौसम होता है।", "हम मौसम के अनुसार कपड़े चुन सकते हैं।"]
-  },
-
-  {
-    title: "Lesson 9: Colours in the Sky",
-    introduction: "The world around us has many colours. We can observe colours in nature, objects and pictures.",
-    introductionHindi: "हमारी दुनिया में अनेक रंग हैं। हम प्रकृति, वस्तुओं और चित्रों में रंगों को देख सकते हैं।",
-    story: "After a rainy day, Isha noticed a rainbow in the sky. She saw different colours and tried to name them. She painted a rainbow in her drawing book.",
-    storyHindi: "बारिश के बाद ईशा ने आकाश में इंद्रधनुष देखा। उसने उसमें अलग-अलग रंग देखे और उनके नाम बताने की कोशिश की। उसने अपनी चित्र-पुस्तिका में इंद्रधनुष बनाया।",
-    explanationEnglish: "Colours help us describe things. Common colour names include red, blue, yellow, green, orange and violet. We can use colour words to make our descriptions more interesting.",
-    explanationHindi: "रंग हमें वस्तुओं का वर्णन करने में मदद करते हैं। लाल, नीला, पीला, हरा, नारंगी और बैंगनी सामान्य रंगों के नाम हैं। रंगों के शब्दों से हमारा वर्णन अधिक रोचक बनता है।",
-    examples: ["The sky looks blue.", "A leaf is green.", "A banana is yellow.", "An orange is orange."],
-    examplesHindi: ["आकाश नीला दिखाई देता है।", "पत्ता हरा होता है।", "केला पीला होता है।", "संतरा नारंगी होता है।"],
-    activities: ["Draw a rainbow.", "Find five colours around you.", "Colour a picture and name its colours."],
-    activitiesHindi: ["इंद्रधनुष का चित्र बनाइए।", "अपने आसपास पाँच रंग खोजिए।", "चित्र में रंग भरकर उनके नाम लिखिए।"],
-    practiceQuestions: ["Name three colours.", "What colour is a leaf?", "Where can we see a rainbow?"],
-    practiceQuestionsHindi: ["तीन रंगों के नाम बताइए।", "पत्ता किस रंग का होता है?", "हम इंद्रधनुष कहाँ देख सकते हैं?"],
-    answers: ["Red, blue and yellow.", "Green.", "We can see a rainbow in the sky."],
-    answersHindi: ["लाल, नीला और पीला।", "हरा।", "हम आकाश में इंद्रधनुष देख सकते हैं।"],
-    revisionNotes: ["Colours help describe objects.", "Learn the names of common colours.", "Observe colours in nature."],
-    revisionNotesHindi: ["रंग वस्तुओं का वर्णन करने में मदद करते हैं।", "सामान्य रंगों के नाम सीखें।", "प्रकृति में रंगों का अवलोकन करें।"]
-  }
-];
-
-/* ---------------------------------------------------------
-   GENERAL LESSONS FOR OTHER SUBJECTS AND CLASSES
-   These are temporary introductory lessons, not unique
-   chapter-by-chapter content yet.
---------------------------------------------------------- */
-
-const GENERAL_LESSONS = {
-  English: {
-    introduction: "Language helps us share our thoughts, feelings and ideas.",
-    introductionHindi: "भाषा हमें अपने विचारों और भावनाओं को व्यक्त करने में मदद करती है।",
-    story: "A child discovers new words by reading, listening and speaking every day.",
-    storyHindi: "एक बच्चा रोज़ पढ़कर, सुनकर और बोलकर नए शब्द सीखता है।",
-    explanationEnglish: "Words combine to form sentences. Reading and writing help us communicate.",
-    explanationHindi: "शब्द मिलकर वाक्य बनाते हैं। पढ़ना और लिखना हमें संवाद करने में मदद करते हैं।",
-    examples: ["I like reading.", "The bird can fly."],
-    examplesHindi: ["मुझे पढ़ना पसंद है।", "पक्षी उड़ सकता है।"],
-    activities: ["Write five new words.", "Read a short story."],
-    activitiesHindi: ["पाँच नए शब्द लिखिए।", "एक छोटी कहानी पढ़िए।"],
-    practiceQuestions: ["Why do we use language?", "Write a sentence about your school."],
-    practiceQuestionsHindi: ["हम भाषा का उपयोग क्यों करते हैं?", "अपने विद्यालय के बारे में एक वाक्य लिखिए।"],
-    answers: ["To communicate our thoughts and ideas.", "Answers may vary."],
-    answersHindi: ["अपने विचार और बातें व्यक्त करने के लिए।", "उत्तर अलग-अलग हो सकते हैं।"],
-    revisionNotes: ["Words form sentences.", "Reading and writing are useful language skills."],
-    revisionNotesHindi: ["शब्दों से वाक्य बनते हैं।", "पढ़ना और लिखना उपयोगी भाषा कौशल हैं।"]
-  },
-  Hindi: {
-    introduction: "Hindi helps us express our thoughts and experiences.",
-    introductionHindi: "हिंदी हमें अपने विचार और अनुभव व्यक्त करने में मदद करती है।",
-    story: "A child learns new Hindi words and uses them in simple sentences.",
-    storyHindi: "एक बच्चा नए हिंदी शब्द सीखता है और उनसे सरल वाक्य बनाता है।",
-    explanationEnglish: "Hindi is written in the Devanagari script. Letters form words and words form sentences.",
-    explanationHindi: "हिंदी देवनागरी लिपि में लिखी जाती है। वर्णों से शब्द और शब्दों से वाक्य बनते हैं।",
-    examples: ["कमल", "मेरा घर सुंदर है।"],
-    examplesHindi: ["कमल", "मेरा घर सुंदर है।"],
-    activities: ["Write five Hindi words.", "Make a sentence using पुस्तक."],
-    activitiesHindi: ["पाँच हिंदी शब्द लिखिए।", "पुस्तक शब्द से वाक्य बनाइए।"],
-    practiceQuestions: ["Which script is used for Hindi?", "Write three Hindi words."],
-    practiceQuestionsHindi: ["हिंदी किस लिपि में लिखी जाती है?", "तीन हिंदी शब्द लिखिए।"],
-    answers: ["Devanagari.", "Answers may vary."],
-    answersHindi: ["देवनागरी लिपि।", "उत्तर अलग-अलग हो सकते हैं।"],
-    revisionNotes: ["Hindi uses Devanagari.", "Letters form words."],
-    revisionNotesHindi: ["हिंदी में देवनागरी लिपि का उपयोग होता है।", "वर्णों से शब्द बनते हैं।"]
-  },
-  Mathematics: {
-    introduction: "Mathematics helps us understand numbers, shapes, patterns and measurements.",
-    introductionHindi: "गणित हमें संख्याओं, आकृतियों, पैटर्न और माप को समझने में मदद करता है।",
-    story: "A child counts objects, makes groups and discovers mathematics in everyday life.",
-    storyHindi: "एक बच्चा वस्तुएँ गिनता है, समूह बनाता है और रोज़मर्रा के जीवन में गणित सीखता है।",
-    explanationEnglish: "Numbers represent quantities. Addition combines quantities and subtraction finds differences.",
-    explanationHindi: "संख्याएँ मात्रा दर्शाती हैं। जोड़ से मात्राएँ मिलती हैं और घटाव से अंतर पता चलता है।",
-    examples: ["6 + 4 = 10", "12 - 5 = 7"],
-    examplesHindi: ["6 + 4 = 10", "12 - 5 = 7"],
-    activities: ["Count objects around you.", "Draw four shapes."],
-    activitiesHindi: ["अपने आसपास वस्तुएँ गिनिए।", "चार आकृतियाँ बनाइए।"],
-    practiceQuestions: ["What is 8 + 7?", "What is 15 - 6?"],
-    practiceQuestionsHindi: ["8 + 7 कितना है?", "15 - 6 कितना है?"],
-    answers: ["15", "9"],
-    answersHindi: ["15", "9"],
-    revisionNotes: ["Numbers represent quantities.", "Addition combines quantities."],
-    revisionNotesHindi: ["संख्याएँ मात्रा दर्शाती हैं।", "जोड़ से मात्राएँ मिलती हैं।"]
-  },
-  "Environmental Studies": {
-    introduction: "Our world includes people, plants, animals and places.",
-    introductionHindi: "हमारी दुनिया में लोग, पौधे, जानवर और अनेक स्थान शामिल हैं।",
-    story: "A child observes trees, birds and water while walking with family.",
-    storyHindi: "एक बच्चा परिवार के साथ घूमते हुए पेड़ों, पक्षियों और पानी का अवलोकन करता है।",
-    explanationEnglish: "Living things need suitable conditions to survive. Natural resources should be used carefully.",
-    explanationHindi: "जीवों को जीवित रहने के लिए अनुकूल परिस्थितियों की आवश्यकता होती है। प्राकृतिक संसाधनों का सावधानी से उपयोग करना चाहिए।",
-    examples: ["Plants need water.", "Birds build nests."],
-    examplesHindi: ["पौधों को पानी चाहिए।", "पक्षी घोंसले बनाते हैं।"],
-    activities: ["Observe a plant.", "Name five living things."],
-    activitiesHindi: ["किसी पौधे का अवलोकन कीजिए।", "पाँच सजीव चीज़ों के नाम बताइए।"],
-    practiceQuestions: ["Name three living things.", "Why do plants need water?"],
-    practiceQuestionsHindi: ["तीन सजीव चीज़ों के नाम बताइए।", "पौधों को पानी क्यों चाहिए?"],
-    answers: ["People, animals and plants.", "Water helps plants grow."],
-    answersHindi: ["मनुष्य, जानवर और पौधे।", "पानी पौधों को बढ़ने में मदद करता है।"],
-    revisionNotes: ["Living things need suitable conditions.", "Protect natural resources."],
-    revisionNotesHindi: ["जीवों को अनुकूल परिस्थितियों की आवश्यकता होती है।", "प्राकृतिक संसाधनों की रक्षा करें।"]
+  "5": {
+    English: [
+      "Reading and Understanding", "Stories and Messages",
+      "Parts of Speech", "Tenses",
+      "Sentence Structure", "Vocabulary Development",
+      "Poetry and Appreciation", "Paragraph Writing",
+      "Letter and Message Writing", "Creative Composition"
+    ],
+    Mathematics: [
+      "Numbers and Numeration", "Operations with Large Numbers",
+      "Factors and Multiples", "Fractions",
+      "Decimals", "Patterns and Sequences",
+      "Shapes and Geometry", "Angles",
+      "Measurement and Conversion", "Perimeter and Area",
+      "Time and Distance", "Money and Bills",
+      "Data Handling", "Logical Reasoning", "Mathematics in Life"
+    ],
+    Hindi: [
+      "भाषा और व्याकरण", "संज्ञा", "सर्वनाम", "विशेषण",
+      "क्रिया और काल", "लिंग और वचन", "कारक का परिचय",
+      "पर्यायवाची और विलोम", "मुहावरे और लोकोक्तियाँ",
+      "पत्र और अनुच्छेद लेखन", "कहानी लेखन", "अपठित गद्यांश"
+    ],
+    "Environmental Studies": [
+      "Our Natural Environment", "Plants and Their Importance",
+      "Animals and Adaptations", "Food and Health",
+      "Water Resources", "Air and Weather",
+      "Our Earth and Its Resources", "People and Communities",
+      "Travel and Communication", "Environmental Protection"
+    ]
   }
 };
 
 /* ---------------------------------------------------------
-   BUILD CURRICULUM IN THE FORMAT USED BY study-material.html
+   BILINGUAL CONTENT BUILDER
+--------------------------------------------------------- */
+
+const SUBJECT_INTRO = {
+  English: {
+    en: "English helps us communicate, read, write and understand ideas. In this lesson, we explore the topic through examples and activities.",
+    hi: "अंग्रेज़ी हमें बातचीत करने, पढ़ने, लिखने और विचार समझने में मदद करती है। इस पाठ में हम उदाहरणों और गतिविधियों के माध्यम से विषय सीखेंगे।"
+  },
+  Hindi: {
+    en: "Hindi helps us communicate through words, sentences, stories and poems. We practise reading, writing and expressing ideas.",
+    hi: "हिंदी शब्दों, वाक्यों, कहानियों और कविताओं के माध्यम से संवाद करना सिखाती है। हम पढ़ने, लिखने और विचार व्यक्त करने का अभ्यास करते हैं।"
+  },
+  Mathematics: {
+    en: "Mathematics helps us understand numbers, patterns, shapes and measurements. We use mathematical thinking to solve everyday problems.",
+    hi: "गणित हमें संख्याएँ, पैटर्न, आकृतियाँ और माप समझने में मदद करता है। हम रोज़मर्रा की समस्याएँ हल करने के लिए गणितीय सोच का उपयोग करते हैं।"
+  },
+  "Environmental Studies": {
+    en: "Environmental Studies helps us understand people, plants, animals and the world around us. Observation and questions help us learn.",
+    hi: "पर्यावरण अध्ययन हमें लोगों, पौधों, जानवरों और अपने आसपास की दुनिया को समझने में मदद करता है। अवलोकन और प्रश्न पूछने से हम सीखते हैं।"
+  }
+};
+
+function makeLesson(classNumber, subject, topic, index) {
+  const grade = Number(classNumber);
+  const intro = SUBJECT_INTRO[subject];
+
+  const gradeDescription = [
+    "",
+    "simple ideas and familiar examples",
+    "simple explanations and everyday examples",
+    "clear concepts and practical examples",
+    "connected ideas and problem-solving",
+    "deeper understanding and independent thinking"
+  ][grade];
+
+  let explanationEnglish = "";
+  let explanationHindi = "";
+  let examples = [];
+  let examplesHindi = [];
+  let activities = [];
+  let activitiesHindi = [];
+  let questions = [];
+  let questionsHindi = [];
+  let answers = [];
+  let answersHindi = [];
+  let revision = [];
+  let revisionHindi = [];
+
+  if (subject === "Mathematics") {
+    explanationEnglish =
+      topic + " is an important part of mathematics. We can understand it by observing objects, identifying patterns and solving problems. Start with small examples, explain each step and check whether the answer makes sense. As you practise, try to solve similar problems independently.";
+
+    explanationHindi =
+      topic + " गणित का एक महत्वपूर्ण भाग है। वस्तुओं का अवलोकन करके, पैटर्न पहचानकर और प्रश्न हल करके इसे समझा जा सकता है। छोटे उदाहरणों से शुरुआत करें, हर चरण को समझें और उत्तर की जाँच करें। अभ्यास से आप इसी प्रकार के प्रश्न स्वयं हल कर पाएँगे।";
+
+    examples = [
+      "Observe and identify an example of " + topic + " around you.",
+      "Draw a picture to explain " + topic + ".",
+      "Create your own small problem based on " + topic + ".",
+      "Explain the steps used to find your answer."
+    ];
+
+    examplesHindi = [
+      "अपने आसपास " + topic + " का एक उदाहरण खोजिए।",
+      topic + " को समझाने के लिए चित्र बनाइए।",
+      topic + " पर अपना एक छोटा प्रश्न बनाइए।",
+      "उत्तर निकालने के चरण समझाइए।"
+    ];
+
+    activities = [
+      "Use household objects to explore " + topic + ".",
+      "Draw or write two examples.",
+      "Make a small practice question and solve it.",
+      "Explain your method to a classmate."
+    ];
+
+    activitiesHindi = [
+      "घर की वस्तुओं से " + topic + " को समझिए।",
+      "दो उदाहरण बनाइए या लिखिए।",
+      "एक छोटा अभ्यास प्रश्न बनाकर हल कीजिए।",
+      "अपना तरीका किसी सहपाठी को समझाइए।"
+    ];
+
+    questions = [
+      "What does " + topic + " mean?",
+      "Where can you use " + topic + " in daily life?",
+      "Create one example related to " + topic + ".",
+      "How can you check your answer?"
+    ];
+
+    questionsHindi = [
+      topic + " का क्या अर्थ है?",
+      दैनिक जीवन में " + topic + " का उपयोग कहाँ हो सकता है?",
+      topic + " से जुड़ा एक उदाहरण बनाइए।",
+      आप अपने उत्तर की जाँच कैसे करेंगे?"
+    ];
+
+    answers = [
+      "It is a mathematical idea that can be explored using examples.",
+      "It can be used when counting, comparing or solving everyday problems.",
+      "Answers will vary. Students should show their own example.",
+      "Repeat the steps or use another method to check."
+    ];
+
+    answersHindi = [
+      "यह गणितीय विचार है जिसे उदाहरणों से समझा जा सकता है।",
+      "इसका उपयोग गिनने, तुलना करने या दैनिक समस्याएँ हल करने में हो सकता है।",
+      "उत्तर अलग-अलग हो सकते हैं। विद्यार्थी अपना उदाहरण दें।",
+      "चरण दोहराकर या दूसरी विधि से उत्तर जाँच सकते हैं।"
+    ];
+
+    revision = [
+      topic + " is the main idea of this lesson.",
+      "Use examples and diagrams to understand the concept.",
+      "Practise questions and check each answer."
+    ];
+
+    revisionHindi = [
+      topic + " इस पाठ का मुख्य विचार है।",
+      "विषय समझने के लिए उदाहरण और चित्र उपयोग करें।",
+      "प्रश्नों का अभ्यास करें और हर उत्तर जाँचें।"
+    ];
+  }
+
+  else if (subject === "Environmental Studies") {
+    explanationEnglish =
+      topic + " is connected to the world around us. We can learn about it by observing our surroundings, asking questions and discussing what we notice. People, plants, animals and natural resources are connected in many ways. We should understand these connections and act responsibly.";
+
+    explanationHindi =
+      topic + " का संबंध हमारे आसपास की दुनिया से है। हम अपने परिवेश का अवलोकन करके, प्रश्न पूछकर और अपने अनुभवों पर चर्चा करके इसके बारे में सीख सकते हैं। मनुष्य, पौधे, जानवर और प्राकृतिक संसाधन अनेक तरीकों से एक-दूसरे से जुड़े हैं। हमें इन संबंधों को समझकर जिम्मेदारी से काम करना चाहिए।";
+
+    examples = [
+      "Observe an example of " + topic + " in your neighbourhood.",
+      "Describe how it affects people or nature.",
+      "Draw a picture related to " + topic + ".",
+      "Suggest one way to care for your surroundings."
+    ];
+
+    examplesHindi = [
+      "अपने आसपास " + topic + " का एक उदाहरण देखिए।",
+      "बताइए कि इसका लोगों या प्रकृति पर क्या प्रभाव पड़ता है।",
+      topic + " से जुड़ा चित्र बनाइए।",
+      "अपने परिवेश की देखभाल का एक तरीका बताइए।"
+    ];
+
+    activities = [
+      "Observe something related to " + topic + ".",
+      "Write three things you notice.",
+      "Discuss your observations with your family.",
+      "Make a drawing or simple information chart."
+    ];
+
+    activitiesHindi = [
+      topic + " से जुड़ी किसी चीज़ का अवलोकन कीजिए।",
+      "अपनी तीन टिप्पणियाँ लिखिए।",
+      "अपने अवलोकन पर परिवार के साथ चर्चा कीजिए।",
+      "चित्र या सरल जानकारी चार्ट बनाइए।"
+    ];
+
+    questions = [
+      "What do you understand by " + topic + "?",
+      "Give one example related to this topic.",
+      "How is this topic connected to our daily lives?",
+      "How can we behave responsibly?"
+    ];
+
+    questionsHindi = [
+      topic + " से आप क्या समझते हैं?",
+      "इस विषय से जुड़ा एक उदाहरण दीजिए।",
+      "इस विषय का हमारे दैनिक जीवन से क्या संबंध है?",
+      "हम जिम्मेदारी से कैसे व्यवहार कर सकते हैं?"
+    ];
+
+    answers = [
+      "It is a part of the world and environment around us.",
+      "Answers may vary according to the student's observations.",
+      "It can affect the way people, plants and animals live.",
+      "We can observe carefully, avoid waste and care for living things."
+    ];
+
+    answersHindi = [
+      "यह हमारे आसपास की दुनिया और पर्यावरण का एक हिस्सा है।",
+      "विद्यार्थी के अवलोकन के अनुसार उत्तर अलग-अलग हो सकते हैं।",
+      "यह लोगों, पौधों और जानवरों के जीवन को प्रभावित कर सकता है।",
+      "हम ध्यान से अवलोकन करके, बर्बादी रोककर और जीवों की देखभाल करके जिम्मेदार बन सकते हैं।"
+    ];
+
+    revision = [
+      topic + " is connected to our surroundings.",
+      "Observation helps us understand our environment.",
+      "Responsible actions help protect our world."
+    ];
+
+    revisionHindi = [
+      topic + " का संबंध हमारे परिवेश से है।",
+      "अवलोकन से पर्यावरण को समझने में मदद मिलती है।",
+      "जिम्मेदार कार्य हमारी दुनिया की रक्षा करते हैं।"
+    ];
+  }
+
+  else if (subject === "Hindi") {
+    explanationEnglish =
+      "In this lesson, we explore " + topic + ". Read each word carefully, notice how language is used and practise speaking and writing. Make your own sentences and use familiar examples to understand the idea.";
+
+    explanationHindi =
+      "इस पाठ में हम " + topic + " सीखेंगे। प्रत्येक शब्द को ध्यान से पढ़िए, भाषा के प्रयोग को समझिए और बोलने तथा लिखने का अभ्यास कीजिए। अपने वाक्य बनाइए और परिचित उदाहरणों से विषय को समझिए।";
+
+    examples = [
+      "Read the topic name aloud.",
+      "Use a word related to " + topic + " in a sentence.",
+      "Find an example in a story or conversation.",
+      "Write a short sentence using your new learning."
+    ];
+
+    examplesHindi = [
+      "विषय का नाम ज़ोर से पढ़िए।",
+      topic + " से जुड़ा शब्द लेकर वाक्य बनाइए।",
+      "कहानी या बातचीत में इसका उदाहरण खोजिए।",
+      "सीखी हुई बात का उपयोग करके छोटा वाक्य लिखिए।"
+    ];
+
+    activities = [
+      "Write five words connected to " + topic + ".",
+      "Read your sentences aloud.",
+      "Make a small word collection.",
+      "Tell a short story using some of your words."
+    ];
+
+    activitiesHindi = [
+      topic + " से जुड़े पाँच शब्द लिखिए।",
+      "अपने वाक्यों को ज़ोर से पढ़िए।",
+      "शब्दों का छोटा संग्रह बनाइए।",
+      "कुछ शब्दों का उपयोग करके छोटी कहानी सुनाइए।"
+    ];
+
+    questions = [
+      topic + " से आप क्या समझते हैं?",
+      "इस विषय से जुड़े दो शब्द लिखिए।",
+      "इस विषय का उपयोग करके एक वाक्य बनाइए।"
+    ];
+
+    questionsHindi = questions.slice();
+
+    answers = [
+      "उत्तर विषय की समझ और विद्यार्थी के उदाहरण पर निर्भर करेगा।",
+      "विद्यार्थी विषय से जुड़े दो सही शब्द लिखें।",
+      "विद्यार्थी विषय के अनुसार अर्थपूर्ण वाक्य बनाएँ।"
+    ];
+
+    answersHindi = answers.slice();
+
+    revision = [
+      topic + " इस पाठ का मुख्य विषय है।",
+      "नए शब्दों को पढ़ने और लिखने का अभ्यास करें।",
+      "अपने शब्दों से अर्थपूर्ण वाक्य बनाएँ।"
+    ];
+
+    revisionHindi = revision.slice();
+  }
+
+  else {
+    explanationEnglish =
+      "In this lesson, we explore " + topic + ". Read carefully and notice how words, sentences and ideas work together. Use examples from your home, school and surroundings. Practise reading, speaking and writing to develop confidence.";
+
+    explanationHindi =
+      "इस पाठ में हम " + topic + " के बारे में सीखेंगे। ध्यान से पढ़िए और समझिए कि शब्द, वाक्य और विचार किस प्रकार एक-दूसरे से जुड़े हैं। घर, विद्यालय और आसपास के उदाहरणों का उपयोग कीजिए। आत्मविश्वास बढ़ाने के लिए पढ़ने, बोलने और लिखने का अभ्यास कीजिए।";
+
+    examples = [
+      "Find an example of " + topic + " in everyday life.",
+      "Make a simple sentence about the topic.",
+      "Describe what you observe.",
+      "Write one new thing you learned."
+    ];
+
+    examplesHindi = [
+      "दैनिक जीवन में " + topic + " का उदाहरण खोजिए।",
+      "विषय पर एक सरल वाक्य बनाइए।",
+      "आप जो देखते हैं उसका वर्णन कीजिए।",
+      "सीखी हुई एक नई बात लिखिए।"
+    ];
+
+    activities = [
+      "Read a short passage about " + topic + ".",
+      "Write three important words.",
+      "Draw a picture connected to the topic.",
+      "Explain the topic to a family member."
+    ];
+
+    activitiesHindi = [
+      topic + " के बारे में छोटा अनुच्छेद पढ़िए।",
+      "तीन महत्वपूर्ण शब्द लिखिए।",
+      "विषय से जुड़ा चित्र बनाइए।",
+      "परिवार के किसी सदस्य को विषय समझाइए।"
+    ];
+
+    questions = [
+      "What is the main idea of " + topic + "?",
+      "Write two words connected to the topic.",
+      "Make one sentence about what you learned."
+    ];
+
+    questionsHindi = [
+      topic + " का मुख्य विचार क्या है?",
+      "विषय से जुड़े दो शब्द लिखिए।",
+      "सीखी हुई बात पर एक वाक्य बनाइए।"
+    ];
+
+    answers = [
+      "Answers should explain the main idea in the student's own words.",
+      "Answers may vary.",
+      "Answers may vary."
+    ];
+
+    answersHindi = [
+      "उत्तर में विद्यार्थी अपने शब्दों में मुख्य विचार समझाएँ।",
+      "उत्तर अलग-अलग हो सकते हैं।",
+      "उत्तर अलग-अलग हो सकते हैं।"
+    ];
+
+    revision = [
+      topic + " is the main focus of this lesson.",
+      "Use examples to explain what you have learned.",
+      "Practise and review important ideas."
+    ];
+
+    revisionHindi = [
+      topic + " इस पाठ का मुख्य विषय है।",
+      "सीखी हुई बात समझाने के लिए उदाहरण दें।",
+      "महत्वपूर्ण विचारों का अभ्यास और पुनरावलोकन करें।"
+    ];
+  }
+
+  const storyEnglish =
+    "Imagine a learner exploring " + topic +
+    ". The learner observes examples, asks questions, discusses ideas and tries a small activity. By practising step by step, the learner understands the topic and discovers how it can be useful in everyday life.";
+
+  const storyHindi =
+    topic + " को सीखते हुए एक विद्यार्थी की कल्पना कीजिए। वह उदाहरण देखता है, प्रश्न पूछता है, विचारों पर चर्चा करता है और एक छोटी गतिविधि करता है। धीरे-धीरे अभ्यास करके वह विषय को समझता है और जानता है कि इसका उपयोग दैनिक जीवन में कैसे हो सकता है।";
+
+  return {
+    number: index + 1,
+    title: "Chapter " + (index + 1) + ": " + topic,
+
+    introduction: intro.en,
+    introductionHindi: intro.hi,
+
+    story: storyEnglish,
+    storyHindi: storyHindi,
+
+    explanationEnglish,
+    explanationHindi,
+
+    examples,
+    examplesHindi,
+
+    activities,
+    activitiesHindi,
+
+    practiceQuestions: questions,
+    practiceQuestionsHindi: questionsHindi,
+
+    answers,
+    answersHindi,
+
+    revisionNotes: revision,
+    revisionNotesHindi: revisionHindi
+  };
+}
+
+/* ---------------------------------------------------------
+   CREATE ALL CHAPTERS
 --------------------------------------------------------- */
 
 window.CURRICULUM = {};
@@ -321,49 +580,20 @@ Object.keys(BOOKS).forEach(classNumber => {
   window.CURRICULUM[classNumber] = {};
 
   BOOKS[classNumber].forEach(book => {
-    const isClassOneEnglish =
-      classNumber === "1" && book.subject === "English";
-
-    const baseLesson =
-      GENERAL_LESSONS[book.subject];
+    const topicList = TOPICS[classNumber][book.subject] || [];
 
     window.CURRICULUM[classNumber][book.subject] = [];
 
-    for (let i = 1; i <= book.count; i++) {
-      const lesson = isClassOneEnglish
-        ? CLASS_1_ENGLISH[i - 1]
-        : baseLesson;
+    for (let i = 0; i < book.count; i++) {
+      const topic = topicList[i] ||
+        ("Additional " + book.subject + " Practice " + (i + 1));
 
-      const chapter = {
-        number: i,
-        title: isClassOneEnglish
-          ? lesson.title
-          : "Chapter " + i,
-
-        introduction: lesson.introduction,
-        introductionHindi: lesson.introductionHindi,
-
-        story: lesson.story,
-        storyHindi: lesson.storyHindi,
-
-        explanationEnglish: lesson.explanationEnglish,
-        explanationHindi: lesson.explanationHindi,
-
-        examples: lesson.examples,
-        examplesHindi: lesson.examplesHindi,
-
-        activities: lesson.activities,
-        activitiesHindi: lesson.activitiesHindi,
-
-        practiceQuestions: lesson.practiceQuestions,
-        practiceQuestionsHindi: lesson.practiceQuestionsHindi,
-
-        answers: lesson.answers,
-        answersHindi: lesson.answersHindi,
-
-        revisionNotes: lesson.revisionNotes,
-        revisionNotesHindi: lesson.revisionNotesHindi
-      };
+      const chapter = makeLesson(
+        classNumber,
+        book.subject,
+        topic,
+        i
+      );
 
       window.CURRICULUM[classNumber][book.subject].push([
         chapter.title,
@@ -373,6 +603,10 @@ Object.keys(BOOKS).forEach(classNumber => {
     }
   });
 });
+
+/* ---------------------------------------------------------
+   LEARNING ENGINE INFORMATION
+--------------------------------------------------------- */
 
 window.MRINALVERSE_LEARNING = {
   classes: ["1", "2", "3", "4", "5"],
@@ -386,5 +620,14 @@ window.MRINALVERSE_LEARNING = {
     "Practice Questions",
     "Answers",
     "Revision Notes"
-  ]
+  ],
+  totalBooks: Object.values(BOOKS)
+    .reduce((sum, list) => sum + list.length, 0),
+  totalChapters: Object.values(BOOKS)
+    .reduce((sum, list) =>
+      sum + list.reduce((n, book) => n + book.count, 0), 0)
 };
+
+console.log("MrinalVerse curriculum loaded successfully.");
+console.log("Books:", window.MRINALVERSE_LEARNING.totalBooks);
+console.log("Chapters:", window.MRINALVERSE_LEARNING.totalChapters);
