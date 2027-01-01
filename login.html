@@ -1,10 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#160927">
-
 <title>Welcome to MrinalVerse</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -87,9 +87,7 @@ body {
   border: 1px solid #c18bff66;
   border-radius: 24px;
   background: #1b1030ed;
-  box-shadow:
-    0 0 35px #9a4dff30,
-    0 20px 60px #0006;
+  box-shadow: 0 0 35px #9a4dff30, 0 20px 60px #0006;
   text-align: center;
   backdrop-filter: blur(15px);
   animation: panelAppear 1s ease;
@@ -138,7 +136,6 @@ input:focus,select:focus {
 }
 
 input::placeholder { color: #c1b1d3; }
-
 select option { background: #281a3b; color: white; }
 
 button {
@@ -203,9 +200,7 @@ button:disabled {
   font-size: 12px;
 }
 
-/* ==================================
-   MRINALVERSE CHARACTER WORLD
-================================== */
+/* CHARACTER WORLD */
 
 .character-world {
   position: fixed;
@@ -226,12 +221,13 @@ button:disabled {
   top: 0;
   opacity: 0;
   transition:
-    left 2.5s cubic-bezier(.2,.8,.2,1),
-    top 2.5s cubic-bezier(.2,.8,.2,1),
+    left 2.8s cubic-bezier(.2,.8,.2,1),
+    top 2.8s cubic-bezier(.2,.8,.2,1),
     opacity .6s ease;
   pointer-events: auto;
   cursor: pointer;
   user-select: none;
+  z-index: 3;
 }
 
 .character.visible { opacity: 1; }
@@ -295,8 +291,6 @@ button:disabled {
   visibility: visible;
 }
 
-/* Central conversation announcement */
-
 .conversation-label {
   position: fixed;
   left: 50%;
@@ -331,8 +325,6 @@ button:disabled {
   margin-top: 3px;
 }
 
-/* Mobile layout */
-
 @media(max-width:600px) {
   body { padding: 35px 12px; }
 
@@ -360,11 +352,9 @@ button:disabled {
 }
 
 @media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
+  .particle { animation: none; }
+  .character { transition-duration: 1.5s; }
+  .character img { animation-duration: 5s; }
 }
 </style>
 </head>
@@ -373,7 +363,6 @@ button:disabled {
 
 <div class="background-glow glow-one"></div>
 <div class="background-glow glow-two"></div>
-
 <div class="particles" id="particles"></div>
 
 <!-- CHARACTER WORLD -->
@@ -434,59 +423,35 @@ button:disabled {
 <main class="container">
 
   <div class="logo">MrinalVerse</div>
-
   <p class="tagline">Learn. Explore. Achieve.</p>
 
-  <!-- LOGIN -->
-
   <section id="loginSection">
-
     <h2>Welcome Back! ✨</h2>
 
     <form id="loginForm">
-
-      <input
-        type="email"
-        id="loginEmail"
+      <input type="email" id="loginEmail"
         placeholder="Email address"
-        autocomplete="email"
-        required
-      >
+        autocomplete="email" required>
 
-      <input
-        type="password"
-        id="loginPassword"
+      <input type="password" id="loginPassword"
         placeholder="Password"
-        autocomplete="current-password"
-        required
-      >
+        autocomplete="current-password" required>
 
       <button type="submit" id="loginButton">Login</button>
-
     </form>
 
     <button class="switch" type="button" id="showSignup">
       Create a Student Account
     </button>
-
   </section>
 
-  <!-- REGISTRATION -->
-
   <section id="signupSection" class="hidden">
-
     <h2>Join MrinalVerse 🚀</h2>
 
     <form id="signupForm">
-
-      <input
-        type="text"
-        id="studentName"
+      <input type="text" id="studentName"
         placeholder="Your name"
-        autocomplete="name"
-        maxlength="80"
-        required
-      >
+        autocomplete="name" maxlength="80" required>
 
       <select id="studentClass" required>
         <option value="">Select your class</option>
@@ -497,31 +462,20 @@ button:disabled {
         <option value="5">Class 5</option>
       </select>
 
-      <input
-        type="email"
-        id="signupEmail"
+      <input type="email" id="signupEmail"
         placeholder="Email address"
-        autocomplete="email"
-        required
-      >
+        autocomplete="email" required>
 
-      <input
-        type="password"
-        id="signupPassword"
+      <input type="password" id="signupPassword"
         placeholder="Create password (at least 8 characters)"
-        minlength="8"
-        autocomplete="new-password"
-        required
-      >
+        minlength="8" autocomplete="new-password" required>
 
       <button type="submit" id="signupButton">Create Account</button>
-
     </form>
 
     <button class="switch" type="button" id="showLogin">
       Already have an account? Login
     </button>
-
   </section>
 
   <hr class="divider">
@@ -543,15 +497,13 @@ button:disabled {
 </main>
 
 <script>
-/* ==================================
-   SUPABASE CONNECTION
-================================== */
+/* SUPABASE CONNECTION */
 
 const SUPABASE_URL =
   "https://fapjevsuqqxugpiupfpm.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_ujX_ZRfNObEmF-swRsX43g";
+  "sb_publishable_ujX_ZRfNObEmF-swRsX43g_nbuwK5Vc";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
@@ -566,20 +518,20 @@ function showMessage(text) {
   message.textContent = text;
 }
 
-function setLoading(button,loading,originalText) {
+function setLoading(button, loading, originalText) {
   button.disabled = loading;
   button.textContent = loading ? "Please wait..." : originalText;
 }
 
 /* SWITCH LOGIN AND SIGNUP */
 
-document.getElementById("showSignup").addEventListener("click",() => {
+document.getElementById("showSignup").addEventListener("click", () => {
   loginSection.classList.add("hidden");
   signupSection.classList.remove("hidden");
   showMessage("");
 });
 
-document.getElementById("showLogin").addEventListener("click",() => {
+document.getElementById("showLogin").addEventListener("click", () => {
   signupSection.classList.add("hidden");
   loginSection.classList.remove("hidden");
   showMessage("");
@@ -587,23 +539,23 @@ document.getElementById("showLogin").addEventListener("click",() => {
 
 /* GUEST ACCESS */
 
-document.getElementById("guestButton").addEventListener("click",() => {
+document.getElementById("guestButton").addEventListener("click", () => {
   window.location.href = "index.html";
 });
 
 /* LOGIN */
 
-document.getElementById("loginForm").addEventListener("submit",async event => {
+document.getElementById("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
 
   const button = document.getElementById("loginButton");
-  setLoading(button,true,"Login");
+  setLoading(button, true, "Login");
 
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
 
   try {
-    const {error} = await supabaseClient.auth.signInWithPassword({
+    const { error } = await supabaseClient.auth.signInWithPassword({
       email,
       password
     });
@@ -620,17 +572,17 @@ document.getElementById("loginForm").addEventListener("submit",async event => {
     console.error(error);
     showMessage("Unable to connect. Please try again.");
   } finally {
-    setLoading(button,false,"Login");
+    setLoading(button, false, "Login");
   }
 });
 
 /* STUDENT REGISTRATION */
 
-document.getElementById("signupForm").addEventListener("submit",async event => {
+document.getElementById("signupForm").addEventListener("submit", async event => {
   event.preventDefault();
 
   const button = document.getElementById("signupButton");
-  setLoading(button,true,"Create Account");
+  setLoading(button, true, "Create Account");
 
   const name = document.getElementById("studentName").value.trim();
   const classLevel = Number(document.getElementById("studentClass").value);
@@ -638,7 +590,7 @@ document.getElementById("signupForm").addEventListener("submit",async event => {
   const password = document.getElementById("signupPassword").value;
 
   try {
-    const {data,error} = await supabaseClient.auth.signUp({
+    const { data, error } = await supabaseClient.auth.signUp({
       email,
       password,
       options: {
@@ -669,7 +621,7 @@ document.getElementById("signupForm").addEventListener("submit",async event => {
     console.error(error);
     showMessage("Registration failed. Please try again.");
   } finally {
-    setLoading(button,false,"Create Account");
+    setLoading(button, false, "Create Account");
   }
 });
 
@@ -677,200 +629,332 @@ document.getElementById("signupForm").addEventListener("submit",async event => {
 
 async function checkSession() {
   try {
-    const {data,error} = await supabaseClient.auth.getSession();
+    const { data, error } = await supabaseClient.auth.getSession();
 
     if (!error && data.session) {
       showMessage("You're already logged in. Welcome back!");
       window.location.href = "index.html";
     }
   } catch(error) {
-    console.error("Session check failed:",error);
+    console.error("Session check failed:", error);
   }
 }
 
 checkSession();
 
-/* ==================================
-   FLOATING PARTICLES
-================================== */
+/* FLOATING PARTICLES */
 
 const particleContainer = document.getElementById("particles");
-const symbols = ["✦","✧","⋆","✨","·"];
+const symbols = ["✦", "✧", "⋆", "✨", "·"];
 
-const reducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
+for (let i = 0; i < 35; i++) {
+  const particle = document.createElement("span");
 
-if (!reducedMotion) {
-  for (let i = 0; i < 35; i++) {
-    const particle = document.createElement("span");
+  particle.className = "particle";
+  particle.textContent = symbols[
+    Math.floor(Math.random() * symbols.length)
+  ];
 
-    particle.className = "particle";
-    particle.textContent = symbols[
-      Math.floor(Math.random()*symbols.length)
-    ];
+  particle.style.left = Math.random() * 100 + "%";
+  particle.style.animationDuration = (8 + Math.random() * 15) + "s";
+  particle.style.animationDelay = (-Math.random() * 20) + "s";
+  particle.style.fontSize = (10 + Math.random() * 15) + "px";
 
-    particle.style.left = Math.random()*100 + "%";
-    particle.style.animationDuration = (8+Math.random()*15) + "s";
-    particle.style.animationDelay = (-Math.random()*20) + "s";
-    particle.style.fontSize = (10+Math.random()*15) + "px";
-
-    particleContainer.appendChild(particle);
-  }
+  particleContainer.appendChild(particle);
 }
 
-/* ==================================
-   CHARACTER INTERACTION ENGINE
-================================== */
+/* CHARACTER INTERACTION ENGINE */
 
 const characters = [...document.querySelectorAll(".character")];
 const conversationLabel = document.getElementById("conversationLabel");
 
-const initialPositions = [
-  {x:3,y:12},
-  {x:14,y:69},
-  {x:27,y:7},
-  {x:72,y:9},
-  {x:87,y:65},
-  {x:93,y:13},
-  {x:4,y:79},
-  {x:48,y:83},
-  {x:91,y:79}
+const homePositions = [
+  {x: 3, y: 12},
+  {x: 14, y: 69},
+  {x: 27, y: 7},
+  {x: 72, y: 9},
+  {x: 87, y: 65},
+  {x: 93, y: 13},
+  {x: 4, y: 79},
+  {x: 48, y: 83},
+  {x: 91, y: 79}
 ];
 
 const conversations = [
   {
-    topic:"Learning",
-    a:"Yuji",
-    b:"Gojo",
-    lines:[
-      ["Yuji","Gojo, how do we become better learners?"],
-      ["Gojo","Stay curious, practise and never stop asking questions!"]
+    topic: "Learning",
+    a: "Yuji",
+    b: "Gojo",
+    exchanges: [
+      [
+        ["Yuji", "Gojo, how do we become better learners?"],
+        ["Gojo", "Stay curious, practise and never stop asking questions!"]
+      ],
+      [
+        ["Yuji", "What if a lesson seems difficult?"],
+        ["Gojo", "Break it into smaller steps. You can learn it!"]
+      ],
+      [
+        ["Yuji", "Is asking questions important?"],
+        ["Gojo", "Absolutely! Questions are the beginning of discovery."]
+      ]
     ]
   },
   {
-    topic:"Technology",
-    a:"Doraemon and Nobita",
-    b:"Megumi",
-    lines:[
-      ["Nobita","Technology is so interesting!"],
-      ["Megumi","Let's learn how computers and AI work."]
+    topic: "Technology",
+    a: "Doraemon and Nobita",
+    b: "Megumi",
+    exchanges: [
+      [
+        ["Nobita", "Technology is so interesting!"],
+        ["Megumi", "Let's learn how computers and AI work."]
+      ],
+      [
+        ["Doraemon", "Imagine what technology can help us discover!"],
+        ["Megumi", "We should understand how it works, too."]
+      ],
+      [
+        ["Nobita", "Can technology help students learn?"],
+        ["Megumi", "Yes, when we use it thoughtfully."]
+      ]
     ]
   },
   {
-    topic:"Determination",
-    a:"Naruto",
-    b:"Tanjiro",
-    lines:[
-      ["Naruto","Every great journey starts with one step!"],
-      ["Tanjiro","And patience helps us keep moving forward."]
+    topic: "Determination",
+    a: "Naruto",
+    b: "Tanjiro",
+    exchanges: [
+      [
+        ["Naruto", "Every great journey starts with one step!"],
+        ["Tanjiro", "And patience helps us keep moving forward."]
+      ],
+      [
+        ["Naruto", "What should we do when something is difficult?"],
+        ["Tanjiro", "Keep practising and learn from mistakes."]
+      ],
+      [
+        ["Naruto", "I want to achieve something amazing!"],
+        ["Tanjiro", "Then start with a small goal today."]
+      ]
     ]
   },
   {
-    topic:"Mathematics",
-    a:"Chhota Bheem",
-    b:"Yuji",
-    lines:[
-      ["Chhota Bheem","Can we solve a maths puzzle together?"],
-      ["Yuji","Absolutely! Let's break it into small steps."]
+    topic: "Mathematics",
+    a: "Chhota Bheem",
+    b: "Yuji",
+    exchanges: [
+      [
+        ["Chhota Bheem", "Can we solve a maths puzzle together?"],
+        ["Yuji", "Absolutely! Let's break it into small steps."]
+      ],
+      [
+        ["Chhota Bheem", "Why do we need mathematics?"],
+        ["Yuji", "It helps us solve problems every day!"]
+      ],
+      [
+        ["Chhota Bheem", "I have a tricky calculation!"],
+        ["Yuji", "Let's think carefully and solve it."]
+      ]
     ]
   },
   {
-    topic:"Anime adventures",
-    a:"Sukuna",
-    b:"Gojo",
-    lines:[
-      ["Sukuna","Which fictional adventure should we discuss?"],
-      ["Gojo","One full of imagination and interesting challenges!"]
+    topic: "Anime adventures",
+    a: "Sukuna",
+    b: "Gojo",
+    exchanges: [
+      [
+        ["Sukuna", "Which fictional adventure should we discuss?"],
+        ["Gojo", "One full of imagination and interesting challenges!"]
+      ],
+      [
+        ["Sukuna", "Can stories teach us something?"],
+        ["Gojo", "Of course. They can inspire creativity and thinking."]
+      ],
+      [
+        ["Sukuna", "Who has the most interesting adventure?"],
+        ["Gojo", "The one where we discover something new!"]
+      ]
     ]
   },
   {
-    topic:"Cartoons",
-    a:"Shin-chan",
-    b:"Doraemon and Nobita",
-    lines:[
-      ["Shin-chan","Can learning be fun too?"],
-      ["Doraemon","Of course! Stories and games make learning exciting."]
+    topic: "Cartoons",
+    a: "Shin-chan",
+    b: "Doraemon and Nobita",
+    exchanges: [
+      [
+        ["Shin-chan", "Can learning be fun too?"],
+        ["Doraemon", "Of course! Stories and games make learning exciting."]
+      ],
+      [
+        ["Shin-chan", "I like funny stories!"],
+        ["Nobita", "Stories can also teach us valuable lessons."]
+      ],
+      [
+        ["Shin-chan", "Let's make today's lesson exciting!"],
+        ["Doraemon", "Let's explore something new together!"]
+      ]
     ]
   },
   {
-    topic:"Science",
-    a:"Tanjiro",
-    b:"Megumi",
-    lines:[
-      ["Tanjiro","How can we understand the world around us?"],
-      ["Megumi","Science helps us ask questions and find answers."]
+    topic: "Science",
+    a: "Tanjiro",
+    b: "Megumi",
+    exchanges: [
+      [
+        ["Tanjiro", "How can we understand the world around us?"],
+        ["Megumi", "Science helps us ask questions and find answers."]
+      ],
+      [
+        ["Tanjiro", "Why does the world work the way it does?"],
+        ["Megumi", "Let's investigate and find out!"]
+      ],
+      [
+        ["Tanjiro", "I love discovering new things."],
+        ["Megumi", "That's exactly how scientific curiosity begins."]
+      ]
     ]
   },
   {
-    topic:"MrinalVerse",
-    a:"Naruto",
-    b:"Yuji",
-    lines:[
-      ["Naruto","Have you explored MrinalVerse yet?"],
-      ["Yuji","Yes! Learn, Explore, Achieve!"]
+    topic: "MrinalVerse",
+    a: "Naruto",
+    b: "Yuji",
+    exchanges: [
+      [
+        ["Naruto", "Have you explored MrinalVerse yet?"],
+        ["Yuji", "Yes! Learn, Explore, Achieve!"]
+      ],
+      [
+        ["Naruto", "What can students discover here?"],
+        ["Yuji", "New lessons, ideas and learning adventures!"]
+      ],
+      [
+        ["Naruto", "Let's invite everyone to learn!"],
+        ["Yuji", "Welcome to MrinalVerse!"]
+      ]
     ]
   },
   {
-    topic:"Artificial intelligence",
-    a:"Gojo",
-    b:"Doraemon and Nobita",
-    lines:[
-      ["Gojo","AI can help explain difficult topics."],
-      ["Doraemon","And learning how it works is even more exciting!"]
+    topic: "Artificial intelligence",
+    a: "Gojo",
+    b: "Doraemon and Nobita",
+    exchanges: [
+      [
+        ["Gojo", "AI can help explain difficult topics."],
+        ["Doraemon", "And learning how it works is even more exciting!"]
+      ],
+      [
+        ["Gojo", "Can AI answer interesting questions?"],
+        ["Nobita", "Yes, but we should always think critically."]
+      ],
+      [
+        ["Gojo", "Technology keeps changing!"],
+        ["Doraemon", "That's why learning never stops."]
+      ]
     ]
   },
   {
-    topic:"Problem solving",
-    a:"Megumi",
-    b:"Shin-chan",
-    lines:[
-      ["Megumi","A tricky problem needs a good plan."],
-      ["Shin-chan","And a little fun makes it easier!"]
+    topic: "Problem solving",
+    a: "Megumi",
+    b: "Shin-chan",
+    exchanges: [
+      [
+        ["Megumi", "A tricky problem needs a good plan."],
+        ["Shin-chan", "And a little fun makes it easier!"]
+      ],
+      [
+        ["Megumi", "Let's think before we answer."],
+        ["Shin-chan", "Good idea! No rushing today."]
+      ],
+      [
+        ["Megumi", "There is usually more than one way to solve a problem."],
+        ["Shin-chan", "Let's try a different idea!"]
+      ]
     ]
   },
   {
-    topic:"Books and reading",
-    a:"Chhota Bheem",
-    b:"Tanjiro",
-    lines:[
-      ["Chhota Bheem","What should we explore today?"],
-      ["Tanjiro","Let's discover something new in a book!"]
+    topic: "Books and reading",
+    a: "Chhota Bheem",
+    b: "Tanjiro",
+    exchanges: [
+      [
+        ["Chhota Bheem", "What should we explore today?"],
+        ["Tanjiro", "Let's discover something new in a book!"]
+      ],
+      [
+        ["Chhota Bheem", "Why are books so interesting?"],
+        ["Tanjiro", "They take us into new worlds of knowledge."]
+      ],
+      [
+        ["Chhota Bheem", "I found an interesting story!"],
+        ["Tanjiro", "Let's read and learn from it."]
+      ]
     ]
   },
   {
-    topic:"Curiosity",
-    a:"Sukuna",
-    b:"Naruto",
-    lines:[
-      ["Sukuna","Why should we keep learning new things?"],
-      ["Naruto","Because curiosity opens new possibilities!"]
+    topic: "Curiosity",
+    a: "Sukuna",
+    b: "Naruto",
+    exchanges: [
+      [
+        ["Sukuna", "Why should we keep learning new things?"],
+        ["Naruto", "Because curiosity opens new possibilities!"]
+      ],
+      [
+        ["Sukuna", "What is the secret to discovery?"],
+        ["Naruto", "Never stop exploring and asking questions!"]
+      ],
+      [
+        ["Sukuna", "There is always something new to discover."],
+        ["Naruto", "That's what makes learning an adventure!"]
+      ]
     ]
   }
 ];
 
 function getCharacter(name) {
-  return characters.find(character => character.dataset.name === name);
+  return characters.find(
+    character => character.dataset.name === name
+  );
 }
 
-function moveCharacter(character,x,y) {
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function moveCharacter(character, x, y) {
   if (!character) return;
 
-  const maxX = Math.max(0,window.innerWidth-character.offsetWidth);
-  const maxY = Math.max(0,window.innerHeight-character.offsetHeight);
+  const maxX = Math.max(
+    0,
+    window.innerWidth - character.offsetWidth
+  );
 
-  const left = Math.max(0,Math.min(maxX,window.innerWidth*x/100));
-  const top = Math.max(0,Math.min(maxY,window.innerHeight*y/100));
+  const maxY = Math.max(
+    0,
+    window.innerHeight - character.offsetHeight
+  );
+
+  const left = Math.max(
+    0,
+    Math.min(maxX, window.innerWidth * x / 100)
+  );
+
+  const top = Math.max(
+    0,
+    Math.min(maxY, window.innerHeight * y / 100)
+  );
 
   character.style.left = left + "px";
   character.style.top = top + "px";
 }
 
 function clearTalking() {
-  characters.forEach(character => character.classList.remove("talking"));
+  characters.forEach(character => {
+    character.classList.remove("talking");
+  });
 }
 
-function showConversation(name,text,topic) {
+function showConversation(name, text, topic) {
   conversationLabel.replaceChildren();
 
   const speaker = document.createElement("strong");
@@ -882,7 +966,7 @@ function showConversation(name,text,topic) {
   const category = document.createElement("small");
   category.textContent = "MrinalVerse • " + topic;
 
-  conversationLabel.append(speaker,words,category);
+  conversationLabel.append(speaker, words, category);
   conversationLabel.classList.add("visible");
 }
 
@@ -890,174 +974,174 @@ function hideConversation() {
   conversationLabel.classList.remove("visible");
 }
 
-function wait(ms) {
-  return new Promise(resolve => setTimeout(resolve,ms));
+function randomPosition(index) {
+  const position = homePositions[index];
+
+  return {
+    x: position.x + (Math.random() * 8 - 4),
+    y: position.y + (Math.random() * 8 - 4)
+  };
 }
 
 function placeCharacters() {
-  characters.forEach((character,index) => {
-    const position = initialPositions[index];
-    moveCharacter(character,position.x,position.y);
+  characters.forEach((character, index) => {
+    const position = homePositions[index];
+    moveCharacter(character, position.x, position.y);
     character.classList.add("visible");
   });
 }
 
-function randomPosition(index) {
-  const positions = [
-    {x:3,y:22},
-    {x:12,y:70},
-    {x:28,y:8},
-    {x:72,y:8},
-    {x:87,y:67},
-    {x:94,y:20},
-    {x:4,y:82},
-    {x:50,y:84},
-    {x:90,y:83}
+function shuffle(items) {
+  const result = [...items];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
+}
+
+function moveAway(character) {
+  const position = randomPosition(characters.indexOf(character));
+  moveCharacter(character, position.x, position.y);
+}
+
+async function speak(character, name, text, topic) {
+  clearTalking();
+  character.classList.add("talking");
+  showConversation(name, text, topic);
+  await wait(3200);
+  character.classList.remove("talking");
+}
+
+async function runPairConversation(conversation) {
+  const first = getCharacter(conversation.a);
+  const second = getCharacter(conversation.b);
+
+  if (!first || !second) return;
+
+  clearTalking();
+  hideConversation();
+
+  const meetLeft = Math.random() < 0.5 ? 5 : 75;
+  const meetTop = 32 + Math.random() * 12;
+
+  moveCharacter(first, meetLeft, meetTop);
+  moveCharacter(second, meetLeft + 11, meetTop + 5);
+
+  await wait(2900);
+
+  const exchange = conversation.exchanges[
+    Math.floor(Math.random() * conversation.exchanges.length)
   ];
 
-  return positions[index];
+  await speak(
+    first,
+    exchange[0][0],
+    exchange[0][1],
+    conversation.topic
+  );
+
+  await wait(500);
+
+  await speak(
+    second,
+    exchange[1][0],
+    exchange[1][1],
+    conversation.topic
+  );
+
+  clearTalking();
+  hideConversation();
+
+  await wait(600);
+
+  moveAway(first);
+  moveAway(second);
+
+  await wait(2700);
+}
+
+async function runGroupConversation(first, second) {
+  const remaining = characters.filter(character =>
+    character !== first && character !== second
+  );
+
+  if (!remaining.length) return;
+
+  const third = remaining[
+    Math.floor(Math.random() * remaining.length)
+  ];
+
+  moveCharacter(first, 27, 70);
+  moveCharacter(second, 43, 70);
+  moveCharacter(third, 59, 70);
+
+  await wait(2900);
+
+  const groupLines = [
+    [first, "What shall we explore together today?"],
+    [second, "Let's discover something new!"],
+    [third, "Learning is an adventure for everyone!"]
+  ];
+
+  for (const [character, text] of groupLines) {
+    await speak(
+      character,
+      character.dataset.name,
+      text,
+      "Group conversation"
+    );
+
+    await wait(400);
+  }
+
+  clearTalking();
+  hideConversation();
+
+  await wait(500);
+
+  moveAway(first);
+  moveAway(second);
+  moveAway(third);
+
+  await wait(2700);
 }
 
 async function runCharacterWorld() {
   placeCharacters();
 
-  if (reducedMotion) return;
-
   await wait(1800);
 
-  let index = 0;
-
   while (true) {
-    const conversation = conversations[index % conversations.length];
-    index++;
+    const shuffledConversations = shuffle(conversations);
 
-    const first = getCharacter(conversation.a);
-    const second = getCharacter(conversation.b);
+    for (const conversation of shuffledConversations) {
+      await runPairConversation(conversation);
 
-    if (!first || !second) {
-      await wait(1500);
-      continue;
-    }
+      if (Math.random() < 0.4) {
+        const first = getCharacter(conversation.a);
+        const second = getCharacter(conversation.b);
 
-    clearTalking();
-    hideConversation();
+        if (first && second) {
+          await runGroupConversation(first, second);
+        }
+      }
 
-    /*
-      Characters meet near the sides of the login panel.
-      They avoid the central form.
-    */
-
-    const meetLeft = index % 2 === 0 ? 8 : 78;
-    const meetTop = 35 + Math.random()*13;
-
-    moveCharacter(first,meetLeft,meetTop);
-    moveCharacter(second,meetLeft+10,meetTop+5);
-
-    await wait(2700);
-
-    /* First character speaks */
-
-    first.classList.add("talking");
-
-    showConversation(
-      conversation.lines[0][0],
-      conversation.lines[0][1],
-      conversation.topic
-    );
-
-    await wait(3500);
-
-    /* Second character replies */
-
-    first.classList.remove("talking");
-    second.classList.add("talking");
-
-    showConversation(
-      conversation.lines[1][0],
-      conversation.lines[1][1],
-      conversation.topic
-    );
-
-    await wait(3500);
-
-    clearTalking();
-    hideConversation();
-
-    /* Characters move away */
-
-    moveCharacter(
-      first,
-      ...Object.values(randomPosition(characters.indexOf(first)))
-    );
-
-    moveCharacter(
-      second,
-      ...Object.values(randomPosition(characters.indexOf(second)))
-    );
-
-    await wait(2500);
-
-    /* Occasionally a third character joins */
-
-    if (index % 2 === 0) {
-      const available = characters.filter(
-        character => character !== first && character !== second
-      );
-
-      const third = available[
-        Math.floor(Math.random()*available.length)
-      ];
-
-      const thirdPosition = {x:50,y:72};
-
-      moveCharacter(first,30,72);
-      moveCharacter(second,43,72);
-      moveCharacter(third,thirdPosition.x,thirdPosition.y);
-
-      await wait(2500);
-
-      third.classList.add("talking");
-
-      showConversation(
-        third.dataset.name,
-        "Let's all explore and learn something new together!",
-        "Group conversation"
-      );
-
-      await wait(3500);
-
-      clearTalking();
-      hideConversation();
-
-      moveCharacter(
-        first,
-        ...Object.values(randomPosition(characters.indexOf(first)))
-      );
-
-      moveCharacter(
-        second,
-        ...Object.values(randomPosition(characters.indexOf(second)))
-      );
-
-      moveCharacter(
-        third,
-        ...Object.values(randomPosition(characters.indexOf(third)))
-      );
-
-      await wait(2500);
+      await wait(1200);
     }
   }
 }
 
-/* Click a character to hear its message */
+/* CHARACTER CLICK AND KEYBOARD INTERACTION */
 
 characters.forEach(character => {
-  character.setAttribute("role","button");
-  character.setAttribute("tabindex","0");
+  character.setAttribute("role", "button");
+  character.setAttribute("tabindex", "0");
 
   function talk() {
     clearTalking();
-
     character.classList.add("talking");
 
     showConversation(
@@ -1071,12 +1155,12 @@ characters.forEach(character => {
     character.clickTimer = setTimeout(() => {
       character.classList.remove("talking");
       hideConversation();
-    },3500);
+    }, 3500);
   }
 
-  character.addEventListener("click",talk);
+  character.addEventListener("click", talk);
 
-  character.addEventListener("keydown",event => {
+  character.addEventListener("keydown", event => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       talk();
@@ -1084,17 +1168,20 @@ characters.forEach(character => {
   });
 });
 
+/* START CHARACTER WORLD */
+
 runCharacterWorld();
 
-/* Reposition characters when screen size changes */
+/* RESPONSIVE REPOSITIONING */
 
-window.addEventListener("resize",() => {
-  characters.forEach((character,index) => {
-    const position = randomPosition(index);
-    moveCharacter(character,position.x,position.y);
+window.addEventListener("resize", () => {
+  characters.forEach((character, index) => {
+    const position = homePositions[index];
+    moveCharacter(character, position.x, position.y);
   });
 });
 </script>
 
 </body>
 </html>
+```
