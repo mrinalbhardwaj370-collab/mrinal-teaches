@@ -3,165 +3,676 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mrinal AI Teacher</title>
+<title>MrinalVerse | AI Teacher</title>
+<meta name="description" content="Learn with MrinalVerse AI Teacher. Ask questions, explore subjects and understand topics with interactive AI learning.">
 
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;min-height:100vh;padding:20px;
- font-family:Arial,sans-serif;color:white;
- background:linear-gradient(135deg,#10002b,#240046,#3c096c);
+* {
+  box-sizing: border-box;
 }
 
-.container{max-width:850px;margin:auto}
-header{text-align:center;padding:20px}
-
-h1{
- color:#80ffdb;
- text-shadow:0 0 15px #00e5ff;
+:root {
+  --cyan: #80ffdb;
+  --blue: #00d9ff;
+  --purple: #9d4edd;
+  --pink: #ff4ecd;
+  --dark: #10002b;
 }
 
-.subtitle{color:#ddd}
-
-.panel{
- background:#ffffff12;
- border:1px solid #9d4edd;
- border-radius:20px;
- padding:20px;
- box-shadow:0 0 25px #9d4edd35;
+html {
+  scroll-behavior: smooth;
 }
 
-button{
- border:0;border-radius:10px;
- padding:12px 16px;margin:5px;
- cursor:pointer;font-weight:bold;
- background:#00d9ff;color:#16002c;
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at 15% 15%, #5a189a55, transparent 35%),
+    radial-gradient(circle at 85% 80%, #0077b655, transparent 35%),
+    linear-gradient(135deg, #10002b, #240046, #3c096c);
+  background-attachment: fixed;
+  overflow-x: hidden;
 }
 
-button:hover{filter:brightness(1.15)}
-.secondary{background:#9d4edd;color:white}
-.success{background:#06d6a0}
-.danger{background:#ef476f;color:white}
+/* BACKGROUND EFFECTS */
 
-.modes{text-align:center;margin:12px 0}
-
-#chat{
- height:390px;overflow-y:auto;
- background:#140625;border-radius:14px;
- padding:12px;margin:15px 0;
+.aurora {
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .2;
+  pointer-events: none;
+  z-index: -2;
+  animation: auroraMove 12s ease-in-out infinite alternate;
 }
 
-.message{
- padding:12px;margin:10px 0;
- border-radius:12px;line-height:1.5;
- overflow-wrap:anywhere;white-space:pre-wrap;
+.aurora.one {
+  background: #00d9ff;
+  top: -120px;
+  left: -100px;
 }
 
-.teacher{background:#482078}
-.student{background:#075985;text-align:right}
-
-.input-row{display:flex;gap:8px}
-
-input,select{
- width:100%;min-width:0;padding:14px;
- border-radius:10px;border:1px solid #9d4edd;
- background:#1b1030;color:white;font-size:16px;
- margin:8px 0 12px;
+.aurora.two {
+  background: #ff4ecd;
+  bottom: -130px;
+  right: -100px;
+  animation-delay: -5s;
 }
 
-.input-row input{flex:1}
+@keyframes auroraMove {
+  from { transform: translate(0,0) scale(1); }
+  to { transform: translate(100px,70px) scale(1.3); }
+}
 
-.small{font-size:13px;color:#ddd}
-#status{min-height:20px}
-a{color:#80ffdb}
+#particles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
 
-@media(max-width:550px){
- .input-row{flex-wrap:wrap}
- .input-row input{width:100%;flex-basis:100%}
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #80ffdb;
+  border-radius: 50%;
+  opacity: .55;
+  box-shadow: 0 0 12px #80ffdb;
+  animation: particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+  from {
+    transform: translateY(105vh) translateX(0);
+    opacity: 0;
+  }
+  15% { opacity: .6; }
+  85% { opacity: .5; }
+  to {
+    transform: translateY(-10vh) translateX(70px);
+    opacity: 0;
+  }
+}
+
+/* PAGE */
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  text-align: center;
+  padding: 28px 15px;
+  animation: headerEnter 1s ease both;
+}
+
+@keyframes headerEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.brand {
+  color: var(--cyan);
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  animation: brandGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes brandGlow {
+  from { text-shadow: 0 0 5px #80ffdb55; }
+  to { text-shadow: 0 0 18px #80ffdb, 0 0 35px #00d9ff; }
+}
+
+h1 {
+  font-size: clamp(30px, 6vw, 48px);
+  margin: 15px 0;
+  background: linear-gradient(90deg, #80ffdb, #00d9ff, #ff4ecd, #80ffdb);
+  background-size: 300% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: gradientText 5s linear infinite;
+}
+
+@keyframes gradientText {
+  to { background-position: 300% center; }
+}
+
+.subtitle {
+  color: #ddd;
+  line-height: 1.6;
+}
+
+.header-icon {
+  display: inline-block;
+  font-size: 48px;
+  animation: iconFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 15px #00d9ff);
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+/* PANEL */
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff12;
+  border: 1px solid #9d4edd88;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 0 35px #9d4edd35;
+  backdrop-filter: blur(12px);
+  animation: panelEnter .9s .15s ease both;
+  transition: box-shadow .3s, border-color .3s;
+}
+
+.panel:hover {
+  border-color: #80ffdb99;
+  box-shadow: 0 0 45px #9d4edd55;
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #80ffdb, transparent);
+  animation: panelShine 5s ease-in-out infinite;
+}
+
+@keyframes panelShine {
+  0%, 100% { left: -100%; }
+  50% { left: 150%; }
+}
+
+h2 {
+  color: var(--cyan);
+  font-size: 21px;
+  margin-top: 8px;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.section-label span {
+  display: inline-block;
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+/* CONTROLS */
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 17px;
+  margin: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  background: linear-gradient(135deg, #00d9ff, #80ffdb);
+  color: #16002c;
+  transition: transform .25s, box-shadow .25s, filter .25s;
+  box-shadow: 0 4px 15px #00d9ff25;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 22px #00d9ff55;
+  filter: brightness(1.1);
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+  transform: none;
+}
+
+.secondary {
+  background: linear-gradient(135deg, #9d4edd, #7b2cbf);
+  color: white;
+}
+
+.success {
+  background: linear-gradient(135deg, #06d6a0, #80ffdb);
+  color: #092b26;
+}
+
+.danger {
+  background: linear-gradient(135deg, #ef476f, #ff758f);
+  color: white;
+}
+
+.modes {
+  text-align: center;
+  margin: 18px 0;
+}
+
+.modes button {
+  min-width: 135px;
+}
+
+/* SELECT AND INPUT */
+
+input, select {
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #9d4edd;
+  background: #1b1030;
+  color: white;
+  font-size: 16px;
+  margin: 8px 0 12px;
+  outline: none;
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+
+input:focus, select:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px #80ffdb22, 0 0 18px #00d9ff33;
+  transform: translateY(-1px);
+}
+
+select {
+  cursor: pointer;
+}
+
+select option {
+  background: #1b1030;
+  color: white;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.input-row input {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.input-row button {
+  flex-shrink: 0;
+}
+
+/* CHAT */
+
+#chat {
+  height: 410px;
+  overflow-y: auto;
+  background: #140625;
+  border: 1px solid #9d4edd55;
+  border-radius: 16px;
+  padding: 14px;
+  margin: 18px 0;
+  scroll-behavior: smooth;
+}
+
+#chat::-webkit-scrollbar {
+  width: 7px;
+}
+
+#chat::-webkit-scrollbar-thumb {
+  background: #9d4edd;
+  border-radius: 20px;
+}
+
+.message {
+  padding: 13px 15px;
+  margin: 12px 0;
+  border-radius: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  animation: messageEnter .35s ease both;
+  max-width: 94%;
+}
+
+@keyframes messageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.teacher {
+  background: linear-gradient(135deg, #482078, #35145f);
+  border: 1px solid #9d4edd55;
+  margin-right: auto;
+  box-shadow: 0 4px 15px #9d4edd18;
+}
+
+.student {
+  background: linear-gradient(135deg, #075985, #123d73);
+  border: 1px solid #00d9ff55;
+  text-align: right;
+  margin-left: auto;
+  box-shadow: 0 4px 15px #00d9ff18;
+}
+
+.small {
+  font-size: 13px;
+  color: #ddd;
+  line-height: 1.6;
+}
+
+#status {
+  min-height: 22px;
+  color: var(--cyan);
+  transition: opacity .2s;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #06d6a0;
+  box-shadow: 0 0 10px #06d6a0;
+  animation: statusPulse 1.5s infinite;
+}
+
+@keyframes statusPulse {
+  50% { opacity: .4; transform: scale(.7); }
+}
+
+.voice-area {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #9d4edd55;
+  border-radius: 15px;
+  background: #ffffff08;
+}
+
+.voice-area label {
+  color: var(--cyan);
+  font-weight: bold;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+  transition: text-shadow .25s, color .25s;
+}
+
+a:hover {
+  color: white;
+  text-shadow: 0 0 12px var(--cyan);
+}
+
+.back-link {
+  display: inline-block;
+  margin: 24px 0 8px;
+  padding: 12px 18px;
+  border: 1px solid #9d4edd88;
+  border-radius: 12px;
+  background: #ffffff0b;
+  transition: .3s;
+}
+
+.back-link:hover {
+  transform: translateX(-5px);
+  background: #9d4edd33;
+}
+
+footer {
+  text-align: center;
+  color: #cbbbdc;
+  font-size: 12px;
+  margin: 18px 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 550px) {
+  body {
+    padding: 12px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .input-row {
+    flex-wrap: wrap;
+  }
+
+  .input-row input {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .input-row button {
+    flex: 1;
+  }
+
+  #chat {
+    height: 380px;
+  }
+
+  .modes button {
+    min-width: 115px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
 
 <body>
+
+<div class="aurora one"></div>
+<div class="aurora two"></div>
+<div id="particles" aria-hidden="true"></div>
+
 <div class="container">
 
 <header>
-<h1>🎓 Mrinal AI Teacher</h1>
-<p class="subtitle">Learn • Ask • Understand • Improve</p>
+  <div class="brand">MRINALVERSE</div>
+  <div class="header-icon">🎓</div>
+  <h1>Mrinal AI Teacher</h1>
+  <p class="subtitle">
+    Learn • Ask • Understand • Improve
+    <br>
+    Your interactive learning companion for Classes 1–5
+  </p>
 </header>
 
-<div class="panel">
+<main class="panel">
 
-<h2>🎓 Select Your Class</h2>
+  <h2 class="section-label">
+    <span>📚</span> Select Your Class
+  </h2>
 
-<select id="classLevel">
-<option value="1">Class 1</option>
-<option value="2">Class 2</option>
-<option value="3">Class 3</option>
-<option value="4">Class 4</option>
-<option value="5" selected>Class 5</option>
-</select>
+  <select id="classLevel" aria-label="Select your class">
+    <option value="1">Class 1</option>
+    <option value="2">Class 2</option>
+    <option value="3">Class 3</option>
+    <option value="4">Class 4</option>
+    <option value="5" selected>Class 5</option>
+  </select>
 
-<div class="modes">
-<button id="chatMode" onclick="setMode('chat')">💬 AI Chat</button>
-<button id="teacherMode" class="secondary"
-onclick="setMode('teacher')">🎓 AI Teacher</button>
+  <h2 class="section-label">
+    <span>✨</span> Choose Your Learning Mode
+  </h2>
+
+  <div class="modes">
+    <button id="chatMode" onclick="setMode('chat')">
+      💬 AI Chat
+    </button>
+
+    <button id="teacherMode" class="secondary"
+      onclick="setMode('teacher')">
+      🎓 AI Teacher
+    </button>
+  </div>
+
+  <p id="modeDescription" class="small">
+    Ask questions and explore different subjects.
+  </p>
+
+  <div id="chat" aria-live="polite" aria-label="Conversation">
+    <div class="message teacher">
+      Hello! Welcome to MrinalVerse AI Teacher. What would you like to learn today?
+    </div>
+  </div>
+
+  <p id="status" class="small" role="status">
+    <span class="status-dot"></span>Ready to learn!
+  </p>
+
+  <div class="input-row">
+    <input
+      id="messageInput"
+      type="text"
+      placeholder="Type your question..."
+      aria-label="Type your question"
+      onkeydown="if(event.key==='Enter')sendMessage()"
+    >
+
+    <button id="sendButton" onclick="sendMessage()">
+      Send ➤
+    </button>
+  </div>
+
+  <div style="margin-top:15px">
+    <button class="success" onclick="startListening()">
+      🎙️ Speak
+    </button>
+
+    <button class="secondary" onclick="stopVoice()">
+      🔇 Stop Voice
+    </button>
+
+    <button class="secondary" onclick="newChat()">
+      ＋ New Chat
+    </button>
+
+    <button class="danger" onclick="clearChat()">
+      Clear Chat
+    </button>
+  </div>
+
+  <div class="voice-area">
+    <label for="voiceSelect" class="small">
+      🔊 Choose Your Assistant Voice
+    </label>
+
+    <select id="voiceSelect" onchange="setVoice(this.value)">
+      <option value="">Automatic Hindi-English voices</option>
+    </select>
+
+    <p class="small">
+      Hindi text uses a Hindi voice and English text uses an English voice when available.
+      Voice availability depends on your device and browser.
+    </p>
+  </div>
+
+</main>
+
+<div style="text-align:center">
+  <a class="back-link" href="index.html">
+    ← Back to MrinalVerse Home
+  </a>
 </div>
 
-<p id="modeDescription" class="small">
-Ask questions and explore different subjects.
-</p>
-
-<div id="chat">
-<div class="message teacher">
-Hello! Welcome to Mrinal AI Teacher. What would you like to learn today?
-</div>
-</div>
-
-<p id="status" class="small">Ready to learn!</p>
-
-<div class="input-row">
-<input id="messageInput"
-placeholder="Type your question..."
-onkeydown="if(event.key==='Enter')sendMessage()">
-
-<button onclick="sendMessage()">Send</button>
-</div>
-
-<div style="margin-top:12px">
-<button class="success" onclick="startListening()">🎙️ Speak</button>
-<button class="secondary" onclick="stopVoice()">🔇 Stop voice</button>
-<button class="secondary" onclick="newChat()">＋ New Chat</button>
-<button class="danger" onclick="clearChat()">Clear Chat</button>
-</div>
-
-<div style="margin-top:18px">
-<label for="voiceSelect" class="small">
-🔊 Choose your assistant voice
-</label>
-
-<select id="voiceSelect" onchange="setVoice(this.value)">
-<option value="">Automatic Hindi-English voices</option>
-</select>
-</div>
-
-<p class="small">
-Hindi text uses a Hindi voice and English text uses an English voice when available.
-Voice availability depends on your device and browser.
-</p>
-
-</div>
-
-<p style="text-align:center;margin-top:20px">
-<a href="home.html">← Back to Mrinal Teaches</a>
-</p>
+<footer>
+  © 2027 MrinalVerse by Mrinal • Learn. Explore. Achieve.
+</footer>
 
 </div>
 
 <script>
+/* ==================================
+   BACKGROUND PARTICLES
+================================== */
+
+const particleContainer = document.getElementById("particles");
+
+for (let i = 0; i < 35; i++) {
+  const particle = document.createElement("span");
+  particle.className = "particle";
+  particle.style.left = Math.random() * 100 + "%";
+  particle.style.animationDuration = (8 + Math.random() * 14) + "s";
+  particle.style.animationDelay = (-Math.random() * 20) + "s";
+  particle.style.opacity = (0.2 + Math.random() * 0.5).toString();
+  particleContainer.appendChild(particle);
+}
+
+/* ==================================
+   AI CONNECTION
+================================== */
+
 const WORKER_URL =
-"https://mrinal-ai-learning-engine.mrinalbhardwaj370.workers.dev/";
+  "https://mrinal-ai-learning-engine.mrinalbhardwaj370.workers.dev/";
 
 let mode = "chat";
 let recognition = null;
@@ -170,406 +681,473 @@ let availableVoices = [];
 let selectedVoiceIndex = "";
 
 const welcome = {
- chat: "Hello! Welcome to Mrinal AI Teacher. What would you like to learn today?",
- teacher: "Hello! I'm your Mrinal Interactive Teacher. Ask me a question or tell me a topic you'd like to learn."
+  chat: "Hello! Welcome to MrinalVerse AI Teacher. What would you like to learn today?",
+  teacher: "Hello! I'm your Mrinal Interactive Teacher. Ask me a question or tell me a topic you'd like to learn."
 };
 
+/* ==================================
+   CHAT MESSAGES
+================================== */
+
 function addMessage(message, who) {
- const chat = document.getElementById("chat");
- const bubble = document.createElement("div");
+  const chat = document.getElementById("chat");
+  const bubble = document.createElement("div");
 
- bubble.className = "message " + who;
- bubble.textContent = message;
+  bubble.className = "message " + who;
+  bubble.textContent = message;
 
- chat.appendChild(bubble);
- chat.scrollTop = chat.scrollHeight;
+  chat.appendChild(bubble);
+  chat.scrollTop = chat.scrollHeight;
 }
+
+/* ==================================
+   MODE SWITCHING
+================================== */
 
 function setMode(next) {
- mode = next;
+  if (next !== "chat" && next !== "teacher") return;
 
- document.getElementById("chatMode").className =
- mode === "chat" ? "" : "secondary";
+  mode = next;
 
- document.getElementById("teacherMode").className =
- mode === "teacher" ? "" : "secondary";
+  document.getElementById("chatMode").className =
+    mode === "chat" ? "" : "secondary";
 
- document.getElementById("modeDescription").textContent =
- mode === "chat"
- ? "Ask questions and explore different subjects."
- : "Learn step by step with explanations and practice.";
+  document.getElementById("teacherMode").className =
+    mode === "teacher" ? "" : "secondary";
 
- addMessage(
- mode === "chat"
- ? "AI Chat mode selected."
- : "Interactive Teacher mode selected.",
- "teacher"
- );
+  document.getElementById("modeDescription").textContent =
+    mode === "chat"
+      ? "Ask questions and explore different subjects."
+      : "Learn step by step with explanations and practice.";
+
+  addMessage(
+    mode === "chat"
+      ? "AI Chat mode selected."
+      : "Interactive Teacher mode selected.",
+    "teacher"
+  );
 }
+
+/* ==================================
+   SEND MESSAGE TO AI WORKER
+================================== */
 
 async function sendMessage() {
- if (isSending) return;
+  if (isSending) return;
 
- const input = document.getElementById("messageInput");
- const message = input.value.trim();
+  const input = document.getElementById("messageInput");
+  const message = input.value.trim();
 
- if (!message) return;
+  if (!message) return;
 
- const classLevel =
- document.getElementById("classLevel").value;
+  const classLevel =
+    document.getElementById("classLevel").value;
 
- addMessage(message, "student");
- input.value = "";
+  addMessage(message, "student");
+  input.value = "";
 
- isSending = true;
- document.getElementById("status").textContent =
- "Mrinal AI is thinking...";
+  isSending = true;
 
- try {
-  const response = await fetch(WORKER_URL, {
-   method: "POST",
-   headers: {"Content-Type": "application/json"},
-   body: JSON.stringify({
-    message: message,
-    mode: mode,
-    classLevel: classLevel
-   })
-  });
-
-  const data = await response.json();
-
-  if (!response.ok || data.error) {
-   throw new Error(data.error || "AI service error.");
-  }
-
-  if (!data.reply) {
-   throw new Error("No reply received from AI.");
-  }
-
-  addMessage(data.reply, "teacher");
-  speak(data.reply);
-
- } catch (error) {
-  addMessage("Connection error: " + error.message, "teacher");
+  const sendButton = document.getElementById("sendButton");
+  sendButton.disabled = true;
+  sendButton.textContent = "Thinking...";
 
   document.getElementById("status").textContent =
-   "Could not connect. Please check the AI service.";
+    "Mrinal AI is thinking...";
 
- } finally {
-  isSending = false;
- }
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: message,
+        mode: mode,
+        classLevel: classLevel
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.error) {
+      throw new Error(data.error || "AI service error.");
+    }
+
+    if (!data.reply) {
+      throw new Error("No reply received from AI.");
+    }
+
+    addMessage(data.reply, "teacher");
+    speak(data.reply);
+
+  } catch (error) {
+    addMessage(
+      "Connection error: " + error.message,
+      "teacher"
+    );
+
+    document.getElementById("status").textContent =
+      "Could not connect. Please check the AI service.";
+
+  } finally {
+    isSending = false;
+    sendButton.disabled = false;
+    sendButton.textContent = "Send ➤";
+  }
 }
 
-/* VOICE LOADING */
+/* ==================================
+   LOAD AVAILABLE VOICES
+================================== */
 
 function loadVoices() {
- if (!("speechSynthesis" in window)) return;
+  if (!("speechSynthesis" in window)) return;
 
- availableVoices = speechSynthesis.getVoices();
+  availableVoices = speechSynthesis.getVoices();
 
- const selector = document.getElementById("voiceSelect");
- const previousValue = selector.value;
+  const selector = document.getElementById("voiceSelect");
+  const previousValue = selector.value;
 
- selector.innerHTML = "";
+  selector.innerHTML = "";
 
- const automatic = document.createElement("option");
- automatic.value = "";
- automatic.textContent = "Automatic Hindi-English voices";
- selector.appendChild(automatic);
+  const automatic = document.createElement("option");
+  automatic.value = "";
+  automatic.textContent = "Automatic Hindi-English voices";
+  selector.appendChild(automatic);
 
- availableVoices.forEach((voice, index) => {
-  const option = document.createElement("option");
-  option.value = String(index);
-  option.textContent = voice.name + " (" + voice.lang + ")";
-  selector.appendChild(option);
- });
+  availableVoices.forEach((voice, index) => {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = voice.name + " (" + voice.lang + ")";
+    selector.appendChild(option);
+  });
 
- if (
-  previousValue !== "" &&
-  Number(previousValue) < availableVoices.length
- ) {
-  selector.value = previousValue;
- } else {
-  selector.value = "";
- }
+  if (
+    previousValue !== "" &&
+    Number(previousValue) < availableVoices.length
+  ) {
+    selector.value = previousValue;
+  } else {
+    selector.value = "";
+  }
 }
 
 function setVoice(value) {
- selectedVoiceIndex = value;
+  selectedVoiceIndex = value;
 
- if (value !== "") {
-  const voice = availableVoices[Number(value)];
+  if (value !== "") {
+    const voice = availableVoices[Number(value)];
 
-  if (voice) {
-   document.getElementById("status").textContent =
-    "Selected voice: " + voice.name;
+    if (voice) {
+      document.getElementById("status").textContent =
+        "Selected voice: " + voice.name;
+    }
+  } else {
+    document.getElementById("status").textContent =
+      "Automatic Hindi-English voices selected.";
   }
- } else {
-  document.getElementById("status").textContent =
-   "Automatic Hindi-English voices selected.";
- }
 }
 
-/* CLEAN AI RESPONSE FOR SPEECH */
+/* ==================================
+   CLEAN AI RESPONSE FOR SPEECH
+================================== */
 
 function prepareSpeechText(message) {
- return String(message)
-  .replace(/```[\s\S]*?```/g, " Code example omitted. ")
-  .replace(/`([^`]+)`/g, "$1")
-  .replace(/\*\*(.*?)\*\*/g, "$1")
-  .replace(/\*(.*?)\*/g, "$1")
-  .replace(/^#{1,6}\s*/gm, "")
-  .replace(/^\s*[-*]\s+/gm, "")
-  .replace(/^\s*\d+\.\s+/gm, "")
-  .replace(/\s+/g, " ")
-  .trim();
+  return String(message)
+    .replace(/```[\s\S]*?```/g, " Code example omitted. ")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\*\*(.*?)\*\*/g, "$1")
+    .replace(/\*(.*?)\*/g, "$1")
+    .replace(/^#{1,6}\s*/gm, "")
+    .replace(/^\s*[-*]\s+/gm, "")
+    .replace(/^\s*\d+\.\s+/gm, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-/* DETECT HINDI AND ENGLISH SEGMENTS */
+/* ==================================
+   DETECT HINDI AND ENGLISH SEGMENTS
+================================== */
 
 function splitLanguageSegments(text) {
- const tokens = text.match(
-  /[\u0900-\u097F]+|[A-Za-z]+|[0-9]+|[^\u0900-\u097F A-Za-z0-9]+|\s+/g
- ) || [];
+  const tokens = text.match(
+    /[\u0900-\u097F]+|[A-Za-z]+|[0-9]+|[^\u0900-\u097F A-Za-z0-9]+|\s+/g
+  ) || [];
 
- const segments = [];
+  const segments = [];
 
- tokens.forEach(token => {
-  let language = "neutral";
+  tokens.forEach(token => {
+    let language = "neutral";
 
-  if (/[\u0900-\u097F]/.test(token)) {
-   language = "hi";
-  } else if (/[A-Za-z]/.test(token)) {
-   language = "en";
-  }
+    if (/[\u0900-\u097F]/.test(token)) {
+      language = "hi";
+    } else if (/[A-Za-z]/.test(token)) {
+      language = "en";
+    }
 
-  if (
-   language === "neutral" &&
-   segments.length > 0
-  ) {
-   segments[segments.length - 1].text += token;
-   return;
-  }
+    if (
+      language === "neutral" &&
+      segments.length > 0
+    ) {
+      segments[segments.length - 1].text += token;
+      return;
+    }
 
-  if (
-   language !== "neutral" &&
-   segments.length > 0 &&
-   segments[segments.length - 1].language === language
-  ) {
-   segments[segments.length - 1].text += token;
-  } else if (language !== "neutral") {
-   segments.push({language: language, text: token});
-  } else {
-   segments.push({language: "en", text: token});
-  }
- });
+    if (
+      language !== "neutral" &&
+      segments.length > 0 &&
+      segments[segments.length - 1].language === language
+    ) {
+      segments[segments.length - 1].text += token;
 
- return segments.filter(segment => segment.text.trim());
+    } else if (language !== "neutral") {
+      segments.push({
+        language: language,
+        text: token
+      });
+
+    } else {
+      segments.push({
+        language: "en",
+        text: token
+      });
+    }
+  });
+
+  return segments.filter(segment => segment.text.trim());
 }
 
-/* CHOOSE THE CORRECT VOICE FOR EACH LANGUAGE */
+/* ==================================
+   CHOOSE CORRECT VOICE
+================================== */
 
 function findVoice(language) {
- const prefix = language === "hi" ? "hi" : "en";
+  const prefix = language === "hi" ? "hi" : "en";
 
- if (selectedVoiceIndex !== "") {
-  const selected = availableVoices[Number(selectedVoiceIndex)];
+  if (selectedVoiceIndex !== "") {
+    const selected = availableVoices[Number(selectedVoiceIndex)];
 
-  if (
-   selected &&
-   selected.lang.toLowerCase().startsWith(prefix)
-  ) {
-   return selected;
+    if (
+      selected &&
+      selected.lang.toLowerCase().startsWith(prefix)
+    ) {
+      return selected;
+    }
   }
- }
 
- if (language === "hi") {
+  if (language === "hi") {
+    return (
+      availableVoices.find(v =>
+        v.lang.toLowerCase() === "hi-in"
+      ) ||
+      availableVoices.find(v =>
+        v.lang.toLowerCase().startsWith("hi")
+      ) ||
+      null
+    );
+  }
+
   return (
-   availableVoices.find(v =>
-    v.lang.toLowerCase() === "hi-in"
-   ) ||
-   availableVoices.find(v =>
-    v.lang.toLowerCase().startsWith("hi")
-   ) ||
-   null
+    availableVoices.find(v =>
+      v.lang.toLowerCase() === "en-in"
+    ) ||
+    availableVoices.find(v =>
+      v.lang.toLowerCase().startsWith("en")
+    ) ||
+    null
   );
- }
-
- return (
-  availableVoices.find(v =>
-   v.lang.toLowerCase() === "en-in"
-  ) ||
-  availableVoices.find(v =>
-   v.lang.toLowerCase().startsWith("en")
-  ) ||
-  null
- );
 }
 
-/* SPEAK MIXED HINDI-ENGLISH TEXT */
+/* ==================================
+   SPEAK MIXED HINDI-ENGLISH TEXT
+================================== */
 
 function speak(message) {
- if (!("speechSynthesis" in window)) {
-  document.getElementById("status").textContent =
-   "Speech is not supported by this browser.";
-  return;
- }
-
- speechSynthesis.cancel();
-
- const cleanMessage = prepareSpeechText(message);
- if (!cleanMessage) return;
-
- const segments = splitLanguageSegments(cleanMessage);
-
- if (!segments.length) return;
-
- let currentIndex = 0;
-
- function speakNext() {
-  if (currentIndex >= segments.length) {
-   document.getElementById("status").textContent =
-    "Ready to learn!";
-   return;
-  }
-
-  const segment = segments[currentIndex];
-  currentIndex++;
-
-  const utterance = new SpeechSynthesisUtterance(segment.text);
-
-  const language = segment.language === "hi" ? "hi" : "en";
-
-  utterance.lang = language === "hi" ? "hi-IN" : "en-IN";
-  utterance.rate = 0.9;
-  utterance.pitch = 1.05;
-  utterance.volume = 1;
-
-  const voice = findVoice(language);
-
-  if (voice) {
-   utterance.voice = voice;
-   utterance.lang = voice.lang;
-  }
-
-  utterance.onstart = () => {
-   document.getElementById("status").textContent =
-    "Mrinal AI is speaking...";
-  };
-
-  utterance.onend = () => {
-   speakNext();
-  };
-
-  utterance.onerror = event => {
-   if (event.error !== "canceled" && event.error !== "interrupted") {
+  if (!("speechSynthesis" in window)) {
     document.getElementById("status").textContent =
-     "Voice playback could not continue.";
-   }
-  };
+      "Speech is not supported by this browser.";
+    return;
+  }
 
-  speechSynthesis.speak(utterance);
- }
+  speechSynthesis.cancel();
 
- speakNext();
+  const cleanMessage = prepareSpeechText(message);
+  if (!cleanMessage) return;
+
+  const segments = splitLanguageSegments(cleanMessage);
+  if (!segments.length) return;
+
+  let currentIndex = 0;
+
+  function speakNext() {
+    if (currentIndex >= segments.length) {
+      document.getElementById("status").textContent =
+        "Ready to learn!";
+      return;
+    }
+
+    const segment = segments[currentIndex];
+    currentIndex++;
+
+    const utterance = new SpeechSynthesisUtterance(segment.text);
+
+    const language =
+      segment.language === "hi" ? "hi" : "en";
+
+    utterance.lang =
+      language === "hi" ? "hi-IN" : "en-IN";
+
+    utterance.rate = 0.9;
+    utterance.pitch = 1.05;
+    utterance.volume = 1;
+
+    const voice = findVoice(language);
+
+    if (voice) {
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+    }
+
+    utterance.onstart = () => {
+      document.getElementById("status").textContent =
+        "Mrinal AI is speaking...";
+    };
+
+    utterance.onend = () => {
+      speakNext();
+    };
+
+    utterance.onerror = event => {
+      if (
+        event.error !== "canceled" &&
+        event.error !== "interrupted"
+      ) {
+        document.getElementById("status").textContent =
+          "Voice playback could not continue.";
+      }
+    };
+
+    speechSynthesis.speak(utterance);
+  }
+
+  speakNext();
 }
+
+/* ==================================
+   STOP VOICE AND MICROPHONE
+================================== */
 
 function stopVoice() {
- if ("speechSynthesis" in window) {
-  speechSynthesis.cancel();
- }
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
 
- if (recognition) {
-  recognition.stop();
- }
+  if (recognition) {
+    recognition.stop();
+  }
 
- document.getElementById("status").textContent =
-  "Voice stopped.";
+  document.getElementById("status").textContent =
+    "Voice stopped.";
 }
 
-/* MICROPHONE INPUT */
+/* ==================================
+   MICROPHONE INPUT
+================================== */
 
 function startListening() {
- const Speech =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
+  const Speech =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
- if (!Speech) {
-  document.getElementById("status").textContent =
-   "Speech recognition is unavailable. Try Chrome or Edge.";
-  return;
- }
-
- if (recognition) {
-  recognition.stop();
- }
-
- recognition = new Speech();
-
- recognition.lang = "en-IN";
- recognition.interimResults = false;
- recognition.continuous = false;
-
- recognition.onstart = () => {
-  document.getElementById("status").textContent =
-   "Listening...";
- };
-
- recognition.onresult = event => {
-  document.getElementById("messageInput").value =
-   event.results[0][0].transcript;
-
-  sendMessage();
- };
-
- recognition.onerror = () => {
-  document.getElementById("status").textContent =
-   "Microphone issue. Check browser permission.";
- };
-
- recognition.onend = () => {
-  if (document.getElementById("status").textContent === "Listening...") {
-   document.getElementById("status").textContent = "Ready to learn!";
+  if (!Speech) {
+    document.getElementById("status").textContent =
+      "Speech recognition is unavailable. Try Chrome or Edge.";
+    return;
   }
- };
 
- recognition.start();
+  if (recognition) {
+    recognition.stop();
+  }
+
+  recognition = new Speech();
+
+  recognition.lang = "en-IN";
+  recognition.interimResults = false;
+  recognition.continuous = false;
+
+  recognition.onstart = () => {
+    document.getElementById("status").textContent =
+      "Listening...";
+  };
+
+  recognition.onresult = event => {
+    document.getElementById("messageInput").value =
+      event.results[0][0].transcript;
+
+    sendMessage();
+  };
+
+  recognition.onerror = () => {
+    document.getElementById("status").textContent =
+      "Microphone issue. Check browser permission.";
+  };
+
+  recognition.onend = () => {
+    if (
+      document.getElementById("status").textContent === "Listening..."
+    ) {
+      document.getElementById("status").textContent =
+        "Ready to learn!";
+    }
+  };
+
+  recognition.start();
 }
 
-/* NEW CHAT */
+/* ==================================
+   NEW CHAT
+================================== */
 
 function newChat() {
- if ("speechSynthesis" in window) {
-  speechSynthesis.cancel();
- }
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
 
- if (recognition) {
-  recognition.stop();
- }
+  if (recognition) {
+    recognition.stop();
+    recognition = null;
+  }
 
- document.getElementById("chat").innerHTML = "";
+  document.getElementById("chat").innerHTML = "";
 
- addMessage(welcome[mode], "teacher");
+  addMessage(welcome[mode], "teacher");
 
- document.getElementById("status").textContent =
-  "New conversation started.";
+  document.getElementById("status").textContent =
+    "New conversation started.";
 }
+
+/* ==================================
+   CLEAR CHAT
+================================== */
 
 function clearChat() {
- newChat();
+  newChat();
 
- document.getElementById("status").textContent =
-  "Conversation cleared.";
+  document.getElementById("status").textContent =
+    "Conversation cleared.";
 }
 
-/* INITIALIZE VOICES */
+/* ==================================
+   INITIALIZE VOICES
+================================== */
 
 if ("speechSynthesis" in window) {
- loadVoices();
- speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
 } else {
- document.getElementById("voiceSelect").innerHTML =
-  "<option>Speech is unavailable</option>";
+  document.getElementById("voiceSelect").innerHTML =
+    "<option>Speech is unavailable</option>";
 }
 </script>
 
