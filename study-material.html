@@ -13,84 +13,236 @@
       padding: 0;
     }
 
+    :root {
+      --purple: #bd79ff;
+      --light-purple: #e0b8ff;
+      --background: #0d0818;
+      --panel: #1b102b;
+      --border: #563477;
+      --text: #f7efff;
+      --muted: #c9b9dc;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: Arial, sans-serif;
-      background: #100b1d;
-      color: #f7f0ff;
+      background: var(--background);
+      color: var(--text);
       min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: .17;
+      pointer-events: none;
+      z-index: -2;
+      animation: auraMove 13s ease-in-out infinite alternate;
+    }
+
+    body::before {
+      background: #9b39ff;
+      top: -180px;
+      left: -160px;
+    }
+
+    body::after {
+      background: #4525d9;
+      right: -180px;
+      bottom: -180px;
+      animation-delay: -6s;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -20px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #d9a6ff;
+      opacity: 0;
+      box-shadow: 0 0 12px #bd79ff;
+      animation: floatParticle linear infinite;
     }
 
     header {
-      background: #1b1030;
-      border-bottom: 1px solid #56347c;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(20, 11, 34, .88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(189, 121, 255, .3);
       padding: 18px 7%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
+      animation: headerEnter .8s ease both;
     }
 
     .logo {
-      color: #d7a8ff;
+      color: var(--light-purple);
       font-size: 25px;
       font-weight: bold;
       text-decoration: none;
+      text-shadow: 0 0 18px rgba(189, 121, 255, .5);
+      transition: .3s;
+    }
+
+    .logo:hover {
+      transform: scale(1.06);
+      text-shadow: 0 0 25px #bd79ff;
     }
 
     nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 20px;
     }
 
     nav a {
       color: #eee0ff;
       text-decoration: none;
       font-weight: bold;
+      position: relative;
+      transition: color .3s;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--purple);
+      transition: width .3s;
     }
 
     nav a:hover {
-      color: #c77dff;
+      color: var(--purple);
+    }
+
+    nav a:hover::after {
+      width: 100%;
     }
 
     main {
       width: min(1000px, 92%);
-      margin: 35px auto;
+      margin: 45px auto;
     }
 
     .intro {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 35px;
+      animation: introEnter 1s ease both;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: #e1baff;
+      background: rgba(145, 72, 204, .15);
+      border: 1px solid rgba(189, 121, 255, .35);
+      border-radius: 30px;
+      padding: 8px 16px;
+      margin-bottom: 17px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      animation: glowPulse 3s ease-in-out infinite;
     }
 
     .intro h1 {
-      color: #d7a8ff;
-      font-size: clamp(28px, 5vw, 40px);
-      margin-bottom: 10px;
+      color: var(--light-purple);
+      font-size: clamp(32px, 6vw, 51px);
+      margin-bottom: 13px;
+      background: linear-gradient(90deg, #fff, #c68aff, #f1d9ff, #fff);
+      background-size: 250% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 5s linear infinite;
     }
 
     .intro p {
-      color: #c9b9dc;
-      line-height: 1.6;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .intro-line {
+      width: 100px;
+      height: 3px;
+      border-radius: 10px;
+      margin: 22px auto 0;
+      background: linear-gradient(90deg, transparent, #bd79ff, transparent);
+      animation: lineGlow 2s ease-in-out infinite alternate;
     }
 
     .book-info {
-      background: #211333;
-      border: 1px solid #684194;
-      border-radius: 15px;
-      padding: 22px;
-      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #251338, #171025);
+      border: 1px solid #7544a0;
+      border-radius: 18px;
+      padding: 25px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, .2);
+      animation: cardEnter .8s .2s both;
+      transition: transform .35s, box-shadow .35s;
+    }
+
+    .book-info:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 40px rgba(142, 73, 203, .2);
+    }
+
+    .book-info::before {
+      content: "";
+      position: absolute;
+      top: -100%;
+      left: -50%;
+      width: 45%;
+      height: 300%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.06),
+        transparent
+      );
+      transform: rotate(25deg);
+      animation: shine 6s ease-in-out infinite;
     }
 
     .book-info h2 {
-      color: #e0b8ff;
-      margin-bottom: 9px;
+      position: relative;
+      color: var(--light-purple);
+      margin-bottom: 11px;
+      font-size: 23px;
     }
 
     .book-info p {
+      position: relative;
       color: #d0c0e0;
-      line-height: 1.7;
+      line-height: 1.8;
     }
 
     .language-bar {
@@ -98,13 +250,14 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      margin: 25px 0 18px;
+      gap: 15px;
+      margin: 30px 0 20px;
+      animation: fadeUp .8s .35s both;
     }
 
     .language-bar h2 {
-      font-size: 21px;
-      color: #e0b8ff;
+      font-size: 23px;
+      color: var(--light-purple);
     }
 
     .language-buttons {
@@ -115,97 +268,272 @@
     button {
       cursor: pointer;
       border: 1px solid #a66bda;
-      border-radius: 8px;
-      padding: 10px 16px;
+      border-radius: 9px;
+      padding: 11px 17px;
       font-weight: bold;
       background: #28153d;
       color: white;
+      transition: transform .25s, background .25s, box-shadow .25s;
     }
 
-    button.active,
     button:hover {
       background: #8b45c5;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 18px rgba(174, 99, 233, .25);
+    }
+
+    button:active {
+      transform: scale(.96);
+    }
+
+    button.active {
+      background: linear-gradient(135deg, #914bc7, #66339a);
+      box-shadow: 0 0 17px rgba(174, 99, 233, .3);
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #e0b8ff;
+      outline-offset: 4px;
     }
 
     .chapter-list {
       display: grid;
-      gap: 13px;
+      gap: 15px;
     }
 
     .chapter-card {
-      background: #1c122b;
+      position: relative;
+      background: linear-gradient(135deg, #211331, #171022);
       border: 1px solid #493064;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+      animation: chapterEnter .65s both;
     }
+
+    .chapter-card:hover {
+      border-color: #a66bda;
+      transform: translateY(-3px);
+      box-shadow: 0 9px 28px rgba(131, 63, 187, .16);
+    }
+
+    .chapter-card:nth-child(2) { animation-delay: .06s; }
+    .chapter-card:nth-child(3) { animation-delay: .12s; }
+    .chapter-card:nth-child(4) { animation-delay: .18s; }
+    .chapter-card:nth-child(5) { animation-delay: .24s; }
+    .chapter-card:nth-child(6) { animation-delay: .30s; }
+    .chapter-card:nth-child(7) { animation-delay: .36s; }
+    .chapter-card:nth-child(8) { animation-delay: .42s; }
+    .chapter-card:nth-child(9) { animation-delay: .48s; }
+    .chapter-card:nth-child(n+10) { animation-delay: .5s; }
 
     .chapter-button {
       width: 100%;
       text-align: left;
       border: none;
       border-radius: 0;
-      padding: 18px;
+      padding: 19px;
       background: transparent;
       color: #f4e9ff;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 15px;
       font-size: 16px;
+      box-shadow: none;
     }
 
     .chapter-button:hover {
-      background: #2b1940;
+      background: rgba(112, 59, 153, .2);
+      box-shadow: none;
+      transform: none;
+    }
+
+    .chapter-name {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .chapter-number {
+      flex-shrink: 0;
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: #e7c8ff;
+      background: rgba(153, 82, 207, .2);
+      border: 1px solid rgba(189, 121, 255, .3);
+      font-size: 13px;
+    }
+
+    .chapter-arrow {
+      color: #d7a8ff;
+      font-size: 23px;
+      transition: transform .3s;
+    }
+
+    .chapter-button[aria-expanded="true"] .chapter-arrow {
+      transform: rotate(180deg);
     }
 
     .chapter-content {
       display: none;
-      padding: 20px;
+      padding: 23px;
       border-top: 1px solid #493064;
       color: #e0d3ed;
-      line-height: 1.7;
+      line-height: 1.8;
+      background: rgba(12, 7, 21, .35);
     }
 
     .chapter-content.open {
       display: block;
+      animation: contentEnter .45s ease both;
     }
 
     .lesson-section {
-      margin-bottom: 18px;
+      position: relative;
+      margin-bottom: 21px;
+      padding: 16px 17px;
+      border-radius: 11px;
+      background: rgba(126, 70, 166, .09);
+      border-left: 3px solid #a96bd7;
+      animation: lessonEnter .5s both;
+      transition: background .3s, transform .3s;
+    }
+
+    .lesson-section:hover {
+      background: rgba(126, 70, 166, .16);
+      transform: translateX(4px);
+    }
+
+    .lesson-section:last-child {
+      margin-bottom: 0;
     }
 
     .lesson-section h3 {
-      color: #d7a8ff;
-      margin-bottom: 7px;
+      color: var(--light-purple);
+      margin-bottom: 8px;
       font-size: 17px;
     }
 
     .lesson-section p {
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: #e0d3ed;
     }
 
     .empty-message {
       background: #2b1b3d;
       border-left: 4px solid #b778ed;
-      padding: 14px;
-      border-radius: 7px;
+      padding: 16px;
+      border-radius: 9px;
       color: #e8d9f5;
+      line-height: 1.7;
+      animation: fadeUp .5s ease both;
     }
 
     .back-link {
-      display: inline-block;
-      margin-top: 25px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 30px;
       color: #d7a8ff;
       text-decoration: none;
       font-weight: bold;
+      transition: gap .3s, color .3s;
+    }
+
+    .back-link:hover {
+      gap: 14px;
+      color: white;
     }
 
     footer {
       text-align: center;
-      padding: 25px 15px;
+      padding: 27px 15px;
       color: #a99ab9;
       border-top: 1px solid #38234d;
-      margin-top: 45px;
+      margin-top: 55px;
+      background: rgba(20, 11, 34, .5);
+    }
+
+    footer span {
+      color: #d7a8ff;
+    }
+
+    @keyframes headerEnter {
+      from { opacity: 0; transform: translateY(-18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes introEnter {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(20px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes chapterEnter {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes contentEnter {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lessonEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes gradientFlow {
+      to { background-position: 250% center; }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 5px rgba(189,121,255,.1); }
+      50% { box-shadow: 0 0 19px rgba(189,121,255,.3); }
+    }
+
+    @keyframes lineGlow {
+      from { opacity: .5; transform: scaleX(.7); }
+      to { opacity: 1; transform: scaleX(1.2); }
+    }
+
+    @keyframes shine {
+      0%, 65% { left: -60%; }
+      100% { left: 150%; }
+    }
+
+    @keyframes auraMove {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(100px, 80px) scale(1.2); }
+    }
+
+    @keyframes floatParticle {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      15% { opacity: .7; }
+      85% { opacity: .5; }
+      100% {
+        transform: translateY(-110vh) translateX(65px);
+        opacity: 0;
+      }
     }
 
     @media (max-width: 600px) {
@@ -215,16 +543,51 @@
 
       nav {
         justify-content: center;
+        gap: 14px;
+      }
+
+      main {
+        margin-top: 30px;
+      }
+
+      .language-bar {
+        align-items: flex-start;
       }
 
       .chapter-button {
         font-size: 14px;
+        padding: 15px;
+      }
+
+      .chapter-content {
+        padding: 15px;
+      }
+
+      .book-info {
+        padding: 19px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      #particles {
+        display: none;
       }
     }
   </style>
 </head>
 
 <body>
+
+  <div id="particles" aria-hidden="true"></div>
 
   <header>
     <a href="index.html" class="logo">✦ MrinalVerse</a>
@@ -237,18 +600,26 @@
   </header>
 
   <main>
+
     <section class="intro">
+      <div class="eyebrow">✦ LEARN • EXPLORE • ACHIEVE ✦</div>
       <h1>Study Materials</h1>
-      <p>Learn step by step, explore chapters and study in your preferred language.</p>
+      <p>
+        Learn step by step, explore chapters and study in your
+        preferred language. Your learning journey starts here!
+      </p>
+      <div class="intro-line"></div>
     </section>
 
     <section class="book-info">
       <h2 id="bookTitle">Loading book...</h2>
-      <p id="bookDetails">Please wait while the study material loads.</p>
+      <p id="bookDetails">
+        Please wait while the study material loads.
+      </p>
     </section>
 
     <section class="language-bar">
-      <h2>Chapters</h2>
+      <h2>✧ Explore Chapters</h2>
 
       <div class="language-buttons">
         <button type="button" id="englishButton" class="active">
@@ -266,15 +637,42 @@
     <a id="backLink" class="back-link" href="subject.html">
       ← Back to Subjects
     </a>
+
   </main>
 
   <footer>
-    © 2026 MrinalVerse by Mrinal. Learn. Explore. Achieve.
+    © 2027 <span>MrinalVerse by Mrinal</span>.
+    Learn. Explore. Achieve.
   </footer>
 
   <script src="curriculum.js"></script>
 
   <script>
+    // ---------------------------------
+    // BACKGROUND PARTICLE ANIMATION
+    // ---------------------------------
+
+    const particleContainer = document.getElementById("particles");
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      for (let i = 0; i < 32; i++) {
+        const particle = document.createElement("span");
+        particle.className = "particle";
+
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.animationDuration = (9 + Math.random() * 13) + "s";
+        particle.style.animationDelay = (-Math.random() * 20) + "s";
+        particle.style.width = (3 + Math.random() * 4) + "px";
+        particle.style.height = particle.style.width;
+
+        particleContainer.appendChild(particle);
+      }
+    }
+
+    // ---------------------------------
+    // GET CLASS AND SUBJECT FROM URL
+    // ---------------------------------
+
     const params = new URLSearchParams(window.location.search);
 
     const classNumber = params.get("class") || "1";
@@ -286,7 +684,9 @@
     const curriculum = window.CURRICULUM || {};
 
     const book = (bookList[classNumber] || []).find(
-      item => item.subject.toLowerCase() === subject.toLowerCase()
+      item =>
+        item.subject &&
+        item.subject.toLowerCase() === subject.toLowerCase()
     );
 
     const chapters =
@@ -302,8 +702,12 @@
     document.getElementById("backLink").href =
       "subject.html?class=" + encodeURIComponent(classNumber);
 
+    // ---------------------------------
+    // SHOW UNAVAILABLE MESSAGE
+    // ---------------------------------
+
     function showUnavailable(message) {
-      chapterList.innerHTML = "";
+      chapterList.replaceChildren();
 
       const paragraph = document.createElement("p");
       paragraph.className = "empty-message";
@@ -312,8 +716,26 @@
       chapterList.appendChild(paragraph);
     }
 
+    // ---------------------------------
+    // FORMAT LESSON CONTENT
+    // ---------------------------------
+
+    function formatContent(content) {
+      if (Array.isArray(content)) {
+        return content.join("\n");
+      }
+
+      if (content === undefined || content === null) {
+        return "";
+      }
+
+      return String(content);
+    }
+
     function addLessonSection(container, heading, content) {
-      if (!content) return;
+      const formattedContent = formatContent(content);
+
+      if (!formattedContent.trim()) return;
 
       const section = document.createElement("section");
       section.className = "lesson-section";
@@ -322,15 +744,19 @@
       title.textContent = heading;
 
       const paragraph = document.createElement("p");
-      paragraph.textContent = content;
+      paragraph.textContent = formattedContent;
 
       section.appendChild(title);
       section.appendChild(paragraph);
       container.appendChild(section);
     }
 
+    // ---------------------------------
+    // RENDER ALL CHAPTERS
+    // ---------------------------------
+
     function renderChapters() {
-      chapterList.innerHTML = "";
+      chapterList.replaceChildren();
 
       chapters.forEach((item, index) => {
         const chapterTitle = item[0];
@@ -345,9 +771,20 @@
         button.setAttribute("aria-expanded", "false");
 
         const name = document.createElement("span");
-        name.textContent = chapterTitle;
+        name.className = "chapter-name";
+
+        const number = document.createElement("span");
+        number.className = "chapter-number";
+        number.textContent = index + 1;
+
+        const titleText = document.createElement("span");
+        titleText.textContent = chapterTitle;
+
+        name.appendChild(number);
+        name.appendChild(titleText);
 
         const arrow = document.createElement("span");
+        arrow.className = "chapter-arrow";
         arrow.textContent = "+";
 
         button.appendChild(name);
@@ -355,6 +792,8 @@
 
         const content = document.createElement("div");
         content.className = "chapter-content";
+
+        // Language-specific fields from curriculum.js
 
         const languageExplanation =
           currentLanguage === "Hindi"
@@ -384,47 +823,33 @@
           languageExplanation
         );
 
-        if (chapterData.examples && chapterData.examples.length) {
-          addLessonSection(
-            content,
-            currentLanguage === "Hindi" ? "उदाहरण" : "Examples",
-            chapterData.examples.join("\n")
-          );
-        }
+        addLessonSection(
+          content,
+          currentLanguage === "Hindi" ? "उदाहरण" : "Examples",
+          chapterData.examples
+        );
 
-        if (chapterData.activities && chapterData.activities.length) {
-          addLessonSection(
-            content,
-            currentLanguage === "Hindi" ? "गतिविधियाँ" : "Activities",
-            chapterData.activities.join("\n")
-          );
-        }
+        addLessonSection(
+          content,
+          currentLanguage === "Hindi" ? "गतिविधियाँ" : "Activities",
+          chapterData.activities
+        );
 
-        if (
-          chapterData.practiceQuestions &&
-          chapterData.practiceQuestions.length
-        ) {
-          addLessonSection(
-            content,
-            currentLanguage === "Hindi"
-              ? "अभ्यास प्रश्न"
-              : "Practice Questions",
-            chapterData.practiceQuestions.join("\n")
-          );
-        }
+        addLessonSection(
+          content,
+          currentLanguage === "Hindi"
+            ? "अभ्यास प्रश्न"
+            : "Practice Questions",
+          chapterData.practiceQuestions
+        );
 
-        if (
-          chapterData.revisionNotes &&
-          chapterData.revisionNotes.length
-        ) {
-          addLessonSection(
-            content,
-            currentLanguage === "Hindi"
-              ? "दोहराने के लिए नोट्स"
-              : "Revision Notes",
-            chapterData.revisionNotes.join("\n")
-          );
-        }
+        addLessonSection(
+          content,
+          currentLanguage === "Hindi"
+            ? "दोहराने के लिए नोट्स"
+            : "Revision Notes",
+          chapterData.revisionNotes
+        );
 
         if (!content.children.length) {
           const message = document.createElement("p");
@@ -438,6 +863,8 @@
           content.appendChild(message);
         }
 
+        // Open and close chapter animation
+
         button.addEventListener("click", () => {
           const isOpen = content.classList.toggle("open");
 
@@ -447,9 +874,14 @@
 
         card.appendChild(button);
         card.appendChild(content);
+
         chapterList.appendChild(card);
       });
     }
+
+    // ---------------------------------
+    // ENGLISH / HINDI SWITCHING
+    // ---------------------------------
 
     function setLanguage(language) {
       currentLanguage = language;
@@ -473,6 +905,10 @@
       () => setLanguage("Hindi")
     );
 
+    // ---------------------------------
+    // LOAD BOOK INFORMATION
+    // ---------------------------------
+
     if (!book) {
       bookTitle.textContent = "Book not found";
 
@@ -482,6 +918,7 @@
       showUnavailable(
         "We could not find this subject. Please check the class and subject selection."
       );
+
     } else {
       bookTitle.textContent =
         "Class " + classNumber + " — " + book.book;
@@ -492,7 +929,9 @@
         " | Chapters: " + book.chapterCount;
 
       if (!chapters.length) {
-        showUnavailable("No chapter entries were found for this subject.");
+        showUnavailable(
+          "No chapter entries were found for this subject."
+        );
       } else {
         renderChapters();
       }
