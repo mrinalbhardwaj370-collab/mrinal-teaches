@@ -23,7 +23,9 @@
       --muted: #c9b9dc;
     }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: Arial, sans-serif;
@@ -116,7 +118,9 @@
       transition: color .3s;
     }
 
-    nav a:hover { color: var(--purple); }
+    nav a:hover {
+      color: var(--purple);
+    }
 
     main {
       width: min(1000px, 92%);
@@ -330,7 +334,9 @@
       background: rgba(126, 70, 166, .16);
     }
 
-    .lesson-section:last-child { margin-bottom: 0; }
+    .lesson-section:last-child {
+      margin-bottom: 0;
+    }
 
     .lesson-section h3 {
       color: var(--light-purple);
@@ -368,6 +374,61 @@
       color: white;
     }
 
+    /* OFFICIAL NCERT TEXTBOOK SECTION */
+
+    .ncert-resource {
+      margin: 45px auto 25px;
+      max-width: 850px;
+      padding: 25px 18px;
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      border-radius: 20px;
+      background: linear-gradient(135deg, #21143d, #111827);
+      text-align: center;
+      color: white;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, .2);
+      animation: fadeUp .8s ease both;
+    }
+
+    .ncert-content {
+      padding: 10px;
+    }
+
+    .ncert-icon {
+      display: block;
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .ncert-resource h2 {
+      color: #c4b5fd;
+      font-size: 23px;
+      line-height: 1.4;
+      margin: 12px 0;
+    }
+
+    .ncert-resource p {
+      color: #d1d5db;
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .ncert-button {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 30px;
+      background: linear-gradient(90deg, #7c3aed, #a855f7);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: .3s ease;
+    }
+
+    .ncert-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+    }
+
     footer {
       text-align: center;
       padding: 27px 15px;
@@ -377,20 +438,36 @@
       background: rgba(20, 11, 34, .5);
     }
 
-    footer span { color: #d7a8ff; }
+    footer span {
+      color: #d7a8ff;
+    }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(15px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @keyframes gradientFlow {
-      to { background-position: 250% center; }
+      to {
+        background-position: 250% center;
+      }
     }
 
     @keyframes auraMove {
-      from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(100px, 80px) scale(1.2); }
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        transform: translate(100px, 80px) scale(1.2);
+      }
     }
 
     @keyframes floatParticle {
@@ -398,8 +475,15 @@
         transform: translateY(0) translateX(0);
         opacity: 0;
       }
-      15% { opacity: .7; }
-      85% { opacity: .5; }
+
+      15% {
+        opacity: .7;
+      }
+
+      85% {
+        opacity: .5;
+      }
+
       100% {
         transform: translateY(-110vh) translateX(65px);
         opacity: 0;
@@ -407,13 +491,43 @@
     }
 
     @media (max-width: 600px) {
-      header { justify-content: center; }
-      nav { justify-content: center; gap: 14px; }
-      main { margin-top: 30px; }
-      .language-bar { align-items: flex-start; }
-      .chapter-button { font-size: 14px; padding: 15px; }
-      .chapter-content { padding: 15px; }
-      .book-info { padding: 19px; }
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      main {
+        margin-top: 30px;
+      }
+
+      .language-bar {
+        align-items: flex-start;
+      }
+
+      .chapter-button {
+        font-size: 14px;
+        padding: 15px;
+      }
+
+      .chapter-content {
+        padding: 15px;
+      }
+
+      .book-info {
+        padding: 19px;
+      }
+
+      .ncert-resource {
+        padding: 20px 14px;
+      }
+
+      .ncert-resource h2 {
+        font-size: 20px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -426,7 +540,9 @@
         transition-duration: .01ms !important;
       }
 
-      #particles { display: none; }
+      #particles {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -480,6 +596,30 @@
     <a id="backLink" class="back-link" href="subject.html">
       ← Back to Subjects
     </a>
+
+    <!-- OFFICIAL NCERT TEXTBOOK LINK -->
+
+    <section class="ncert-resource">
+      <div class="ncert-content">
+        <span class="ncert-icon" aria-hidden="true">📚</span>
+
+        <h2>Want to Read the Original Textbook?</h2>
+
+        <p>
+          Explore the original textbooks on the official NCERT website.
+          Open the NCERT portal to find your textbook.
+        </p>
+
+        <a
+          href="https://ncert.nic.in/textbook.php"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ncert-button"
+        >
+          Open NCERT Textbooks ↗
+        </a>
+      </div>
+    </section>
 
   </main>
 
