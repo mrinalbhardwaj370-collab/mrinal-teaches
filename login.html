@@ -22,16 +22,15 @@ body {
   font-family: Arial, sans-serif;
   color: white;
   background:
-    radial-gradient(circle at 20% 20%, #54228a 0%, transparent 35%),
-    radial-gradient(circle at 80% 80%, #32116b 0%, transparent 40%),
-    linear-gradient(135deg, #10051f, #241044, #10051f);
+    radial-gradient(circle at 20% 20%,#54228a 0%,transparent 35%),
+    radial-gradient(circle at 80% 80%,#32116b 0%,transparent 40%),
+    linear-gradient(135deg,#10051f,#241044,#10051f);
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 35px 15px;
+  padding: 45px 15px;
+  position: relative;
 }
-
-/* MAGICAL BACKGROUND */
 
 .background-glow {
   position: fixed;
@@ -45,10 +44,7 @@ body {
   pointer-events: none;
 }
 
-.glow-one {
-  top: -180px;
-  left: -150px;
-}
+.glow-one { top: -180px; left: -150px; }
 
 .glow-two {
   bottom: -200px;
@@ -57,9 +53,7 @@ body {
 }
 
 @keyframes glowMove {
-  to {
-    transform: translate(120px, 100px) scale(1.3);
-  }
+  to { transform: translate(120px,100px) scale(1.3); }
 }
 
 .particles {
@@ -78,106 +72,19 @@ body {
 }
 
 @keyframes particleFloat {
-  from {
-    transform: translateY(110vh) rotate(0deg);
-  }
-  to {
-    transform: translateY(-15vh) rotate(360deg);
-  }
-}
-
-/* ANIMATED CHARACTER WORLD */
-
-.character-world {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.character {
-  position: absolute;
-  width: 75px;
-  height: 75px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 46px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #ffffff20, #ffffff08);
-  border: 1px solid #d8aaff55;
-  box-shadow: 0 0 25px #b56aff33;
-  cursor: pointer;
-  pointer-events: auto;
-  user-select: none;
-  animation: characterFloat 5s ease-in-out infinite;
-  transition: scale .3s, background .3s;
-}
-
-.character:hover {
-  scale: 1.2;
-  background: #ffffff30;
-}
-
-.character:nth-child(2n) {
-  animation-duration: 6s;
-}
-
-.character:nth-child(3n) {
-  animation-duration: 7s;
-}
-
-.character:nth-child(4n) {
-  animation-direction: alternate-reverse;
-}
-
-@keyframes characterFloat {
-  0%, 100% {
-    transform: translateY(0) rotate(-5deg);
-  }
-  50% {
-    transform: translateY(-25px) rotate(5deg);
-  }
-}
-
-.character-bubble {
-  position: absolute;
-  bottom: 105%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: 190px;
-  padding: 10px 12px;
-  border-radius: 13px;
-  background: white;
-  color: #32105b;
-  font-size: 12px;
-  font-weight: bold;
-  line-height: 1.4;
-  text-align: center;
-  box-shadow: 0 5px 20px #0005;
-  opacity: 0;
-  visibility: hidden;
-  transition: .25s;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.character.talking .character-bubble {
-  opacity: 1;
-  visibility: visible;
+  from { transform: translateY(110vh) rotate(0deg); }
+  to { transform: translateY(-15vh) rotate(360deg); }
 }
 
 /* LOGIN PANEL */
 
 .container {
   position: relative;
-  z-index: 2;
+  z-index: 5;
   width: 100%;
   max-width: 440px;
   padding: 35px 28px;
-  border: 1px solid #c18bff55;
+  border: 1px solid #c18bff66;
   border-radius: 24px;
   background: #1b1030ed;
   box-shadow:
@@ -189,21 +96,15 @@ body {
 }
 
 @keyframes panelAppear {
-  from {
-    opacity: 0;
-    transform: translateY(35px) scale(.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(35px) scale(.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .logo {
   font-size: 35px;
   font-weight: 900;
   letter-spacing: 1px;
-  background: linear-gradient(90deg, #c69aff, #fff, #b477ff);
+  background: linear-gradient(90deg,#c69aff,#fff,#b477ff);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -216,10 +117,7 @@ body {
   margin-bottom: 28px;
 }
 
-h2 {
-  margin-bottom: 20px;
-  font-size: 23px;
-}
+h2 { margin-bottom: 20px; font-size: 23px; }
 
 input, select {
   width: 100%;
@@ -231,22 +129,17 @@ input, select {
   background: #281a3b;
   color: white;
   font-size: 15px;
-  transition: border .3s, box-shadow .3s;
+  transition: border .3s,box-shadow .3s;
 }
 
-input:focus, select:focus {
+input:focus,select:focus {
   border-color: #c18bff;
   box-shadow: 0 0 12px #a65cff44;
 }
 
-input::placeholder {
-  color: #c1b1d3;
-}
+input::placeholder { color: #c1b1d3; }
 
-select option {
-  background: #281a3b;
-  color: white;
-}
+select option { background: #281a3b; color: white; }
 
 button {
   width: 100%;
@@ -254,12 +147,12 @@ button {
   margin-top: 12px;
   border: none;
   border-radius: 11px;
-  background: linear-gradient(90deg, #873fe5, #c06cff);
+  background: linear-gradient(90deg,#873fe5,#c06cff);
   color: white;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
-  transition: transform .25s, box-shadow .25s;
+  transition: transform .25s,box-shadow .25s;
 }
 
 button:hover {
@@ -273,9 +166,7 @@ button:disabled {
   transform: none;
 }
 
-.guest {
-  background: linear-gradient(90deg, #087c83, #20a6a0);
-}
+.guest { background: linear-gradient(90deg,#087c83,#20a6a0); }
 
 .switch {
   background: transparent;
@@ -297,9 +188,7 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
-.hidden {
-  display: none;
-}
+.hidden { display: none; }
 
 .footer {
   margin-top: 25px;
@@ -314,29 +203,164 @@ button:disabled {
   font-size: 12px;
 }
 
-@media (max-width: 600px) {
+/* ==================================
+   MRINALVERSE CHARACTER WORLD
+================================== */
+
+.character-world {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.character {
+  position: absolute;
+  width: clamp(55px,7vw,88px);
+  height: clamp(75px,11vw,115px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transition:
+    left 2.5s cubic-bezier(.2,.8,.2,1),
+    top 2.5s cubic-bezier(.2,.8,.2,1),
+    opacity .6s ease;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+}
+
+.character.visible { opacity: 1; }
+
+.character img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 12px #0009);
+  animation: characterFloat 3s ease-in-out infinite;
+  transition: filter .3s;
+}
+
+.character:hover img {
+  filter: drop-shadow(0 0 16px #d5a0ff);
+}
+
+.character:nth-child(2n) img { animation-duration: 4s; }
+.character:nth-child(3n) img { animation-duration: 3.5s; }
+
+@keyframes characterFloat {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-13px) rotate(3deg); }
+}
+
+.character.talking img {
+  animation: characterTalk .35s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 17px #d49aff);
+}
+
+@keyframes characterTalk {
+  from { transform: translateY(-3px) rotate(-5deg) scale(1); }
+  to { transform: translateY(-9px) rotate(5deg) scale(1.09); }
+}
+
+.character-bubble {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 190px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: white;
+  color: #32105b;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 5px 20px #0005;
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.character.talking .character-bubble {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Central conversation announcement */
+
+.conversation-label {
+  position: fixed;
+  left: 50%;
+  top: 15px;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 8;
+  width: min(340px,85vw);
+  padding: 11px 15px;
+  border-radius: 15px;
+  border: 1px solid #d2a1ff;
+  background: #fff;
+  color: #32105b;
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.5;
+  opacity: 0;
+  transition: .35s;
+  pointer-events: none;
+  box-shadow: 0 5px 22px #0006;
+}
+
+.conversation-label.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.conversation-label small {
+  display: block;
+  font-weight: normal;
+  color: #8745b2;
+  margin-top: 3px;
+}
+
+/* Mobile layout */
+
+@media(max-width:600px) {
+  body { padding: 35px 12px; }
+
   .container {
     max-width: 390px;
     padding: 28px 20px;
   }
 
+  .logo { font-size: 30px; }
+
   .character {
-    width: 49px;
-    height: 49px;
-    font-size: 30px;
+    width: 48px;
+    height: 65px;
   }
 
-  .character-world .character:nth-child(n+9) {
-    display: none;
+  .character-bubble {
+    max-width: 140px;
+    font-size: 10px;
   }
 
-  .logo {
-    font-size: 30px;
+  .conversation-label {
+    top: 8px;
+    width: min(300px,85vw);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
@@ -352,83 +376,58 @@ button:disabled {
 
 <div class="particles" id="particles"></div>
 
-<!-- ANIME-INSPIRED CHARACTER WORLD -->
+<!-- CHARACTER WORLD -->
 
 <div class="character-world" id="characterWorld">
 
-  <div class="character" style="top:5%;left:5%"
-       data-message="Welcome, explorer!">
-    🥷
+  <div class="character" data-name="Yuji" data-message="Welcome, explorer!">
+    <img src="yuji.png" alt="Yuji">
     <span class="character-bubble">Let's begin our adventure!</span>
   </div>
 
-  <div class="character" style="top:18%;right:7%"
-       data-message="Believe in your dreams!">
-    🦊
-    <span class="character-bubble">Believe in yourself!</span>
+  <div class="character" data-name="Sukuna" data-message="Ready for a challenge?">
+    <img src="sukuna.png" alt="Sukuna">
+    <span class="character-bubble">Ready for a challenge?</span>
   </div>
 
-  <div class="character" style="top:43%;left:3%"
-       data-message="Ready for an amazing adventure?">
-    🤖
-    <span class="character-bubble">Ready, explorer?</span>
-  </div>
-
-  <div class="character" style="top:67%;right:5%"
-       data-message="Let's make studying fun!">
-    🐱
-    <span class="character-bubble">Let's have fun!</span>
-  </div>
-
-  <div class="character" style="bottom:5%;left:14%"
-       data-message="Knowledge is your superpower!">
-    🦸
-    <span class="character-bubble">Super learning!</span>
-  </div>
-
-  <div class="character" style="top:7%;left:43%"
-       data-message="Hello everyone!">
-    🧙
-    <span class="character-bubble">Hello everyone!</span>
-  </div>
-
-  <div class="character" style="top:45%;right:12%"
-       data-message="I love discovering new things!">
-    🐼
-    <span class="character-bubble">Let's explore!</span>
-  </div>
-
-  <div class="character" style="bottom:5%;right:30%"
-       data-message="Never stop being curious!">
-    🐉
-    <span class="character-bubble">Stay curious!</span>
-  </div>
-
-  <div class="character" style="top:29%;left:23%"
-       data-message="Who wants to solve a puzzle?">
-    🧑‍🚀
+  <div class="character" data-name="Megumi" data-message="Let's solve a puzzle!">
+    <img src="megumi.png" alt="Megumi">
     <span class="character-bubble">Puzzle time!</span>
   </div>
 
-  <div class="character" style="bottom:18%;left:45%"
-       data-message="Learning is an adventure!">
-    🐸
+  <div class="character" data-name="Gojo" data-message="Knowledge is a superpower!">
+    <img src="gojo.png" alt="Gojo">
+    <span class="character-bubble">Knowledge is power!</span>
+  </div>
+
+  <div class="character" data-name="Tanjiro" data-message="Never stop learning!">
+    <img src="tanjiro.png" alt="Tanjiro">
+    <span class="character-bubble">Never stop learning!</span>
+  </div>
+
+  <div class="character" data-name="Naruto" data-message="Believe in your dreams!">
+    <img src="naruto.png" alt="Naruto">
+    <span class="character-bubble">Believe in yourself!</span>
+  </div>
+
+  <div class="character" data-name="Shin-chan" data-message="Let's make learning fun!">
+    <img src="shinchan.png" alt="Shin-chan">
+    <span class="character-bubble">Let's have some fun!</span>
+  </div>
+
+  <div class="character" data-name="Doraemon and Nobita" data-message="Let's explore technology!">
+    <img src="NobitaDoremon.png" alt="Doraemon and Nobita">
+    <span class="character-bubble">Let's explore technology!</span>
+  </div>
+
+  <div class="character" data-name="Chhota Bheem" data-message="Let's go on an adventure!">
+    <img src="bheem.png" alt="Chhota Bheem">
     <span class="character-bubble">Adventure time!</span>
   </div>
 
-  <div class="character" style="top:60%;left:25%"
-       data-message="Let's become smarter every day!">
-    🧑‍🎤
-    <span class="character-bubble">Keep learning!</span>
-  </div>
-
-  <div class="character" style="top:12%;right:30%"
-       data-message="Welcome to MrinalVerse!">
-    🦄
-    <span class="character-bubble">Welcome!</span>
-  </div>
-
 </div>
+
+<div class="conversation-label" id="conversationLabel" aria-live="polite"></div>
 
 <!-- LOGIN PANEL -->
 
@@ -436,9 +435,7 @@ button:disabled {
 
   <div class="logo">MrinalVerse</div>
 
-  <p class="tagline">
-    Learn. Explore. Achieve.
-  </p>
+  <p class="tagline">Learn. Explore. Achieve.</p>
 
   <!-- LOGIN -->
 
@@ -464,9 +461,7 @@ button:disabled {
         required
       >
 
-      <button type="submit" id="loginButton">
-        Login
-      </button>
+      <button type="submit" id="loginButton">Login</button>
 
     </form>
 
@@ -519,9 +514,7 @@ button:disabled {
         required
       >
 
-      <button type="submit" id="signupButton">
-        Create Account
-      </button>
+      <button type="submit" id="signupButton">Create Account</button>
 
     </form>
 
@@ -537,12 +530,9 @@ button:disabled {
     Continue as Guest →
   </button>
 
-  <p class="message" id="message" role="status"
-     aria-live="polite"></p>
+  <p class="message" id="message" role="status" aria-live="polite"></p>
 
-  <p class="creator-note">
-    ✨ Created by Mrinal Bhardwaj ✨
-  </p>
+  <p class="creator-note">✨ Created by Mrinal Bhardwaj ✨</p>
 
   <p class="footer">
     Your learning adventure starts here.
@@ -553,8 +543,9 @@ button:disabled {
 </main>
 
 <script>
-
-// SUPABASE CONNECTION
+/* ==================================
+   SUPABASE CONNECTION
+================================== */
 
 const SUPABASE_URL =
   "https://fapjevsuqqxugpiupfpm.supabase.co";
@@ -567,80 +558,55 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_PUBLISHABLE_KEY
 );
 
-const loginSection =
-  document.getElementById("loginSection");
-
-const signupSection =
-  document.getElementById("signupSection");
-
-const message =
-  document.getElementById("message");
+const loginSection = document.getElementById("loginSection");
+const signupSection = document.getElementById("signupSection");
+const message = document.getElementById("message");
 
 function showMessage(text) {
   message.textContent = text;
 }
 
-function setLoading(button, loading, originalText) {
+function setLoading(button,loading,originalText) {
   button.disabled = loading;
-  button.textContent = loading
-    ? "Please wait..."
-    : originalText;
+  button.textContent = loading ? "Please wait..." : originalText;
 }
 
-// SWITCH LOGIN AND SIGNUP
+/* SWITCH LOGIN AND SIGNUP */
 
-document.getElementById("showSignup")
-.addEventListener("click", () => {
-
+document.getElementById("showSignup").addEventListener("click",() => {
   loginSection.classList.add("hidden");
   signupSection.classList.remove("hidden");
-
   showMessage("");
 });
 
-document.getElementById("showLogin")
-.addEventListener("click", () => {
-
+document.getElementById("showLogin").addEventListener("click",() => {
   signupSection.classList.add("hidden");
   loginSection.classList.remove("hidden");
-
   showMessage("");
 });
 
-// GUEST ACCESS
+/* GUEST ACCESS */
 
-document.getElementById("guestButton")
-.addEventListener("click", () => {
-
+document.getElementById("guestButton").addEventListener("click",() => {
   window.location.href = "index.html";
-
 });
 
-// LOGIN
+/* LOGIN */
 
-document.getElementById("loginForm")
-.addEventListener("submit", async (event) => {
-
+document.getElementById("loginForm").addEventListener("submit",async event => {
   event.preventDefault();
 
-  const button =
-    document.getElementById("loginButton");
+  const button = document.getElementById("loginButton");
+  setLoading(button,true,"Login");
 
-  setLoading(button, true, "Login");
-
-  const email =
-    document.getElementById("loginEmail").value.trim();
-
-  const password =
-    document.getElementById("loginPassword").value;
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
 
   try {
-
-    const { error } =
-      await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
+    const {error} = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
 
     if (error) {
       showMessage(error.message);
@@ -648,66 +614,42 @@ document.getElementById("loginForm")
     }
 
     showMessage("Login successful! Welcome to MrinalVerse!");
-
     window.location.href = "index.html";
 
-  } catch (error) {
-
+  } catch(error) {
+    console.error(error);
     showMessage("Unable to connect. Please try again.");
-
   } finally {
-
-    setLoading(button, false, "Login");
-
+    setLoading(button,false,"Login");
   }
-
 });
 
-// STUDENT REGISTRATION
+/* STUDENT REGISTRATION */
 
-document.getElementById("signupForm")
-.addEventListener("submit", async (event) => {
-
+document.getElementById("signupForm").addEventListener("submit",async event => {
   event.preventDefault();
 
-  const button =
-    document.getElementById("signupButton");
+  const button = document.getElementById("signupButton");
+  setLoading(button,true,"Create Account");
 
-  setLoading(button, true, "Create Account");
-
-  const name =
-    document.getElementById("studentName").value.trim();
-
-  const classLevel =
-    Number(document.getElementById("studentClass").value);
-
-  const email =
-    document.getElementById("signupEmail").value.trim();
-
-  const password =
-    document.getElementById("signupPassword").value;
+  const name = document.getElementById("studentName").value.trim();
+  const classLevel = Number(document.getElementById("studentClass").value);
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
 
   try {
-
-    const { data, error } =
-      await supabaseClient.auth.signUp({
-
-        email,
-        password,
-
-        options: {
-
-          emailRedirectTo:
-            "https://mrinalbhardwaj370-collab.github.io/mrinal-teaches/",
-
-          data: {
-            display_name: name,
-            class_level: classLevel
-          }
-
+    const {data,error} = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo:
+          "https://mrinalbhardwaj370-collab.github.io/mrinal-teaches/",
+        data: {
+          display_name: name,
+          class_level: classLevel
         }
-
-      });
+      }
+    });
 
     if (error) {
       showMessage(error.message);
@@ -715,204 +657,443 @@ document.getElementById("signupForm")
     }
 
     if (data.session) {
-
       showMessage("Account created! Welcome to MrinalVerse!");
-
       window.location.href = "index.html";
-
     } else {
-
       showMessage(
         "Account created! Please check your email for a confirmation link before logging in."
       );
-
     }
 
-  } catch (error) {
-
+  } catch(error) {
+    console.error(error);
     showMessage("Registration failed. Please try again.");
-
   } finally {
-
-    setLoading(button, false, "Create Account");
-
+    setLoading(button,false,"Create Account");
   }
-
 });
 
-// EXISTING SESSION CHECK
+/* EXISTING SESSION CHECK */
 
 async function checkSession() {
-
   try {
-
-    const { data, error } =
-      await supabaseClient.auth.getSession();
+    const {data,error} = await supabaseClient.auth.getSession();
 
     if (!error && data.session) {
-
       showMessage("You're already logged in. Welcome back!");
-
       window.location.href = "index.html";
-
     }
-
-  } catch (error) {
-
-    console.error("Session check failed:", error);
-
+  } catch(error) {
+    console.error("Session check failed:",error);
   }
-
 }
 
 checkSession();
 
-// FLOATING PARTICLES
+/* ==================================
+   FLOATING PARTICLES
+================================== */
 
-const particleContainer =
-  document.getElementById("particles");
+const particleContainer = document.getElementById("particles");
+const symbols = ["✦","✧","⋆","✨","·"];
 
-const symbols = ["✦", "✧", "⋆", "✨", "·"];
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
 
-for (let i = 0; i < 35; i++) {
+if (!reducedMotion) {
+  for (let i = 0; i < 35; i++) {
+    const particle = document.createElement("span");
 
-  const particle = document.createElement("span");
+    particle.className = "particle";
+    particle.textContent = symbols[
+      Math.floor(Math.random()*symbols.length)
+    ];
 
-  particle.className = "particle";
+    particle.style.left = Math.random()*100 + "%";
+    particle.style.animationDuration = (8+Math.random()*15) + "s";
+    particle.style.animationDelay = (-Math.random()*20) + "s";
+    particle.style.fontSize = (10+Math.random()*15) + "px";
 
-  particle.textContent =
-    symbols[Math.floor(Math.random() * symbols.length)];
-
-  particle.style.left =
-    Math.random() * 100 + "%";
-
-  particle.style.animationDuration =
-    (8 + Math.random() * 15) + "s";
-
-  particle.style.animationDelay =
-    (-Math.random() * 20) + "s";
-
-  particle.style.fontSize =
-    (10 + Math.random() * 15) + "px";
-
-  particleContainer.appendChild(particle);
-
+    particleContainer.appendChild(particle);
+  }
 }
 
-// CLICKABLE CHARACTERS
+/* ==================================
+   CHARACTER INTERACTION ENGINE
+================================== */
 
-const characters =
-  document.querySelectorAll(".character");
+const characters = [...document.querySelectorAll(".character")];
+const conversationLabel = document.getElementById("conversationLabel");
 
-characters.forEach((character) => {
+const initialPositions = [
+  {x:3,y:12},
+  {x:14,y:69},
+  {x:27,y:7},
+  {x:72,y:9},
+  {x:87,y:65},
+  {x:93,y:13},
+  {x:4,y:79},
+  {x:48,y:83},
+  {x:91,y:79}
+];
 
-  character.setAttribute("role", "button");
-  character.setAttribute("tabindex", "0");
+const conversations = [
+  {
+    topic:"Learning",
+    a:"Yuji",
+    b:"Gojo",
+    lines:[
+      ["Yuji","Gojo, how do we become better learners?"],
+      ["Gojo","Stay curious, practise and never stop asking questions!"]
+    ]
+  },
+  {
+    topic:"Technology",
+    a:"Doraemon and Nobita",
+    b:"Megumi",
+    lines:[
+      ["Nobita","Technology is so interesting!"],
+      ["Megumi","Let's learn how computers and AI work."]
+    ]
+  },
+  {
+    topic:"Determination",
+    a:"Naruto",
+    b:"Tanjiro",
+    lines:[
+      ["Naruto","Every great journey starts with one step!"],
+      ["Tanjiro","And patience helps us keep moving forward."]
+    ]
+  },
+  {
+    topic:"Mathematics",
+    a:"Chhota Bheem",
+    b:"Yuji",
+    lines:[
+      ["Chhota Bheem","Can we solve a maths puzzle together?"],
+      ["Yuji","Absolutely! Let's break it into small steps."]
+    ]
+  },
+  {
+    topic:"Anime adventures",
+    a:"Sukuna",
+    b:"Gojo",
+    lines:[
+      ["Sukuna","Which fictional adventure should we discuss?"],
+      ["Gojo","One full of imagination and interesting challenges!"]
+    ]
+  },
+  {
+    topic:"Cartoons",
+    a:"Shin-chan",
+    b:"Doraemon and Nobita",
+    lines:[
+      ["Shin-chan","Can learning be fun too?"],
+      ["Doraemon","Of course! Stories and games make learning exciting."]
+    ]
+  },
+  {
+    topic:"Science",
+    a:"Tanjiro",
+    b:"Megumi",
+    lines:[
+      ["Tanjiro","How can we understand the world around us?"],
+      ["Megumi","Science helps us ask questions and find answers."]
+    ]
+  },
+  {
+    topic:"MrinalVerse",
+    a:"Naruto",
+    b:"Yuji",
+    lines:[
+      ["Naruto","Have you explored MrinalVerse yet?"],
+      ["Yuji","Yes! Learn, Explore, Achieve!"]
+    ]
+  },
+  {
+    topic:"Artificial intelligence",
+    a:"Gojo",
+    b:"Doraemon and Nobita",
+    lines:[
+      ["Gojo","AI can help explain difficult topics."],
+      ["Doraemon","And learning how it works is even more exciting!"]
+    ]
+  },
+  {
+    topic:"Problem solving",
+    a:"Megumi",
+    b:"Shin-chan",
+    lines:[
+      ["Megumi","A tricky problem needs a good plan."],
+      ["Shin-chan","And a little fun makes it easier!"]
+    ]
+  },
+  {
+    topic:"Books and reading",
+    a:"Chhota Bheem",
+    b:"Tanjiro",
+    lines:[
+      ["Chhota Bheem","What should we explore today?"],
+      ["Tanjiro","Let's discover something new in a book!"]
+    ]
+  },
+  {
+    topic:"Curiosity",
+    a:"Sukuna",
+    b:"Naruto",
+    lines:[
+      ["Sukuna","Why should we keep learning new things?"],
+      ["Naruto","Because curiosity opens new possibilities!"]
+    ]
+  }
+];
+
+function getCharacter(name) {
+  return characters.find(character => character.dataset.name === name);
+}
+
+function moveCharacter(character,x,y) {
+  if (!character) return;
+
+  const maxX = Math.max(0,window.innerWidth-character.offsetWidth);
+  const maxY = Math.max(0,window.innerHeight-character.offsetHeight);
+
+  const left = Math.max(0,Math.min(maxX,window.innerWidth*x/100));
+  const top = Math.max(0,Math.min(maxY,window.innerHeight*y/100));
+
+  character.style.left = left + "px";
+  character.style.top = top + "px";
+}
+
+function clearTalking() {
+  characters.forEach(character => character.classList.remove("talking"));
+}
+
+function showConversation(name,text,topic) {
+  conversationLabel.replaceChildren();
+
+  const speaker = document.createElement("strong");
+  speaker.textContent = name + " says:";
+
+  const words = document.createElement("div");
+  words.textContent = text;
+
+  const category = document.createElement("small");
+  category.textContent = "MrinalVerse • " + topic;
+
+  conversationLabel.append(speaker,words,category);
+  conversationLabel.classList.add("visible");
+}
+
+function hideConversation() {
+  conversationLabel.classList.remove("visible");
+}
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve,ms));
+}
+
+function placeCharacters() {
+  characters.forEach((character,index) => {
+    const position = initialPositions[index];
+    moveCharacter(character,position.x,position.y);
+    character.classList.add("visible");
+  });
+}
+
+function randomPosition(index) {
+  const positions = [
+    {x:3,y:22},
+    {x:12,y:70},
+    {x:28,y:8},
+    {x:72,y:8},
+    {x:87,y:67},
+    {x:94,y:20},
+    {x:4,y:82},
+    {x:50,y:84},
+    {x:90,y:83}
+  ];
+
+  return positions[index];
+}
+
+async function runCharacterWorld() {
+  placeCharacters();
+
+  if (reducedMotion) return;
+
+  await wait(1800);
+
+  let index = 0;
+
+  while (true) {
+    const conversation = conversations[index % conversations.length];
+    index++;
+
+    const first = getCharacter(conversation.a);
+    const second = getCharacter(conversation.b);
+
+    if (!first || !second) {
+      await wait(1500);
+      continue;
+    }
+
+    clearTalking();
+    hideConversation();
+
+    /*
+      Characters meet near the sides of the login panel.
+      They avoid the central form.
+    */
+
+    const meetLeft = index % 2 === 0 ? 8 : 78;
+    const meetTop = 35 + Math.random()*13;
+
+    moveCharacter(first,meetLeft,meetTop);
+    moveCharacter(second,meetLeft+10,meetTop+5);
+
+    await wait(2700);
+
+    /* First character speaks */
+
+    first.classList.add("talking");
+
+    showConversation(
+      conversation.lines[0][0],
+      conversation.lines[0][1],
+      conversation.topic
+    );
+
+    await wait(3500);
+
+    /* Second character replies */
+
+    first.classList.remove("talking");
+    second.classList.add("talking");
+
+    showConversation(
+      conversation.lines[1][0],
+      conversation.lines[1][1],
+      conversation.topic
+    );
+
+    await wait(3500);
+
+    clearTalking();
+    hideConversation();
+
+    /* Characters move away */
+
+    moveCharacter(
+      first,
+      ...Object.values(randomPosition(characters.indexOf(first)))
+    );
+
+    moveCharacter(
+      second,
+      ...Object.values(randomPosition(characters.indexOf(second)))
+    );
+
+    await wait(2500);
+
+    /* Occasionally a third character joins */
+
+    if (index % 2 === 0) {
+      const available = characters.filter(
+        character => character !== first && character !== second
+      );
+
+      const third = available[
+        Math.floor(Math.random()*available.length)
+      ];
+
+      const thirdPosition = {x:50,y:72};
+
+      moveCharacter(first,30,72);
+      moveCharacter(second,43,72);
+      moveCharacter(third,thirdPosition.x,thirdPosition.y);
+
+      await wait(2500);
+
+      third.classList.add("talking");
+
+      showConversation(
+        third.dataset.name,
+        "Let's all explore and learn something new together!",
+        "Group conversation"
+      );
+
+      await wait(3500);
+
+      clearTalking();
+      hideConversation();
+
+      moveCharacter(
+        first,
+        ...Object.values(randomPosition(characters.indexOf(first)))
+      );
+
+      moveCharacter(
+        second,
+        ...Object.values(randomPosition(characters.indexOf(second)))
+      );
+
+      moveCharacter(
+        third,
+        ...Object.values(randomPosition(characters.indexOf(third)))
+      );
+
+      await wait(2500);
+    }
+  }
+}
+
+/* Click a character to hear its message */
+
+characters.forEach(character => {
+  character.setAttribute("role","button");
+  character.setAttribute("tabindex","0");
 
   function talk() {
-
-    characters.forEach((item) => {
-      item.classList.remove("talking");
-    });
+    clearTalking();
 
     character.classList.add("talking");
 
-    const bubble =
-      character.querySelector(".character-bubble");
+    showConversation(
+      character.dataset.name,
+      character.dataset.message,
+      "Character message"
+    );
 
-    bubble.textContent =
-      "This website is created by Mrinal Bhardwaj. Login to explore more!";
+    clearTimeout(character.clickTimer);
 
-    clearTimeout(character.hideBubbleTimer);
-
-    character.hideBubbleTimer = setTimeout(() => {
-
+    character.clickTimer = setTimeout(() => {
       character.classList.remove("talking");
-
-      bubble.textContent = character.dataset.message;
-
-    }, 4500);
-
+      hideConversation();
+    },3500);
   }
 
-  character.addEventListener("click", talk);
+  character.addEventListener("click",talk);
 
-  character.addEventListener("keydown", (event) => {
-
+  character.addEventListener("keydown",event => {
     if (event.key === "Enter" || event.key === " ") {
-
       event.preventDefault();
       talk();
-
     }
-
   });
-
 });
 
-// RANDOM CHARACTER CONVERSATIONS
+runCharacterWorld();
 
-const conversations = [
+/* Reposition characters when screen size changes */
 
-  ["Hey! Ready to learn?", "Of course! Let's explore!"],
-
-  ["Welcome to MrinalVerse!", "This place looks magical!"],
-
-  ["What should we learn today?", "Something amazing!"],
-
-  ["Learning is an adventure!", "Let's start exploring!"],
-
-  ["Have you met Mrinal?", "Let's explore his website!"]
-
-];
-
-function startConversation() {
-
-  const firstIndex =
-    Math.floor(Math.random() * characters.length);
-
-  let secondIndex =
-    Math.floor(Math.random() * characters.length);
-
-  while (secondIndex === firstIndex) {
-    secondIndex =
-      Math.floor(Math.random() * characters.length);
-  }
-
-  const first = characters[firstIndex];
-  const second = characters[secondIndex];
-
-  const conversation =
-    conversations[
-      Math.floor(Math.random() * conversations.length)
-    ];
-
-  first.querySelector(".character-bubble").textContent =
-    conversation[0];
-
-  second.querySelector(".character-bubble").textContent =
-    conversation[1];
-
-  first.classList.add("talking");
-  second.classList.add("talking");
-
-  setTimeout(() => {
-
-    first.classList.remove("talking");
-    second.classList.remove("talking");
-
-    first.querySelector(".character-bubble").textContent =
-      first.dataset.message;
-
-    second.querySelector(".character-bubble").textContent =
-      second.dataset.message;
-
-  }, 3500);
-
-}
-
-setInterval(startConversation, 7000);
-
+window.addEventListener("resize",() => {
+  characters.forEach((character,index) => {
+    const position = randomPosition(index);
+    moveCharacter(character,position.x,position.y);
+  });
+});
 </script>
 
 </body>
