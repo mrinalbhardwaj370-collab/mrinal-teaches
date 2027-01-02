@@ -1,5 +1,4 @@
 
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -661,10 +660,7 @@ footer strong {
   top: 0;
   opacity: 0;
   pointer-events: none;
-  transition:
-    left 2.8s cubic-bezier(.2,.8,.2,1),
-    top 2.8s cubic-bezier(.2,.8,.2,1),
-    opacity .6s ease;
+  transition: opacity .6s ease;
 }
 
 .world-character.visible {
@@ -676,35 +672,35 @@ footer strong {
   height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 4px 10px #0009);
-  animation: characterBob 2.5s ease-in-out infinite;
+  animation: characterBob 3.2s ease-in-out infinite;
 }
 
 .world-character:nth-child(even) img {
-  animation-duration: 3.5s;
+  animation-duration: 3.8s;
 }
 
 @keyframes characterBob {
   0%,100% {
-    transform: translateY(0) rotate(-3deg);
+    transform: translateY(0);
   }
 
   50% {
-    transform: translateY(-12px) rotate(3deg);
+    transform: translateY(-7px);
   }
 }
 
 .world-character.talking img {
-  animation: characterTalk .35s ease-in-out infinite alternate;
+  animation: characterTalk 1s ease-in-out infinite alternate;
   filter: drop-shadow(0 0 16px #d69aff);
 }
 
 @keyframes characterTalk {
   from {
-    transform: translateY(-3px) rotate(-4deg) scale(1);
+    transform: translateY(0) scale(1);
   }
 
   to {
-    transform: translateY(-9px) rotate(4deg) scale(1.1);
+    transform: translateY(-5px) scale(1.03);
   }
 }
 
@@ -1487,10 +1483,13 @@ function getCharacter(name) {
   );
 }
 
-/* Move characters around the screen */
+/* Place characters in their permanent positions */
 
-function moveCharacter(element,x,y) {
+function placeCharacter(element,index) {
   if (!element) return;
+
+  const position = positions[index];
+  if (!position) return;
 
   const width = element.offsetWidth || 70;
   const height = element.offsetHeight || 100;
@@ -1500,12 +1499,12 @@ function moveCharacter(element,x,y) {
 
   const left = Math.max(
     0,
-    Math.min(maxX,window.innerWidth*x/100)
+    Math.min(maxX,window.innerWidth*position.x/100)
   );
 
   const top = Math.max(
     0,
-    Math.min(maxY,window.innerHeight*y/100)
+    Math.min(maxY,window.innerHeight*position.y/100)
   );
 
   element.style.left = left+"px";
@@ -1525,7 +1524,6 @@ function shuffle(items) {
 
   for (let i=result.length-1;i>0;i--) {
     const j = Math.floor(Math.random()*(i+1));
-
     [result[i],result[j]] = [result[j],result[i]];
   }
 
@@ -1555,7 +1553,6 @@ function showDialogue(name,message,topic) {
   small.textContent = "MrinalVerse • "+topic;
 
   dialogueBox.append(speaker,text,small);
-
   dialogueBox.classList.add("visible");
 }
 
@@ -1563,53 +1560,18 @@ function hideDialogue() {
   dialogueBox.classList.remove("visible");
 }
 
-/* Initial character placement */
+/* Set each character's position once */
 
 function placeCharactersInitially() {
   characterElements.forEach((element,index) => {
-    const position = positions[index];
-
-    moveCharacter(
-      element,
-      position.x,
-      position.y
-    );
-
+    placeCharacter(element,index);
     element.classList.add("visible");
   });
 }
 
-/* Return a character to its original position */
+/* Two-character conversation: characters stay in their own places */
 
-function returnCharacterHome(element) {
-  const index = characterElements.indexOf(element);
-  const position = positions[index];
-
-  if (position) {
-    moveCharacter(
-      element,
-      position.x,
-      position.y
-    );
-  }
-}
-
-/* Different meeting areas */
-
-function getMeetingArea(round) {
-  const areas = [
-    {x:5,y:38},
-    {x:76,y:38},
-    {x:5,y:56},
-    {x:76,y:56}
-  ];
-
-  return areas[round%areas.length];
-}
-
-/* Two-character conversation */
-
-async function runPairConversation(conversation,round) {
+async function runPairConversation(conversation) {
   const first = getCharacter(conversation.a);
   const second = getCharacter(conversation.b);
 
@@ -1618,21 +1580,7 @@ async function runPairConversation(conversation,round) {
   clearTalking();
   hideDialogue();
 
-  const meeting = getMeetingArea(round);
-
-  moveCharacter(
-    first,
-    meeting.x,
-    meeting.y
-  );
-
-  moveCharacter(
-    second,
-    meeting.x+9,
-    meeting.y+5
-  );
-
-  await wait(2900);
+  await wait(900);
 
   /* First character speaks */
 
@@ -1664,32 +1612,13 @@ async function runPairConversation(conversation,round) {
   clearTalking();
   hideDialogue();
 
-  returnCharacterHome(first);
-  returnCharacterHome(second);
-
-  await wait(2400);
+  await wait(1400);
 }
 
-/* Three-character group conversation */
+/* Three-character group conversation: no character repositioning */
 
 async function runGroupConversation() {
   const group = shuffle(characterElements).slice(0,3);
-
-  const groupPositions = [
-    {x:8,y:43},
-    {x:18,y:50},
-    {x:28,y:43}
-  ];
-
-  group.forEach((element,index) => {
-    moveCharacter(
-      element,
-      groupPositions[index].x,
-      groupPositions[index].y
-    );
-  });
-
-  await wait(2900);
 
   const groupLines = [
     [
@@ -1723,16 +1652,14 @@ async function runGroupConversation() {
   clearTalking();
   hideDialogue();
 
-  group.forEach(element => {
-    returnCharacterHome(element);
-  });
-
-  await wait(2500);
+  await wait(1500);
 }
 
 /* Main animation loop */
 
 async function startCharacterWorld() {
+
+  /* Place all characters in their designated positions */
 
   placeCharactersInitially();
 
@@ -1752,14 +1679,12 @@ async function startCharacterWorld() {
 
     for (const conversation of shuffledConversations) {
 
-      await runPairConversation(
-        conversation,
-        round
-      );
+      await runPairConversation(conversation);
 
       round++;
 
-      /* Occasionally bring three characters together */
+      /* Occasionally bring three characters into the conversation.
+         Their positions do not change. */
 
       if (round%3===0) {
         await runGroupConversation();
@@ -1772,18 +1697,15 @@ async function startCharacterWorld() {
 
 startCharacterWorld();
 
-/* Reposition characters after resizing the screen */
+/* Keep the same designated positions when the screen is resized */
 
 window.addEventListener("resize",() => {
-
-  characterElements.forEach(element => {
-    returnCharacterHome(element);
+  characterElements.forEach((element,index) => {
+    placeCharacter(element,index);
   });
-
 });
 
 </script>
 
 </body>
 </html>
-```
