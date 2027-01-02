@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -217,13 +217,8 @@ button:disabled {
   display: flex;
   justify-content: center;
   align-items: center;
-  left: 0;
-  top: 0;
   opacity: 0;
-  transition:
-    left 2.8s cubic-bezier(.2,.8,.2,1),
-    top 2.8s cubic-bezier(.2,.8,.2,1),
-    opacity .6s ease;
+  transition: opacity .6s ease;
   pointer-events: auto;
   cursor: pointer;
   user-select: none;
@@ -353,7 +348,6 @@ button:disabled {
 
 @media(prefers-reduced-motion:reduce) {
   .particle { animation: none; }
-  .character { transition-duration: 1.5s; }
   .character img { animation-duration: 5s; }
 }
 </style>
@@ -364,8 +358,6 @@ button:disabled {
 <div class="background-glow glow-one"></div>
 <div class="background-glow glow-two"></div>
 <div class="particles" id="particles"></div>
-
-<!-- CHARACTER WORLD -->
 
 <div class="character-world" id="characterWorld">
 
@@ -417,8 +409,6 @@ button:disabled {
 </div>
 
 <div class="conversation-label" id="conversationLabel" aria-live="polite"></div>
-
-<!-- LOGIN PANEL -->
 
 <main class="container">
 
@@ -505,10 +495,12 @@ const SUPABASE_URL =
 const SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_ujX_ZRfNObEmF-swRsX43g_nbuwK5Vc";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+const supabaseClient = window.supabase?.createClient
+  ? window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    )
+  : null;
 
 const loginSection = document.getElementById("loginSection");
 const signupSection = document.getElementById("signupSection");
@@ -521,6 +513,20 @@ function showMessage(text) {
 function setLoading(button, loading, originalText) {
   button.disabled = loading;
   button.textContent = loading ? "Please wait..." : originalText;
+}
+
+function goHome() {
+  window.location.replace("home.html");
+}
+
+function checkSupabase() {
+  if (!supabaseClient) {
+    showMessage(
+      "Connection error: the login service could not load. Please refresh and try again."
+    );
+    return false;
+  }
+  return true;
 }
 
 /* SWITCH LOGIN AND SIGNUP */
@@ -540,13 +546,15 @@ document.getElementById("showLogin").addEventListener("click", () => {
 /* GUEST ACCESS */
 
 document.getElementById("guestButton").addEventListener("click", () => {
-  window.location.href = "index.html";
+  goHome();
 });
 
 /* LOGIN */
 
 document.getElementById("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
+
+  if (!checkSupabase()) return;
 
   const button = document.getElementById("loginButton");
   setLoading(button, true, "Login");
@@ -565,8 +573,7 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
       return;
     }
 
-    showMessage("Login successful! Welcome to MrinalVerse!");
-    window.location.href = "index.html";
+    goHome();
 
   } catch(error) {
     console.error(error);
@@ -580,6 +587,8 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
 
 document.getElementById("signupForm").addEventListener("submit", async event => {
   event.preventDefault();
+
+  if (!checkSupabase()) return;
 
   const button = document.getElementById("signupButton");
   setLoading(button, true, "Create Account");
@@ -595,7 +604,7 @@ document.getElementById("signupForm").addEventListener("submit", async event => 
       password,
       options: {
         emailRedirectTo:
-          "https://mrinalbhardwaj370-collab.github.io/mrinal-teaches/",
+          "https://mrinalbhardwaj370-collab.github.io/mrinal-teaches/login.html",
         data: {
           display_name: name,
           class_level: classLevel
@@ -609,8 +618,7 @@ document.getElementById("signupForm").addEventListener("submit", async event => 
     }
 
     if (data.session) {
-      showMessage("Account created! Welcome to MrinalVerse!");
-      window.location.href = "index.html";
+      goHome();
     } else {
       showMessage(
         "Account created! Please check your email for a confirmation link before logging in."
@@ -628,12 +636,13 @@ document.getElementById("signupForm").addEventListener("submit", async event => 
 /* EXISTING SESSION CHECK */
 
 async function checkSession() {
+  if (!checkSupabase()) return;
+
   try {
     const { data, error } = await supabaseClient.auth.getSession();
 
     if (!error && data.session) {
-      showMessage("You're already logged in. Welcome back!");
-      window.location.href = "index.html";
+      goHome();
     }
   } catch(error) {
     console.error("Session check failed:", error);
@@ -974,37 +983,12 @@ function hideConversation() {
   conversationLabel.classList.remove("visible");
 }
 
-function randomPosition(index) {
-  const position = homePositions[index];
-
-  return {
-    x: position.x + (Math.random() * 8 - 4),
-    y: position.y + (Math.random() * 8 - 4)
-  };
-}
-
 function placeCharacters() {
   characters.forEach((character, index) => {
     const position = homePositions[index];
     moveCharacter(character, position.x, position.y);
     character.classList.add("visible");
   });
-}
-
-function shuffle(items) {
-  const result = [...items];
-
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-
-  return result;
-}
-
-function moveAway(character) {
-  const position = randomPosition(characters.indexOf(character));
-  moveCharacter(character, position.x, position.y);
 }
 
 async function speak(character, name, text, topic) {
@@ -1020,17 +1004,6 @@ async function runPairConversation(conversation) {
   const second = getCharacter(conversation.b);
 
   if (!first || !second) return;
-
-  clearTalking();
-  hideConversation();
-
-  const meetLeft = Math.random() < 0.5 ? 5 : 75;
-  const meetTop = 32 + Math.random() * 12;
-
-  moveCharacter(first, meetLeft, meetTop);
-  moveCharacter(second, meetLeft + 11, meetTop + 5);
-
-  await wait(2900);
 
   const exchange = conversation.exchanges[
     Math.floor(Math.random() * conversation.exchanges.length)
@@ -1054,59 +1027,6 @@ async function runPairConversation(conversation) {
 
   clearTalking();
   hideConversation();
-
-  await wait(600);
-
-  moveAway(first);
-  moveAway(second);
-
-  await wait(2700);
-}
-
-async function runGroupConversation(first, second) {
-  const remaining = characters.filter(character =>
-    character !== first && character !== second
-  );
-
-  if (!remaining.length) return;
-
-  const third = remaining[
-    Math.floor(Math.random() * remaining.length)
-  ];
-
-  moveCharacter(first, 27, 70);
-  moveCharacter(second, 43, 70);
-  moveCharacter(third, 59, 70);
-
-  await wait(2900);
-
-  const groupLines = [
-    [first, "What shall we explore together today?"],
-    [second, "Let's discover something new!"],
-    [third, "Learning is an adventure for everyone!"]
-  ];
-
-  for (const [character, text] of groupLines) {
-    await speak(
-      character,
-      character.dataset.name,
-      text,
-      "Group conversation"
-    );
-
-    await wait(400);
-  }
-
-  clearTalking();
-  hideConversation();
-
-  await wait(500);
-
-  moveAway(first);
-  moveAway(second);
-  moveAway(third);
-
-  await wait(2700);
 }
 
 async function runCharacterWorld() {
@@ -1115,21 +1035,9 @@ async function runCharacterWorld() {
   await wait(1800);
 
   while (true) {
-    const shuffledConversations = shuffle(conversations);
-
-    for (const conversation of shuffledConversations) {
+    for (const conversation of conversations) {
       await runPairConversation(conversation);
-
-      if (Math.random() < 0.4) {
-        const first = getCharacter(conversation.a);
-        const second = getCharacter(conversation.b);
-
-        if (first && second) {
-          await runGroupConversation(first, second);
-        }
-      }
-
-      await wait(1200);
+      await wait(1800);
     }
   }
 }
@@ -1174,14 +1082,8 @@ runCharacterWorld();
 
 /* RESPONSIVE REPOSITIONING */
 
-window.addEventListener("resize", () => {
-  characters.forEach((character, index) => {
-    const position = homePositions[index];
-    moveCharacter(character, position.x, position.y);
-  });
-});
+window.addEventListener("resize", placeCharacters);
 </script>
 
 </body>
 </html>
-```
